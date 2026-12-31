@@ -68,6 +68,22 @@
       .prose td::before { content: attr(data-label); display: block; font-size: 12px; color: var(--red); font-weight: 600 }
       .prose td:last-child { padding-bottom: 16px }
     }
+    .figures { display: grid; grid-template-columns: 1fr 1fr 1.3fr; border-block: 1px solid var(--line); padding: 18px 0; margin: 14px 0 22px }
+    .figures div { display: flex; flex-direction: column-reverse; justify-content: end }
+    .figures dd { margin: 0; font: 400 clamp(29px,3vw,40px)/1.2 var(--serif); color: var(--red); font-variant-numeric: lining-nums }
+    .figures dt { color: var(--muted); font-size: 14px; line-height: 1.4; margin-top: 4px }
+    .flow { padding: 0; margin: 24px 0 0; list-style: none; counter-reset: stage }
+    .flow li { position: relative; counter-increment: stage; padding: 0 0 24px 44px }
+    .flow li + li { margin: 0 }
+    .flow li:last-child { padding-bottom: 0 }
+    .flow li::before { content: counter(stage); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border: 1px solid var(--divider); border-radius: 50%; color: var(--red); text-align: center; font: 16px/28px var(--serif) }
+    .flow li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 30px; bottom: 0; border-left: 1px solid var(--divider) }
+    @media (max-width: 500px) {
+      .figures { grid-template-columns: 1fr; gap: 8px }
+      .figures div { flex-direction: row-reverse; align-items: center; justify-content: start; gap: 12px }
+      .figures dd { width: 94px; font-size: 26px }
+      .figures dt { margin: 0 }
+    }
   </style>
 </head>
 <body id="top">
@@ -90,7 +106,7 @@
     <p class="edition"><b>v1.0.0-Beta</b> · <time datetime="2026-01-01">1 January 2026</time>
       <span>Android version covered · 1.0.0-beta (build 18)</span>
     </p>
-    <p>The Overview explains how Glossa Qur’an uses AI. We’ll expand the remaining sections as we document each part of the system.</p>
+    <p>How Glossa Qur’an uses AI, which sources inform its answers, and what readers can verify.</p>
     <nav class="edlinks" aria-label="Edition">
       <a href="#changelog">View changelog</a>
       <a href="#archive">Version archive</a>
@@ -114,65 +130,49 @@
       <section id="overview">
         <h2><span aria-hidden="true">01</span>Overview</h2>
         <div class="prose">
-          <p>Glossa Qur’an is a mobile application designed to support the reading, understanding, and reflection of the Qur’an through the integration of established Islamic scholarship, computational linguistics, and artificial intelligence.</p>
-          <p>The application combines a traditional Qur’anic reading experience with digital tools for linguistic analysis, contextual exploration, and personal reflection. Its design is guided by a fundamental principle: <strong>artificial intelligence should assist understanding while preserving the integrity of the Qur’anic text and respecting scholarly authority.</strong></p>
+          <p id="design-principles">Glossa Qur’an helps readers study an ayah through its Arabic wording, translations and tafsir. The app displays the Qur’anic text from its own dataset. AI can suggest passages and explain them, but it does not write or alter the text readers see in the Mushaf.</p>
 
-          <h3 id="design-principles">1.1 Design Principles</h3>
-          <p>The development of Glossa Qur’an is guided by five principles.</p>
-          <ul>
-            <li><strong>Textual Integrity</strong> — Preserve the original Qur’anic text, orthography, verse boundaries, and reading conventions independently of generative AI.</li>
-            <li><strong>Scholarly Grounding</strong> — Draw upon recognized works of tafsir to support AI-generated explanations where relevant sources are available.</li>
-            <li><strong>Linguistic Accuracy</strong> — Use structured grammatical and morphological annotations to support the study of Qur’anic Arabic.</li>
-            <li><strong>Transparency</strong> — Document the data sources, computational methods, evaluation procedures, and limitations of the system as they evolve.</li>
-            <li><strong>Human Oversight</strong> — Encourage readers to examine primary references, exercise critical judgment, and consult qualified scholars.</li>
-          </ul>
+          <h3 id="tafsir-driven-ai">1.1 Tafsir coverage</h3>
+          <p>Glossa’s tafsir index, 27 December 2026</p>
+          <dl class="figures">
+            <div><dt>Ayahs</dt><dd>6,236</dd></div>
+            <div><dt>Works of tafsir</dt><dd>9</dd></div>
+            <div><dt>Indexed text segments</dt><dd>319,410</dd></div>
+          </dl>
+          <p>The index records <strong>56,124</strong> ayah–work pairs. Following review, Glossa excludes <strong>161</strong> pairs from retrieval. A commentary can span several ayahs or be split into smaller segments for search.</p>
+          <p>For <strong>5,991 of 6,236 ayahs (96.07%)</strong>, all nine works have a direct passage available. The remaining 245 have direct passages from seven or eight works. This measures source coverage. It does not measure answer accuracy or how many sources an answer cites.</p>
 
-          <h3 id="ai-scope">1.2 Scope of Artificial Intelligence</h3>
-          <p>Glossa Qur’an adopts a hybrid architecture combining deterministic software, structured knowledge resources, information retrieval, and machine learning models.</p>
-          <p>The role of AI varies across individual features.</p>
-          <table aria-label="AI usage by feature">
-            <thead><tr><th scope="col">Feature</th><th scope="col">Primary Technology</th><th scope="col">AI Usage</th></tr></thead>
+          <h3 id="ai-scope">1.2 Where AI is used</h3>
+          <table aria-label="How features use AI at runtime">
+            <thead><tr><th scope="col">Feature</th><th scope="col">What happens when you use it</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Mushaf Reading</th><td data-label="Primary Technology">Fixed Madinah Mushaf artwork</td><td data-label="AI Usage">None</td></tr>
-              <tr><th scope="row">Translation</th><td data-label="Primary Technology">Published translation datasets</td><td data-label="AI Usage">None</td></tr>
-              <tr><th scope="row">Recitation</th><td data-label="Primary Technology">Recorded human recitations</td><td data-label="AI Usage">None</td></tr>
-              <tr><th scope="row">Local Search</th><td data-label="Primary Technology">Text matching and indexed retrieval</td><td data-label="AI Usage">None</td></tr>
-              <tr><th scope="row">Morphology</th><td data-label="Primary Technology">Structured linguistic corpus</td><td data-label="AI Usage">None at runtime</td></tr>
-              <tr><th scope="row">Grammar Glossary</th><td data-label="Primary Technology">Curated terminology database</td><td data-label="AI Usage">None at runtime</td></tr>
-              <tr><th scope="row">AI Search</th><td data-label="Primary Technology">Language model-assisted retrieval and ranking</td><td data-label="AI Usage">Generative AI</td></tr>
-              <tr><th scope="row">Ayah Chat</th><td data-label="Primary Technology">Contextual language generation with optional tafsir grounding</td><td data-label="AI Usage">Generative AI</td></tr>
-              <tr><th scope="row">AI Morphological Analysis</th><td data-label="Primary Technology">Corpus-supported linguistic explanation</td><td data-label="AI Usage">Generative AI</td></tr>
-              <tr><th scope="row">Ayah of the Day</th><td data-label="Primary Technology">Curated thematic dataset and optional AI-assisted reflection</td><td data-label="AI Usage">Hybrid</td></tr>
-              <tr><th scope="row">Voice Dictation</th><td data-label="Primary Technology">On-device automatic speech recognition</td><td data-label="AI Usage">Local AI</td></tr>
-              <tr><th scope="row">Glossa Help</th><td data-label="Primary Technology">Built-in knowledge base</td><td data-label="AI Usage">None</td></tr>
-              <tr><th scope="row">Notes and Bookmarks</th><td data-label="Primary Technology">Local data management</td><td data-label="AI Usage">None</td></tr>
+              <tr><th scope="row">Reading and listening</th><td data-label="Source">Mushaf pages, published translations and recorded recitations come from existing sources. Some require a download.</td></tr>
+              <tr><th scope="row">Local tools</th><td data-label="On device">Local search, bookmarks, notes and Glossa Help work without generative AI.</td></tr>
+              <tr><th scope="row">Morphology</th><td data-label="Word study">The Arabic corpus and 190-term glossary work offline. Asking for further analysis in chat uses generative AI.</td></tr>
+              <tr><th scope="row">Dictation</th><td data-label="On device">After a one-time model download, speech recognition turns audio into an editable draft on the device.</td></tr>
+              <tr><th scope="row">AI Search</th><td data-label="Search">AI ranks ayah references by relevance. The app checks the references and displays the corresponding text from local data.</td></tr>
+              <tr><th scope="row">Ayah Chat and Ayah of the Day</th><td data-label="Study">Chat generates explanations. The app selects the daily ayah locally from a curated list. Asking for a reflection is optional.</td></tr>
             </tbody>
           </table>
-          <p>This classification describes how each feature operates at runtime. The use of AI during dataset preparation, annotation, and validation is a separate consideration that will be documented in the <a href="#knowledge-base">Knowledge Base</a> section.</p>
-
-          <h3 id="tafsir-driven-ai">1.3 Tafsir-Driven Artificial Intelligence</h3>
-          <p>A central component of Glossa Qur’an is its approach to <strong>Tafsir-Driven AI with Source Grounding</strong>.</p>
-          <p>The Glossa AI API incorporates a knowledge base containing nine works of Qur’anic exegesis. For supported interpretive requests, the system retrieves relevant commentary passages associated with the selected ayah and provides them as contextual evidence to the language model.</p>
-          <p>The system also performs programmatic checks on cited references before presenting supported answers to the reader.</p>
-          <p>An answer may contain both source-supported statements and supplementary AI-generated explanations. Citation validation does not guarantee the correctness of every interpretation, and readers are encouraged to examine the referenced passages directly.</p>
-
-          <h3 id="ai-infrastructure">1.4 AI Infrastructure</h3>
-          <p>In the Android beta, generative AI requests go through the <strong>Glossa AI API</strong>. The service uses a large language model (LLM) provided by OpenAI to generate responses and manages usage limits.</p>
-          <p>How the service uses sources depends on the task. For interpretive questions, it can retrieve tafsir passages and check citations. For morphological analysis, it checks the submitted words and grammatical labels against Glossa’s linguistic corpus.</p>
-
-          <h3 id="limitations">1.5 Scope and Limitations</h3>
-          <p>Glossa Qur’an is developed as an educational and reflective tool. AI-generated explanations may contain factual inaccuracies, incomplete contextual information, linguistic errors, or interpretations that require further scholarly examination.</p>
-          <p>The application does not claim religious authority or provide authoritative religious rulings. Users should consult qualified scholars for matters requiring specialized religious judgment.</p>
-
-          <h3 id="living-whitepaper">1.6 A Living Whitepaper</h3>
-          <p>This whitepaper is a living technical document that evolves alongside Glossa Qur’an.</p>
-          <p>As the underlying datasets, linguistic corpora, language models, prompts, retrieval algorithms, and evaluation methodologies change, the documentation will be revised to reflect the corresponding implementation.</p>
-          <p>Previous editions will remain accessible through the <a href="#archive">version archive</a> to support transparency, historical traceability, and academic reference.</p>
+          <p id="limitations">AI explanations can misinterpret a passage. Check the cited text and consult a qualified scholar for religious rulings.</p>
+          <p id="living-whitepaper">We update this whitepaper as the system changes. See the <a href="#changelog">changelog</a> and <a href="#archive">previous editions</a>.</p>
         </div>
       </section>
       <section id="architecture">
         <h2><span aria-hidden="true">02</span>System architecture</h2>
-        <p>What happens on your device and what happens on the server?</p>
+        <div class="prose">
+          <p id="ai-infrastructure">In the Android beta, the app sends generative AI requests to the Glossa AI API. The server verifies the user’s sign-in and access, checks usage limits before calling the model, and prepares different inputs for each task.</p>
+          <h3 id="ayah-chat-flow">2.1 How an ayah question becomes an answer</h3>
+          <ol class="flow">
+            <li><strong>Android app</strong><br>The app sends the ayah reference, question, language preference and relevant recent exchanges. A daily reflection also includes the selected topic.</li>
+            <li><strong>Tafsir retrieval</strong><br>The server filters passages by ayah, review status and any requested authors. It ranks candidates by word overlap and cosine similarity between text vectors. Standard requests can draw on up to <strong>3 works</strong>. Comparisons can draw on up to <strong>9</strong>.</li>
+            <li><strong>Answer generation</strong><br>The API sends the question, Qur’anic context and available excerpts to a large language model (LLM) provided by OpenAI. The model can add explanations from general knowledge. If retrieval fails, an answer may rely on the ayah and its surrounding text without a tafsir citation.</li>
+            <li><strong>Citation checks</strong><br>The server checks citation identifiers against the supplied passages. Readers can open the cited Arabic excerpts under <em>Sources for the last answer</em>. These checks cannot establish whether a passage supports the model’s interpretation.</li>
+          </ol>
+          <h3 id="search-and-morphology">2.2 Search and morphology</h3>
+          <p><strong>AI Search</strong> sends the query without chat history. The model suggests references, and the app can fall back to local search if the online request fails.</p>
+          <p><strong>AI morphological analysis</strong> uses the linguistic corpus. The server checks Arabic words and grammar labels against the selected ayah before asking the model to explain them. Neither workflow uses the tafsir retrieval step above.</p>
+        </div>
       </section>
       <section id="knowledge-base">
         <h2><span aria-hidden="true">03</span>Knowledge base</h2>
@@ -192,7 +192,7 @@
       </section>
       <section id="changelog">
         <h2><span aria-hidden="true">07</span>Changelog</h2>
-        <p><strong>31 December 2026</strong> · Added the <a href="#overview">Overview</a> covering AI usage, tafsir sources, AI infrastructure, and limitations.</p>
+        <p><strong>31 December 2026</strong> · Published the <a href="#overview">Overview</a> with tafsir coverage figures and documented the <a href="#architecture">system architecture</a>.</p>
         <p><strong>v1.0.0-Beta</strong> · 1 January 2026<br>First outline of the eight sections. Technical details and evaluation results will follow.</p>
       </section>
       <section id="references">
