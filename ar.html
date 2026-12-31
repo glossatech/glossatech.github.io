@@ -17,21 +17,207 @@
       if (localStorage.getItem('glossa-site-theme') === 'dark') document.documentElement.classList.add('night');
     } catch {}
   </script>
-  <link rel="stylesheet" href="style.css?v=2b450d53">
-  <script defer src="app.js?v=c9268bca"></script>
+  <link rel="preload" as="image" href="page-3-ink.webp">
+  <link rel="stylesheet" href="style.css?v=9a3c2352">
+  <script defer src="app.js?v=9064884a"></script>
   <title>اقرأ القرآن وتدبّر آياته · Glossa Qur’an</title>
 </head>
 <body id="top" class="landing">
 <a class="skip" href="#content">انتقل إلى المحتوى</a>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
-<!-- Tint the light screenshots without changing the original artwork or the phone frame. -->
-<filter id="sepia-paper" color-interpolation-filters="sRGB">
-  <feComponentTransfer>
-    <feFuncR type="table" tableValues="0 .20 .29 .40 .51 .62 .73 .85 .98"/>
-    <feFuncG type="table" tableValues="0 .16 .26 .37 .48 .59 .70 .82 .94"/>
-    <feFuncB type="table" tableValues="0 .114 .21 .31 .42 .53 .64 .74 .85"/>
-  </feComponentTransfer>
+<!-- Glossa Qur’an, 380 × 772 dp. The hero, gallery and reading-size dialog share these layers. -->
+<filter id="night-ink" color-interpolation-filters="sRGB">
+  <feColorMatrix values="-.066946 0 0 0 1  -.74477 0 0 0 1  -.74477 0 0 0 1  0 0 0 1 0"/>
 </filter>
+<linearGradient id="daily-shade">
+  <stop stop-opacity=".75"/><stop offset=".5" stop-opacity=".6"/><stop offset="1" stop-opacity=".55"/>
+</linearGradient>
+<clipPath id="daily-frame"><rect x="18" y="169" width="344" height="76" rx="14"/></clipPath>
+<g id="app-bars" fill="#f8f8f8">
+  <path fill="#050505" d="M0 0h380v30H0zM0 748h380v24H0z"/>
+  <text x="24" y="20" font-size="11.5" font-weight="600">9:41</text>
+  <circle cx="190" cy="14" r="5" fill="#151515"/>
+  <path d="M302 20v-3h2v3zm3 0v-5h2v5zm3 0v-7h2v7zm3 0v-9h2v9zm8-7q7-6 15 0l-7.5 8z"/>
+  <rect x="340" y="11" width="16" height="8.5" rx="2" fill="none" stroke="#f8f8f8"/>
+  <path d="M341.5 12.5h11V18h-11zm16 1h1.5V17h-1.5z"/>
+  <rect x="137" y="759" width="106" height="3.5" rx="1.75"/>
+</g>
+<g id="lens" stroke="#fafafa" stroke-width="2" fill="none">
+  <circle cx="-1.6" cy="-1.6" r="5.7"/><path d="m3 3 5 5"/>
+</g>
+<path id="chevron" stroke="currentColor" stroke-width="2" fill="none" d="m-2-5 5 5-5 5"/>
+<g id="home-view">
+  <rect y="30" width="380" height="718" fill="var(--canvas)"/>
+  <g fill="#f8f8f8">
+    <rect y="30" width="380" height="125" fill="#101010"/>
+    <text x="22" y="72" font-size="24" font-weight="600">Glossa</text>
+    <text x="22" y="91" font-size="13" opacity=".8">Qur’an Version</text>
+    <use href="#lens" x="304" y="73"/>
+    <path d="M352 67v.1m0 5.9v.1m0 5.9v.1" stroke="white" stroke-width="3.3"/>
+    <g text-anchor="middle" font-size="12" font-weight="500">
+      <text x="63" y="135">SURAH</text><text x="190" y="135" opacity=".8">JUZ</text>
+      <text x="317" y="135" opacity=".8">LIBRARY</text>
+    </g>
+    <path d="M0 152h127v3H0z" fill="#ef4d4d"/>
+    <g clip-path="url(#daily-frame)">
+      <image href="daily-science.webp" x="18" y="169" width="344" height="76" preserveAspectRatio="xMidYMid slice"/>
+      <rect x="18" y="169" width="344" height="76" fill="url(#daily-shade)"/>
+    </g>
+    <text x="34" y="199" font-size="13">Ayah of the Day (Science)</text>
+    <text x="34" y="222" font-size="16" font-weight="600">An-Noor • Verse 43</text>
+    <use href="#chevron" x="336" y="207" color="#fff"/>
+  </g>
+  <rect x="18.5" y="255.5" width="343" height="75" rx="14" fill="var(--card)" stroke="var(--rule)"/>
+  <text x="34" y="285" font-size="13" fill="var(--subtle)">Start reading</text>
+  <text x="34" y="308" font-size="16" font-weight="600">Al-Faatiha • Verse 1</text>
+  <use href="#chevron" x="336" y="293"/>
+  <g transform="translate(22 384)">
+    <text y="5" font-size="15" fill="var(--subtle)">1</text>
+    <text x="40.5" y="-3" font-size="16" font-weight="600">Al-Faatiha</text>
+    <text x="40.5" y="17" font-size="13" fill="var(--subtle)">7 verses • Meccan</text>
+    <path stroke="var(--rule)" d="M0 38.5h336"/>
+  </g>
+  <g transform="translate(22 462)">
+    <text y="5" font-size="15" fill="var(--subtle)">2</text>
+    <text x="40.5" y="-3" font-size="16" font-weight="600">Al-Baqara</text>
+    <text x="40.5" y="17" font-size="13" fill="var(--subtle)">286 verses • Medinan</text>
+    <path stroke="var(--rule)" d="M0 38.5h336"/>
+  </g>
+  <g transform="translate(22 540)">
+    <text y="5" font-size="15" fill="var(--subtle)">3</text>
+    <text x="40.5" y="-3" font-size="16" font-weight="600">Aal-i-Imraan</text>
+    <text x="40.5" y="17" font-size="13" fill="var(--subtle)">200 verses • Medinan</text>
+    <path stroke="var(--rule)" d="M0 38.5h336"/>
+  </g>
+  <g transform="translate(22 618)">
+    <text y="5" font-size="15" fill="var(--subtle)">4</text>
+    <text x="40.5" y="-3" font-size="16" font-weight="600">An-Nisaa</text>
+    <text x="40.5" y="17" font-size="13" fill="var(--subtle)">176 verses • Medinan</text>
+    <path stroke="var(--rule)" d="M0 38.5h336"/>
+  </g>
+  <g transform="translate(22 696)">
+    <text y="5" font-size="15" fill="var(--subtle)">5</text>
+    <text x="40.5" y="-3" font-size="16" font-weight="600">Al-Maaida</text>
+    <text x="40.5" y="17" font-size="13" fill="var(--subtle)">120 verses • Medinan</text>
+    <path stroke="var(--rule)" d="M0 38.5h336"/>
+  </g>
+  <image class="app-script" href="surah-ink.webp" y="30" width="380" height="718"/>
+</g>
+<g id="search-view">
+  <rect y="30" width="380" height="718" fill="var(--canvas)"/>
+  <rect y="30" width="380" height="80" fill="#101010"/>
+  <rect x="52.5" y="42.5" width="315" height="55" rx="14" stroke="#777" fill="none"/>
+  <path d="M36 70H20m7-7-7 7 7 7m265-13 12 12m0-12-12 12" fill="none" stroke="#ddd" stroke-width="1.9"/>
+  <text x="67" y="76" fill="#ef4d4d" font-size="18" font-weight="700">G.</text>
+  <text x="100" y="75" fill="#f8f8f8" font-size="15">patience during hardship</text>
+  <use href="#lens" x="344" y="70"/>
+  <g fill="var(--subtle)" font-size="12">
+    <text x="22" y="133" font-weight="500">Matching verses · 5</text>
+    <text x="22" y="149">Sorted by semantic relevance</text>
+  </g>
+  <g font-size="15" font-weight="600">
+    <text x="22" y="193">Al-Baqara  ·  2:153</text>
+    <path d="M22 253.5h336" stroke="var(--rule)"/>
+    <text x="22" y="284">Al-Baqara  ·  2:155</text>
+    <path d="M22 344.5h336" stroke="var(--rule)"/>
+    <text x="22" y="375">Al-Baqara  ·  2:156</text>
+    <path d="M22 435.5h336" stroke="var(--rule)"/>
+    <text x="22" y="466">Aal-i-Imraan  ·  3:200</text>
+    <path d="M22 560.5h336" stroke="var(--rule)"/>
+    <text x="22" y="591">Az-Zumar  ·  39:10</text>
+    <path d="M22 685.5h336" stroke="var(--rule)"/>
+  </g>
+  <g fill="var(--active)" fill-opacity=".17">
+      <rect x="114.68" y="203" width="121.74" height="34"/>
+      <rect x="125.90" y="294" width="92.50" height="34"/>
+      <rect x="68.73" y="385" width="137.88" height="34"/>
+      <rect x="98.19" y="476" width="141.86" height="34"/>
+      <rect x="70.39" y="601" width="157.71" height="34"/>
+  </g>
+  <image class="app-script" href="search-ink.webp" y="30" width="380" height="718"/>
+</g>
+<!-- Five intact bands of Madinah page 3 from the app, positioned with MushafPageFit. -->
+<g id="study-base">
+  <rect y="30" width="380" height="250" fill="var(--page)"/>
+  <g opacity="var(--selection)">
+    <rect x="10.88" y="145.55" width="67.61" height="26.85" rx="3"/>
+    <rect x="13.95" y="190.25" width="352.75" height="32.35" rx="3"/>
+  </g>
+  <image href="page-3-ink.webp" x="-21.308" y="52.262" width="420.513" height="216.241" filter="var(--ink-filter, none)"/>
+  <rect y="30" width="380" height="250" fill="black" opacity=".45"/>
+  <path fill="var(--surface)" d="M0 748V278q0-4 4-4h372q4 0 4 4v470z"/>
+  <rect x="174" y="296" width="32" height="4" rx="2" fill="var(--subtle)"/>
+  <text x="24" y="348" font-size="16" font-weight="700">Al-Baqara • 2:8</text>
+  <text x="71" y="391" font-size="14" text-anchor="middle" font-weight="500" fill="var(--subtle)">Translation</text>
+  <path d="M12 409.5H368" stroke="var(--rule)"/>
+</g>
+<g id="morphology-view">
+  <use href="#study-base"/>
+  <g font-size="14" font-weight="500" text-anchor="middle">
+    <text x="190" y="391" font-weight="600">Morphology</text>
+    <text x="309" y="391" fill="var(--subtle)">Glossa AI</text>
+  </g>
+  <rect x="131" y="407" width="118" height="3" rx="1.5" fill="var(--active)"/>
+  <g transform="translate(24 447)">
+    <text y="4" font-size="12" fill="var(--subtle)">1.</text>
+    <text x="24" y="5" font-size="16" font-weight="500">And of</text>
+    <use href="#chevron" x="322" color="var(--subtle)"/>
+    <text y="41" font-size="14" fill="var(--subtle)">Harf Jar; Harf</text>
+    <path d="M0 59.5h332" stroke="currentColor" stroke-opacity=".1"/>
+  </g>
+  <g transform="translate(24 540)">
+    <text y="4" font-size="12" fill="var(--subtle)">2.</text>
+    <text x="24" y="5" font-size="16" font-weight="500">the people</text>
+    <use href="#chevron" x="322" color="var(--subtle)"/>
+    <text y="41" font-size="14" fill="var(--subtle)">Majrur; Harf Ta‘rif</text>
+    <path d="M0 59.5h332" stroke="currentColor" stroke-opacity=".1"/>
+  </g>
+  <g transform="translate(24 633)">
+    <text y="4" font-size="12" fill="var(--subtle)">3.</text>
+    <text x="24" y="5" font-size="16" font-weight="500">(are some) who</text>
+    <use href="#chevron" x="322" color="var(--subtle)"/>
+    <text y="41" font-size="14" fill="var(--subtle)">Isim Maushul; Mubtada; Fi Mahalli Raf‘</text>
+    <path d="M0 59.5h332" stroke="currentColor" stroke-opacity=".1"/>
+  </g>
+  <g transform="translate(24 726)">
+    <text y="4" font-size="12" fill="var(--subtle)">4.</text>
+    <text x="24" y="5" font-size="16" font-weight="500">say,</text>
+    <use href="#chevron" x="322" color="var(--subtle)"/>
+  </g>
+  <image class="app-script" href="word-ink.webp" y="30" width="380" height="718"/>
+</g>
+<path id="suggest" d="M-5 5 5-5M-4-5h9v9" stroke="currentColor" stroke-width="1.75" fill="none"/>
+<g id="ayah-view">
+  <use href="#study-base"/>
+  <g font-size="14" font-weight="500" text-anchor="middle">
+    <text x="190" y="391" fill="var(--subtle)">Morphology</text>
+    <text x="309" y="391" font-weight="600">Glossa AI</text>
+  </g>
+  <rect x="249" y="407" width="119" height="3" rx="1.5" fill="var(--active)"/>
+  <rect x="20" y="422" width="32" height="32" rx="10" fill="var(--active)" opacity=".1"/>
+  <text x="36" y="444" font-weight="700" font-size="18" fill="var(--active)" text-anchor="middle">G.</text>
+  <text x="62" y="444" font-weight="600" font-size="16">Glossa AI API</text>
+  <g fill="#35a36c"><circle cx="178" cy="438" r="7" opacity=".12"/><circle cx="178" cy="438" r="3"/></g>
+  <g transform="translate(336 438)">
+    <circle r="7.3"/><circle r="7.3" fill="none" stroke="currentColor" stroke-width="4.5" stroke-dasharray="3.6 2.13" stroke-linecap="butt"/>
+    <circle r="3.4" fill="var(--surface)"/>
+  </g>
+  <g font-size="14" letter-spacing=".18">
+    <rect x="20" y="470" width="340" height="48" rx="14" fill="var(--active)" opacity=".08"/>
+    <text x="34" y="499" fill="var(--emphasis)">What is the main message of this ayah?</text>
+    <use href="#suggest" x="338" y="494" color="var(--emphasis)"/>
+    <rect x="20" y="526" width="340" height="48" rx="14" opacity=".055"/>
+    <text x="34" y="555">Explain the Arabic wording.</text>
+    <use href="#suggest" x="338" y="550" color="var(--subtle)"/>
+    <rect x="20" y="582" width="340" height="48" rx="14" opacity=".055"/>
+    <text x="34" y="611">Give me the morphology analysis.</text>
+    <use href="#suggest" x="338" y="606" color="var(--subtle)"/>
+  </g>
+  <rect x="20.5" y="678.5" width="339" height="55" rx="26" fill="none" stroke="currentColor" stroke-opacity=".18"/>
+  <text x="36" y="711" fill="var(--subtle)" font-size="14">Ask about 2:8…</text>
+  <circle cx="336" cy="706" r="16" opacity=".08"/>
+  <path d="M336 713v-14m-6.5 6.5 6.5-6.5 6.5 6.5" stroke="var(--subtle)" stroke-width="1.8" fill="none"/>
+</g>
 <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15M5 8l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></symbol>
 <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-15v10m4-7v4"/></symbol>
@@ -66,8 +252,8 @@
         <a class="see" aria-haspopup="dialog" aria-controls="trailer" href="https://youtu.be/D_tnvqGv9us" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor" stroke="none"/></svg>شاهد الفيديو</a>
       </div>
       <div class="store-marks" lang="en" dir="ltr">
-        <span><img src="app-store.svg" width="25" height="25" alt="">App Store</span>
-        <span><img src="google-play.svg" width="22" height="24" alt="">Google Play</span>
+        <img src="app-store.svg?v=072b425a" width="120" height="40" alt="Download on the App Store">
+        <img src="google-play.svg?v=72995ebe" width="646" height="250" alt="Get it on Google Play">
       </div>
     </div>
     <div class="study-art" role="group" aria-label="محادثة الآية في Glossa بالوضع الفاتح مع تحليل الكلمات وتفسير ابن كثير وملاحظاتي">
@@ -94,7 +280,9 @@
         <use href="#quarter" transform="rotate(270)"/>
       </svg>
       <button type="button" class="hero-phone" aria-label="تكبير معاينة محادثة الآية" title="تكبير معاينة محادثة الآية" aria-haspopup="dialog" aria-controls="phone-detail">
-        <span class="phone-screen"><img src="ayah.png" width="1712" height="1824" fetchpriority="high" alt=""></span>
+        <svg class="phone-screen device" viewBox="0 0 380 772" aria-hidden="true" lang="en">
+          <use href="#ayah-view"/><use href="#app-bars"/>
+        </svg>
       </button>
       <div class="study-slip word-slip">
         <svg aria-hidden="true" viewBox="0 0 24 24">
@@ -133,58 +321,11 @@
         <p id="explain" aria-live="polite">تابع القراءة من آخر آية قرأتها، أو اختر سورة أو جزءًا.</p>
       </div>
       <div class="visual">
-        <div id="phones" dir="ltr" lang="en" role="img" aria-label="الصفحة الرئيسية لتطبيق Glossa Qur’an">
-          <svg class="device" viewBox="0 0 758 1540" aria-hidden="true">
-            <!-- Keep the same clock, camera, status icons and gesture bar in every view and theme. -->
-            <defs>
-              <clipPath id="system-bars">
-                <rect width="758" height="59"/>
-                <rect y="1495" width="758" height="45"/>
-              </clipPath>
-            </defs>
-            <image href="ayah.png" x="-65" y="-212" width="1712" height="1824" clip-path="url(#system-bars)"/>
-            <svg class="screen selected" data-view="home" y="59" width="758" height="1436" data-light="45" data-dark="560" viewBox="45 193 475 940" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><image href="home.webp" width="1080" height="1223"/></svg>
-            <svg class="screen" data-view="search" y="59" width="758" height="1436" data-light="41" data-dark="561" viewBox="41 172 478 904" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><image href="preview.webp" width="1080" height="1151"/></svg>
-            <!-- Word list mirrors the app’s Al-Baqara 2:8 study panel. The original page image stays intact. -->
-            <svg class="screen" data-view="morphology" y="59" width="758" height="1436" viewBox="0 59 758 1436" aria-hidden="true">
-              <svg class="crop" width="758" height="1540" data-light="65" data-dark="889" viewBox="65 212 758 1540">
-                <image href="ayah.png" width="1712" height="1824"/>
-              </svg>
-              <g class="study">
-                <rect x="0" y="823" width="758" height="670" fill="var(--surface)"/>
-                <g font-size="29" font-weight="500" text-anchor="middle">
-                  <text x="142" y="877" fill="var(--subtle)">Translation</text>
-                  <text x="379" y="877" font-weight="600">Morphology</text>
-                  <text x="616" y="877" fill="var(--subtle)">Glossa AI</text>
-                </g>
-                <path d="M24 914H734M48 1096H710M48 1276H710" stroke="var(--rule)" stroke-width="2"/>
-                <rect x="261" y="909" width="236" height="6" rx="3" fill="var(--active)"/>
-                <g transform="translate(48 992)">
-                  <text fill="var(--subtle)" font-size="24">1.</text>
-                  <text x="49" font-size="32">And of</text>
-                  <text x="593" lang="ar" direction="rtl" font-family="serif" font-size="52">وَمِنَ</text>
-                  <path d="M635 -21l12 12 -12 12" stroke="var(--subtle)" stroke-width="4" fill="none"/>
-                  <text fill="var(--subtle)" font-size="28" y="64">Harf Jar; Harf</text>
-                </g>
-                <g transform="translate(48 1172)">
-                  <text fill="var(--subtle)" font-size="24">2.</text>
-                  <text x="49" font-size="32">the people</text>
-                  <text x="593" lang="ar" direction="rtl" font-family="serif" font-size="52">ٱلنَّاسِ</text>
-                  <path d="M635 -21l12 12 -12 12" stroke="var(--subtle)" stroke-width="4" fill="none"/>
-                  <text fill="var(--subtle)" font-size="28" y="64">Majrur; Harf Ta‘rif</text>
-                </g>
-                <g transform="translate(48 1352)">
-                  <text fill="var(--subtle)" font-size="24">3.</text>
-                  <text x="49" font-size="32">(are some) who</text>
-                  <text x="593" lang="ar" direction="rtl" font-family="serif" font-size="52">مَن</text>
-                  <path d="M635 -21l12 12 -12 12" stroke="var(--subtle)" stroke-width="4" fill="none"/>
-                  <text fill="var(--subtle)" font-size="28" y="64">Isim Maushul; Mubtada; Fi Mahalli Raf‘</text>
-                </g>
-              </g>
-            </svg>
-            <svg class="screen" data-view="ayah" y="59" width="758" height="1436" data-light="65" data-dark="889" viewBox="65 271 758 1436" aria-hidden="true"><image href="ayah.png" width="1712" height="1824"/></svg>
+        <button id="phones" type="button" title="تكبير معاينة التطبيق" aria-label="تكبير معاينة التطبيق" aria-haspopup="dialog" aria-controls="phone-detail">
+          <svg class="device" viewBox="0 0 380 772" lang="en" aria-hidden="true">
+            <use class="screen" href="#home-view"/><use href="#app-bars"/>
           </svg>
-        </div>
+        </button>
         <div class="modes" role="group" aria-label="المظهر">
           <button type="button" data-theme="light" aria-pressed="true">فاتح</button>
           <button type="button" data-theme="dark" aria-pressed="false">داكن</button>

@@ -84,13 +84,19 @@ document.addEventListener('focusin', event => {
   if (!event.target.closest('#nav, #menu')) toggleMenu(false);
 });
 
-// Open the same light screen at reading size without changing the app preview.
+// Clone the selected view at reading size, including its own app theme.
 const detail = document.getElementById('phone-detail');
-if (detail) {
-  const phone = document.querySelector('.hero-phone');
-  detail.append(phone.querySelector('.phone-screen').cloneNode(true));
-  phone.addEventListener('click', () => detail.showModal());
+if (detail && typeof detail.showModal === 'function') {
+  const heroLabel = detail.getAttribute('aria-label');
+  for (const trigger of document.querySelectorAll('[aria-controls="phone-detail"]')) {
+    trigger.addEventListener('click', () => {
+      detail.setAttribute('aria-label', trigger.dataset.screenLabel || heroLabel);
+      detail.append(trigger.querySelector('.device').cloneNode(true));
+      detail.showModal();
+    });
+  }
   detail.addEventListener('click', () => detail.close());
+  detail.addEventListener('close', () => detail.querySelector('.device')?.remove());
 }
 
 // Keep the original link as a fallback. Create the player only after a click.
@@ -126,7 +132,7 @@ matchSection();
 window.addEventListener('hashchange', matchSection);
 
 if (phones) {
-  const screens = phones.querySelectorAll('.screen');
+  const screen = phones.querySelector('.device');
   const views = [...document.querySelectorAll('#choices button')];
   const modes = [...document.querySelectorAll('.modes button')];
   const explain = document.getElementById('explain');
@@ -135,17 +141,12 @@ if (phones) {
   let theme = modes.find(mode => mode.dataset.theme === params.get('theme')) || modes[0];
 
   function show() {
-    phones.dataset.theme = theme.dataset.theme;
-    screens.forEach(screen => {
-      const crop = screen.querySelector('.crop') || screen;
-      const bounds = crop.getAttribute('viewBox').split(' ');
-      bounds[0] = theme.dataset.theme === 'dark' ? crop.dataset.dark : crop.dataset.light;
-      crop.setAttribute('viewBox', bounds.join(' '));
-      screen.classList.toggle('selected', screen.dataset.view === active.dataset.view);
-    });
+    screen.dataset.theme = theme.dataset.theme;
+    screen.querySelector('.screen').setAttribute('href', '#' + active.dataset.view + '-view');
     views.forEach(view => view.setAttribute('aria-pressed', String(view === active)));
     modes.forEach(mode => mode.setAttribute('aria-pressed', String(mode === theme)));
-    phones.setAttribute('aria-label', active.textContent + ' · ' + theme.textContent);
+    phones.dataset.screenLabel = active.textContent.trim() + ' · ' + theme.textContent.trim();
+    phones.setAttribute('aria-label', phones.title + ' — ' + phones.dataset.screenLabel);
     explain.textContent = active.dataset.description;
 
     // Retain only the public preview settings when changing languages.
