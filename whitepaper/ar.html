@@ -77,7 +77,7 @@
     .figures dd { margin: 0; font: 400 clamp(29px,3vw,40px)/1.2 var(--serif); color: var(--red); font-variant-numeric: lining-nums }
     .figures dt { color: var(--muted); font-size: 14px; line-height: 1.4; margin-top: 4px }
     .flow { padding: 0; margin: 24px 0 0; list-style: none; counter-reset: stage }
-    .flow li { position: relative; counter-increment: stage; padding: 0 0 24px 44px }
+    .flow li { position: relative; counter-increment: stage; padding: 0 0 24px; padding-inline-start: 44px }
     .flow li + li { margin: 0 }
     .flow li:last-child { padding-bottom: 0 }
     .flow li::before { content: counter(stage); position: absolute; inset-inline-start: 0; top: 0; width: 28px; height: 28px; border: 1px solid var(--divider); border-radius: 50%; color: var(--red); text-align: center; font: 16px/28px var(--serif) }
@@ -105,6 +105,10 @@
       #evaluation tbody th { width: 40% }
       #evaluation td { width: 30% }
     }
+    #references a { overflow-wrap: anywhere; text-decoration-thickness: 1px }
+    #references p { margin-top: 20px }
+    #references bdi { unicode-bidi: isolate }
+    .prose p a { line-height: inherit }
   </style>
 </head>
 <body id="top">
@@ -131,7 +135,8 @@
   <div class="cover">
     <small>شفافية الذكاء الاصطناعي · نسخة تجريبية</small>
     <h1>Glossa Qur’an<br><em>الورقة البيضاء التقنية</em></h1>
-    <p class="edition"><b>v1.0.0-Beta</b> · <time datetime="2026-01-01">1 يناير 2026</time>
+    <p class="edition"><b>v1.0.0-Beta</b> · الإصدار الأول <time datetime="2026-01-01">1 يناير 2026</time>
+      <span>آخر تحديث · <time datetime="2026-12-31">31 ديسمبر 2026</time></span>
       <span>إصدار أندرويد المشمول · <bdi dir="ltr">1.0.0-beta</bdi> (رقم البناء 18)</span>
     </p>
     <p>كيف يستخدم Glossa Qur’an الذكاء الاصطناعي، وما المصادر التي تستند إليها الإجابات، وما الذي يستطيع القارئ التحقق منه؟</p>
@@ -218,7 +223,7 @@
           </table>
           <p>قد يشرح المفسّر عدة آيات معًا. يميّز Glossa بين التفسير المباشر للآية والمقاطع ذات الصلة التي توضح السياق. وتقتصر <a href="#tafsir-driven-ai">إحصاءات التغطية</a> على التفسير المباشر.</p>
           <h3 id="arabic-corpus"><bdi dir="ltr">3.3</bdi> النحو والصرف</h3>
-          <p>تستند الملاحظات اللغوية إلى نصّ <a href="https://tanzil.net/">تنزيل</a> بالرسم العثماني ومدوّنة القرآن الكريم اللغوية (<a href="https://corpus.quran.com/download/">Quranic Arabic Corpus</a>) ومجموعة <a href="https://doi.org/10.17632/9yvrzxktmr.6">MASAQ v6</a>. تشمل المدوّنة الأجزاء الثلاثين وتضمّ <strong>77,429 مدخلًا للكلمات</strong> موزّعة على 6,236 آية. وتُحسب الكلمة المتكررة في كل موضع ترد فيه.</p>
+          <p>تستند الملاحظات اللغوية إلى نصّ <a href="https://tanzil.net/download/">تنزيل</a> بالرسم العثماني ومدوّنة القرآن الكريم اللغوية (<a href="https://corpus.quran.com/download/">Quranic Arabic Corpus</a>) ومجموعة <a href="https://data.mendeley.com/datasets/9yvrzxktmr/6">MASAQ v6</a>. تشمل المدوّنة الأجزاء الثلاثين وتضمّ <strong>77,429 مدخلًا للكلمات</strong> موزّعة على 6,236 آية. وتُحسب الكلمة المتكررة في كل موضع ترد فيه.</p>
           <p>يتضمّن إصدار 31 ديسمبر 2026 نتائج مراجعة لغوية ركّزت على 6,372 مدخلًا حُدّدت للمراجعة. وأكّدت الفحوص مطابقة مواضع الكلمات للنص المعروض في التطبيق. وقد تحتمل بعض الكلمات أكثر من وجه نحوي.</p>
         </div>
       </section>
@@ -256,7 +261,8 @@
           </table>
           <h3 id="evaluation-limits"><bdi dir="ltr">5.2</bdi> كيف نقرأ النتائج؟</h3>
           <p>استشهدت 59 إجابة في مجموعة الاختبار بنصوص التفسير، ولم تستوفِ 13 منها معايير التقييم. فوجود الاستشهاد وحده لا يضمن صحة الشرح.</p>
-          <p>هذه نتائج أولية تعبّر عن تقدير مراجع واحد، ولم يعتمدها مختصّ مستقل في التفسير. وفي اختبار لاحق تلقّينا 157 إجابة فقط من أصل 201 طلب، فاستبعدناه من المقارنة.</p>
+          <p>هذه نتائج أولية تعبّر عن تقدير مراجع واحد، ولم يعتمدها مختصّ مستقل في التفسير.</p>
+          <p>أسفر اختبار لاحق عن 157 إجابة من أصل 201 حالة مخطّط لها. ومن الحالات الـ44 المتبقية، لم يبدأ اختبار 39 حالة، وحدثت أخطاء في الخادم في أربع حالات، ولم تتأكد نتيجة حالة واحدة. لذلك لم ندرج هذا الاختبار غير المكتمل في الجدول.</p>
         </div>
       </section>
       <section id="responsible-ai">
@@ -274,18 +280,30 @@
       </section>
       <section id="changelog">
         <h2><span aria-hidden="true">07</span>سجل التغييرات</h2>
-        <p><strong>31 ديسمبر 2026</strong> · أضفنا <a href="#evaluation">نتائج التقييم</a> و<a href="#responsible-ai">إرشادات الاستخدام المسؤول للذكاء الاصطناعي</a>.</p>
-        <p><strong>31 ديسمبر 2026</strong> · نشرنا قسمَي <a href="#knowledge-base">قاعدة المعرفة</a> و<a href="#methodology">منهجية الذكاء الاصطناعي</a>.</p>
-        <p><strong>31 ديسمبر 2026</strong> · نشرنا <a href="#overview">نظرة عامة</a> مع إحصاءات تغطية كتب التفسير، ووثّقنا <a href="#architecture">بنية النظام</a>.</p>
-        <p><strong>v1.0.0-Beta</strong> · 1 يناير 2026<br>المخطط الأولي للأقسام الثمانية. ستُضاف التفاصيل التقنية ونتائج التقييم لاحقًا.</p>
+        <p><strong>v1.0.0-Beta</strong> · 1 يناير 2026<br>نشرنا المخطط الأولي للأقسام الثمانية.</p>
       </section>
       <section id="references">
         <h2><span aria-hidden="true">08</span>المراجع</h2>
-        <p>طبعات كتب التفسير ومجموعات البيانات اللغوية والأبحاث التي تستشهد بها هذه الورقة.</p>
+        <div class="prose">
+          <h3 id="text-sources"><bdi dir="ltr">8.1</bdi> النص القرآني وترجمات المعاني</h3>
+          <p><strong>النص العربي والخط</strong><br><bdi dir="ltr"><a href="https://github.com/nuqayah/qpc-fonts/tree/8a4f39d563ea69c994416a1692827e38156c548d/text-mushafs/UthmanicHafs_V22">QPC Hafs v22 · King Fahd Complex / Nuqayah</a></bdi></p>
+          <p><strong>صفحات مصحف المدينة المنوّرة</strong><br><bdi dir="ltr"><a href="https://github.com/quran/quran.com-images">Quran.com Images</a></bdi></p>
+          <p><strong>ترجمتا المعاني الإنجليزية والإندونيسية</strong><br><bdi dir="ltr"><a href="https://alquran.cloud/api">Al Quran Cloud</a></bdi> · <bdi dir="ltr">en.sahih</bdi> · <bdi dir="ltr">id.indonesian</bdi></p>
+          <h3 id="study-sources"><bdi dir="ltr">8.2</bdi> التفاسير والموارد اللغوية</h3>
+          <p><strong>النسخ الرقمية</strong><br><bdi dir="ltr"><a href="https://qul.tarteel.ai/resources/tafsir">Quranic Universal Library</a></bdi> · <bdi dir="ltr"><a href="https://github.com/spa5k/tafsir_api/tree/311a038bf532fa84566ca1bb2cdbeb210da3d5ed/tafsir">spa5k / tafsir_api</a></bdi><br>راجع <a href="#tafsir-collection">الكتب التسعة بحسب مصدرها</a>.</p>
+          <p><strong>النص العربي لدراسة الكلمات</strong><br><bdi dir="ltr"><a href="https://tanzil.net/download/">Tanzil · Uthmani</a></bdi></p>
+          <p><strong>الصرف والنحو</strong><br><bdi dir="ltr"><a href="https://corpus.quran.com/download/">Kais Dukes · Quranic Arabic Corpus v0.4 (2011)</a></bdi><br><bdi dir="ltr"><a href="https://data.mendeley.com/datasets/9yvrzxktmr/6">Majdi Sawalha et al. · MASAQ v6 (2024)</a></bdi> · <bdi dir="ltr">CC BY-NC 3.0</bdi></p>
+          <p><strong>معاني الكلمات بالإندونيسية</strong><br><bdi dir="ltr"><a href="https://github.com/SadaqaWorks/Word-By-Word-Quran-Android/tree/b56b5fa05ea061ecea3f9058e86763b3f8601dcc">Sadman Samee · SadaqaWorks</a></bdi></p>
+          <h3 id="glossa-records"><bdi dir="ltr">8.3</bdi> سجلات Glossa الداخلية</h3>
+          <p>تبيّن المصادر العامة أعلاه المواد التي يستخدمها التطبيق. وتوثّق السجلات الداخلية التالية الفحوص التي أجراها فريق Glossa ونتائجها.</p>
+          <p><strong>مراجعة فهرس التفسير، 27 ديسمبر 2026</strong><br>مصدر <a href="#tafsir-driven-ai">إحصاءات التغطية</a> وعدد الروابط المستبعدة.</p>
+          <p><strong>مراجعة النحو والصرف، 31 ديسمبر 2026</strong><br>مصدر بيانات <a href="#arabic-corpus">عدد مداخل الكلمات ونطاق المراجعة</a>.</p>
+          <p><strong>مدوّنة تقييم دراسة القرآن، 27 ديسمبر 2026</strong><br>يعرض <a href="#evaluation">جدول التقييم</a> نتائج الاختبار الأولي للكتب التسعة على إصدار أندرويد <bdi dir="ltr">0.9.7-alpha</bdi>. ولا تُنشر أسئلة الاختبار أو الإجابات الفردية.</p>
+        </div>
       </section>
       <section id="archive">
         <h2>أرشيف الإصدارات</h2>
-        <p><a href="/whitepaper/archive/v1.0.0-Beta/ar.html">v1.0.0-Beta</a> · 1 يناير 2026 · الإصدار الأول</p>
+        <p><a href="/whitepaper/archive/v1.0.0-Beta/ar.html">v1.0.0-Beta</a> · 1 يناير 2026 · المخطط الأولي</p>
       </section>
       <a class="return" href="#top">العودة إلى الأعلى ↑</a>
     </div>

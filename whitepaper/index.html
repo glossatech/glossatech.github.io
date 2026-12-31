@@ -77,7 +77,7 @@
     .figures dd { margin: 0; font: 400 clamp(29px,3vw,40px)/1.2 var(--serif); color: var(--red); font-variant-numeric: lining-nums }
     .figures dt { color: var(--muted); font-size: 14px; line-height: 1.4; margin-top: 4px }
     .flow { padding: 0; margin: 24px 0 0; list-style: none; counter-reset: stage }
-    .flow li { position: relative; counter-increment: stage; padding: 0 0 24px 44px }
+    .flow li { position: relative; counter-increment: stage; padding: 0 0 24px; padding-inline-start: 44px }
     .flow li + li { margin: 0 }
     .flow li:last-child { padding-bottom: 0 }
     .flow li::before { content: counter(stage); position: absolute; inset-inline-start: 0; top: 0; width: 28px; height: 28px; border: 1px solid var(--divider); border-radius: 50%; color: var(--red); text-align: center; font: 16px/28px var(--serif) }
@@ -105,6 +105,10 @@
       #evaluation tbody th { width: 40% }
       #evaluation td { width: 30% }
     }
+    #references a { overflow-wrap: anywhere; text-decoration-thickness: 1px }
+    #references p { margin-top: 20px }
+    #references bdi { unicode-bidi: isolate }
+    .prose p a { line-height: inherit }
   </style>
 </head>
 <body id="top">
@@ -131,7 +135,8 @@
   <div class="cover">
     <small>AI transparency · Beta</small>
     <h1>Glossa Qur’an<br><em>Technical Whitepaper</em></h1>
-    <p class="edition"><b>v1.0.0-Beta</b> · <time datetime="2026-01-01">1 January 2026</time>
+    <p class="edition"><b>v1.0.0-Beta</b> · First edition <time datetime="2026-01-01">1 January 2026</time>
+      <span>Updated · <time datetime="2026-12-31">31 December 2026</time></span>
       <span>Android version covered · 1.0.0-beta (build 18)</span>
     </p>
     <p>How Glossa Qur’an uses AI, which sources inform its answers, and what readers can verify.</p>
@@ -218,7 +223,7 @@
           </table>
           <p>A commentator may discuss several ayahs together. Glossa distinguishes direct commentary from related passages that can provide context. The <a href="#tafsir-driven-ai">coverage figures</a> count only direct commentary.</p>
           <h3 id="arabic-corpus">3.3 Arabic grammar and morphology</h3>
-          <p>The study notes draw on <a href="https://tanzil.net/">Tanzil</a>’s Uthmani text, the <a href="https://corpus.quran.com/download/">Quranic Arabic Corpus</a> and <a href="https://doi.org/10.17632/9yvrzxktmr.6">MASAQ v6</a>. They cover all 30 juz, with <strong>77,429 word entries</strong> across 6,236 ayahs. Repeated words count separately at each position.</p>
+          <p>The study notes draw on <a href="https://tanzil.net/download/">Tanzil</a>’s Uthmani text, the <a href="https://corpus.quran.com/download/">Quranic Arabic Corpus</a> and <a href="https://data.mendeley.com/datasets/9yvrzxktmr/6">MASAQ v6</a>. They cover all 30 juz, with <strong>77,429 word entries</strong> across 6,236 ayahs. Repeated words count separately at each position.</p>
           <p>The 31 December 2026 edition includes a targeted review of 6,372 flagged entries. Checks confirmed that word positions align with the reader. Individual grammatical analyses can still be open to interpretation.</p>
         </div>
       </section>
@@ -256,7 +261,8 @@
           </table>
           <h3 id="evaluation-limits">5.2 How to read the results</h3>
           <p>On the test set, 59 answers cited tafsir. Of those, 13 fell short of the review criteria. A citation alone cannot establish that an explanation is correct.</p>
-          <p>These findings are preliminary. They reflect one reviewer’s assessment and have no independent scholarly endorsement. A later run returned only 157 of 201 answers, so we excluded it from the comparison.</p>
+          <p>These findings are preliminary. They reflect one reviewer’s assessment and have no independent scholarly endorsement.</p>
+          <p>A later run produced 157 answers across 201 planned cases. Of the other 44 cases, 39 were never started, four returned server errors and one had no confirmed outcome. We excluded this incomplete run from the table.</p>
         </div>
       </section>
       <section id="responsible-ai">
@@ -274,18 +280,30 @@
       </section>
       <section id="changelog">
         <h2><span aria-hidden="true">07</span>Changelog</h2>
-        <p><strong>31 December 2026</strong> · Added <a href="#evaluation">evaluation results</a> and <a href="#responsible-ai">responsible AI guidance</a>.</p>
-        <p><strong>31 December 2026</strong> · Published the <a href="#knowledge-base">knowledge base</a> and <a href="#methodology">AI methodology</a> sections.</p>
-        <p><strong>31 December 2026</strong> · Published the <a href="#overview">Overview</a> with tafsir coverage figures and documented the <a href="#architecture">system architecture</a>.</p>
-        <p><strong>v1.0.0-Beta</strong> · 1 January 2026<br>First outline of the eight sections. Technical details and evaluation results will follow.</p>
+        <p><strong>v1.0.0-Beta</strong> · 1 January 2026<br>Published the initial outline of all eight sections.</p>
       </section>
       <section id="references">
         <h2><span aria-hidden="true">08</span>References</h2>
-        <p>Editions of tafsir, linguistic datasets and research cited in the whitepaper.</p>
+        <div class="prose">
+          <h3 id="text-sources"><bdi dir="ltr">8.1</bdi> Qur’anic text and translations</h3>
+          <p><strong>Arabic text and typeface</strong><br><bdi dir="ltr"><a href="https://github.com/nuqayah/qpc-fonts/tree/8a4f39d563ea69c994416a1692827e38156c548d/text-mushafs/UthmanicHafs_V22">QPC Hafs v22 · King Fahd Complex / Nuqayah</a></bdi></p>
+          <p><strong>Madinah Mushaf pages</strong><br><bdi dir="ltr"><a href="https://github.com/quran/quran.com-images">Quran.com Images</a></bdi></p>
+          <p><strong>English and Indonesian translations</strong><br><bdi dir="ltr"><a href="https://alquran.cloud/api">Al Quran Cloud</a></bdi> · <bdi dir="ltr">en.sahih</bdi> · <bdi dir="ltr">id.indonesian</bdi></p>
+          <h3 id="study-sources"><bdi dir="ltr">8.2</bdi> Tafsir and language resources</h3>
+          <p><strong>Digital editions</strong><br><bdi dir="ltr"><a href="https://qul.tarteel.ai/resources/tafsir">Quranic Universal Library</a></bdi> · <bdi dir="ltr"><a href="https://github.com/spa5k/tafsir_api/tree/311a038bf532fa84566ca1bb2cdbeb210da3d5ed/tafsir">spa5k / tafsir_api</a></bdi><br>See the <a href="#tafsir-collection">nine works grouped by source</a>.</p>
+          <p><strong>Arabic text for word study</strong><br><bdi dir="ltr"><a href="https://tanzil.net/download/">Tanzil · Uthmani</a></bdi></p>
+          <p><strong>Morphology and syntax</strong><br><bdi dir="ltr"><a href="https://corpus.quran.com/download/">Kais Dukes · Quranic Arabic Corpus v0.4 (2011)</a></bdi><br><bdi dir="ltr"><a href="https://data.mendeley.com/datasets/9yvrzxktmr/6">Majdi Sawalha et al. · MASAQ v6 (2024)</a></bdi> · <bdi dir="ltr">CC BY-NC 3.0</bdi></p>
+          <p><strong>Indonesian word meanings</strong><br><bdi dir="ltr"><a href="https://github.com/SadaqaWorks/Word-By-Word-Quran-Android/tree/b56b5fa05ea061ecea3f9058e86763b3f8601dcc">Sadman Samee · SadaqaWorks</a></bdi></p>
+          <h3 id="glossa-records"><bdi dir="ltr">8.3</bdi> Glossa’s internal records</h3>
+          <p>The public sources above identify the materials Glossa uses. The following internal records document Glossa’s own checks and results.</p>
+          <p><strong>Tafsir index review, 27 December 2026</strong><br>Source of the <a href="#tafsir-driven-ai">coverage figures</a> and exclusions.</p>
+          <p><strong>Grammar and morphology review, 31 December 2026</strong><br>Source of the <a href="#arabic-corpus">word counts and review scope</a>.</p>
+          <p><strong>Quranic Evaluation Corpus, 27 December 2026</strong><br>The <a href="#evaluation">evaluation table</a> reports the nine-work baseline for Android <bdi dir="ltr">0.9.7-alpha</bdi>. The underlying questions and individual responses remain private.</p>
+        </div>
       </section>
       <section id="archive">
         <h2>Version archive</h2>
-        <p><a href="/whitepaper/archive/v1.0.0-Beta/">v1.0.0-Beta</a> · 1 January 2026 · First edition</p>
+        <p><a href="/whitepaper/archive/v1.0.0-Beta/">v1.0.0-Beta</a> · 1 January 2026 · Initial outline</p>
       </section>
       <a class="return" href="#top">Back to top ↑</a>
     </div>

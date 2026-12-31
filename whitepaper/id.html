@@ -77,7 +77,7 @@
     .figures dd { margin: 0; font: 400 clamp(29px,3vw,40px)/1.2 var(--serif); color: var(--red); font-variant-numeric: lining-nums }
     .figures dt { color: var(--muted); font-size: 14px; line-height: 1.4; margin-top: 4px }
     .flow { padding: 0; margin: 24px 0 0; list-style: none; counter-reset: stage }
-    .flow li { position: relative; counter-increment: stage; padding: 0 0 24px 44px }
+    .flow li { position: relative; counter-increment: stage; padding: 0 0 24px; padding-inline-start: 44px }
     .flow li + li { margin: 0 }
     .flow li:last-child { padding-bottom: 0 }
     .flow li::before { content: counter(stage); position: absolute; inset-inline-start: 0; top: 0; width: 28px; height: 28px; border: 1px solid var(--divider); border-radius: 50%; color: var(--red); text-align: center; font: 16px/28px var(--serif) }
@@ -105,6 +105,10 @@
       #evaluation tbody th { width: 40% }
       #evaluation td { width: 30% }
     }
+    #references a { overflow-wrap: anywhere; text-decoration-thickness: 1px }
+    #references p { margin-top: 20px }
+    #references bdi { unicode-bidi: isolate }
+    .prose p a { line-height: inherit }
   </style>
 </head>
 <body id="top">
@@ -131,7 +135,8 @@
   <div class="cover">
     <small>Transparansi AI · Beta</small>
     <h1>Glossa Qur’an<br><em>Whitepaper Teknis</em></h1>
-    <p class="edition"><b>v1.0.0-Beta</b> · <time datetime="2026-01-01">1 Januari 2026</time>
+    <p class="edition"><b>v1.0.0-Beta</b> · Edisi pertama <time datetime="2026-01-01">1 Januari 2026</time>
+      <span>Diperbarui · <time datetime="2026-12-31">31 Desember 2026</time></span>
       <span>Versi Android yang dibahas · 1.0.0-beta (build 18)</span>
     </p>
     <p>Cara Glossa Qur’an menggunakan AI, sumber yang mendasari jawabannya, dan hal yang dapat diperiksa pembaca.</p>
@@ -218,7 +223,7 @@
           </table>
           <p>Seorang mufasir dapat membahas beberapa ayat sekaligus. Glossa membedakan tafsir langsung dari kutipan terkait yang memberi konteks tambahan. Perhitungan <a href="#tafsir-driven-ai">cakupan tafsir</a> hanya mencakup tafsir langsung.</p>
           <h3 id="arabic-corpus">3.3 Tata bahasa dan morfologi Arab</h3>
-          <p>Catatan kebahasaan mengacu pada teks Utsmani <a href="https://tanzil.net/">Tanzil</a>, <a href="https://corpus.quran.com/download/">Quranic Arabic Corpus</a>, dan <a href="https://doi.org/10.17632/9yvrzxktmr.6">MASAQ v6</a>. Korpus ini mencakup 30 juz dengan <strong>77.429 entri kata</strong> dalam 6.236 ayat. Kata yang berulang dihitung setiap kali muncul.</p>
+          <p>Catatan kebahasaan mengacu pada teks Utsmani <a href="https://tanzil.net/download/">Tanzil</a>, <a href="https://corpus.quran.com/download/">Quranic Arabic Corpus</a>, dan <a href="https://data.mendeley.com/datasets/9yvrzxktmr/6">MASAQ v6</a>. Korpus ini mencakup 30 juz dengan <strong>77.429 entri kata</strong> dalam 6.236 ayat. Kata yang berulang dihitung setiap kali muncul.</p>
           <p>Edisi 31 Desember 2026 memuat hasil tinjauan khusus atas 6.372 entri yang ditandai untuk diperiksa. Posisi kata telah dicocokkan dengan teks dalam aplikasi. Analisis tata bahasa untuk kata tertentu masih dapat berbeda menurut penafsiran.</p>
         </div>
       </section>
@@ -256,7 +261,8 @@
           </table>
           <h3 id="evaluation-limits">5.2 Cara membaca hasil</h3>
           <p>Dalam kelompok uji, 59 jawaban mengutip tafsir. Dari jumlah itu, 13 belum memenuhi kriteria penilaian. Adanya kutipan saja tidak menjamin kebenaran penjelasan.</p>
-          <p>Hasil awal ini mencerminkan penilaian satu orang dan belum mendapat pengesahan independen dari ahli tafsir. Pengujian berikutnya hanya menghasilkan 157 jawaban dari 201 permintaan sehingga tidak kami sertakan dalam perbandingan.</p>
+          <p>Hasil awal ini mencerminkan penilaian satu orang dan belum mendapat pengesahan independen dari ahli tafsir.</p>
+          <p>Pengujian lanjutan menghasilkan 157 jawaban dari 201 kasus yang direncanakan. Dari 44 kasus lainnya, 39 belum dijalankan, empat mengalami kesalahan server, dan satu belum diketahui hasilnya. Tabel di atas tidak mencakup pengujian yang belum selesai ini.</p>
         </div>
       </section>
       <section id="responsible-ai">
@@ -274,18 +280,30 @@
       </section>
       <section id="changelog">
         <h2><span aria-hidden="true">07</span>Riwayat perubahan</h2>
-        <p><strong>31 Desember 2026</strong> · Kami menambahkan <a href="#evaluation">hasil evaluasi</a> dan <a href="#responsible-ai">panduan penggunaan AI yang bertanggung jawab</a>.</p>
-        <p><strong>31 Desember 2026</strong> · Kami menerbitkan bagian <a href="#knowledge-base">basis pengetahuan</a> dan <a href="#methodology">metodologi AI</a>.</p>
-        <p><strong>31 Desember 2026</strong> · Kami menerbitkan <a href="#overview">Ikhtisar</a> beserta angka cakupan tafsir dan mendokumentasikan <a href="#architecture">arsitektur sistem</a>.</p>
-        <p><strong>v1.0.0-Beta</strong> · 1 Januari 2026<br>Kerangka awal delapan bagian. Rincian teknis dan hasil evaluasi akan menyusul.</p>
+        <p><strong>v1.0.0-Beta</strong> · 1 Januari 2026<br>Menerbitkan kerangka awal delapan bagian.</p>
       </section>
       <section id="references">
         <h2><span aria-hidden="true">08</span>Referensi</h2>
-        <p>Edisi kitab tafsir, kumpulan data linguistik, dan penelitian yang dirujuk dalam whitepaper ini.</p>
+        <div class="prose">
+          <h3 id="text-sources"><bdi dir="ltr">8.1</bdi> Teks Al-Qur’an dan terjemahan</h3>
+          <p><strong>Teks Arab dan jenis huruf</strong><br><bdi dir="ltr"><a href="https://github.com/nuqayah/qpc-fonts/tree/8a4f39d563ea69c994416a1692827e38156c548d/text-mushafs/UthmanicHafs_V22">QPC Hafs v22 · King Fahd Complex / Nuqayah</a></bdi></p>
+          <p><strong>Halaman Mushaf Madinah</strong><br><bdi dir="ltr"><a href="https://github.com/quran/quran.com-images">Quran.com Images</a></bdi></p>
+          <p><strong>Terjemahan Inggris dan Indonesia</strong><br><bdi dir="ltr"><a href="https://alquran.cloud/api">Al Quran Cloud</a></bdi> · <bdi dir="ltr">en.sahih</bdi> · <bdi dir="ltr">id.indonesian</bdi></p>
+          <h3 id="study-sources"><bdi dir="ltr">8.2</bdi> Tafsir dan sumber kebahasaan</h3>
+          <p><strong>Edisi digital</strong><br><bdi dir="ltr"><a href="https://qul.tarteel.ai/resources/tafsir">Quranic Universal Library</a></bdi> · <bdi dir="ltr"><a href="https://github.com/spa5k/tafsir_api/tree/311a038bf532fa84566ca1bb2cdbeb210da3d5ed/tafsir">spa5k / tafsir_api</a></bdi><br>Lihat <a href="#tafsir-collection">sembilan kitab menurut sumbernya</a>.</p>
+          <p><strong>Teks Arab untuk kajian kata</strong><br><bdi dir="ltr"><a href="https://tanzil.net/download/">Tanzil · Uthmani</a></bdi></p>
+          <p><strong>Morfologi dan sintaksis</strong><br><bdi dir="ltr"><a href="https://corpus.quran.com/download/">Kais Dukes · Quranic Arabic Corpus v0.4 (2011)</a></bdi><br><bdi dir="ltr"><a href="https://data.mendeley.com/datasets/9yvrzxktmr/6">Majdi Sawalha et al. · MASAQ v6 (2024)</a></bdi> · <bdi dir="ltr">CC BY-NC 3.0</bdi></p>
+          <p><strong>Makna kata dalam bahasa Indonesia</strong><br><bdi dir="ltr"><a href="https://github.com/SadaqaWorks/Word-By-Word-Quran-Android/tree/b56b5fa05ea061ecea3f9058e86763b3f8601dcc">Sadman Samee · SadaqaWorks</a></bdi></p>
+          <h3 id="glossa-records"><bdi dir="ltr">8.3</bdi> Catatan internal Glossa</h3>
+          <p>Sumber publik di atas menunjukkan bahan yang digunakan Glossa. Catatan internal berikut mendokumentasikan pemeriksaan dan hasil evaluasi Glossa.</p>
+          <p><strong>Tinjauan indeks tafsir, 27 Desember 2026</strong><br>Dasar perhitungan <a href="#tafsir-driven-ai">cakupan tafsir</a> dan jumlah pasangan yang dikecualikan.</p>
+          <p><strong>Tinjauan tata bahasa dan morfologi, 31 Desember 2026</strong><br>Sumber data tentang <a href="#arabic-corpus">jumlah entri kata dan cakupan tinjauan</a>.</p>
+          <p><strong>Korpus Evaluasi Al-Qur’an, 27 Desember 2026</strong><br>Hasil dalam <a href="#evaluation">tabel evaluasi</a> berasal dari pengujian awal sembilan kitab pada Android <bdi dir="ltr">0.9.7-alpha</bdi>. Daftar pertanyaan dan jawaban individual tidak dipublikasikan.</p>
+        </div>
       </section>
       <section id="archive">
         <h2>Arsip versi</h2>
-        <p><a href="/whitepaper/archive/v1.0.0-Beta/id.html">v1.0.0-Beta</a> · 1 Januari 2026 · Edisi pertama</p>
+        <p><a href="/whitepaper/archive/v1.0.0-Beta/id.html">v1.0.0-Beta</a> · 1 Januari 2026 · Kerangka awal</p>
       </section>
       <a class="return" href="#top">Kembali ke atas ↑</a>
     </div>
