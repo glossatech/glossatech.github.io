@@ -17,20 +17,13 @@
       if (localStorage.getItem('glossa-site-theme') === 'dark') document.documentElement.classList.add('night');
     } catch {}
   </script>
-  <link rel="stylesheet" href="style.css?v=c35b525d">
+  <link rel="stylesheet" href="style.css?v=20b073a6">
   <script defer src="app.js?v=cc3aafcf"></script>
   <title>Glossa Qur’an — Baca dan pahami Al-Qur’an</title>
 </head>
 <body id="top" class="landing">
 <a class="skip" href="#content">Langsung ke isi</a>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
-<!-- Keep the red ink and turn the dark linework into ivory on a dark page. -->
-<filter id="night-ink" color-interpolation-filters="sRGB">
-  <feColorMatrix type="matrix" values="0 -1.04 0 0 1
-    -.78 -.12 0 0 .87
-    -.70 -.10 0 0 .77
-    0 0 0 1 0"/>
-</filter>
 <!-- Tint the light screenshots without changing the original artwork or the phone frame. -->
 <filter id="sepia-paper" color-interpolation-filters="sRGB">
   <feComponentTransfer>
@@ -73,7 +66,40 @@
         <a class="see" aria-haspopup="dialog" aria-controls="trailer" href="https://youtu.be/D_tnvqGv9us" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor" stroke="none"/></svg>Tonton video</a>
       </div>
     </div>
-    <img class="art" src="book.webp" width="1402" height="1122" alt="" fetchpriority="high">
+    <div class="study-art" role="img" aria-label="Ayah Chat Glossa dalam mode terang, dengan Tafsir Ibnu Katsir dan catatan pribadi.">
+      <svg class="rosette" viewBox="-250 -250 500 500" aria-hidden="true">
+        <defs>
+          <g id="petal">
+            <path d="M0-244 20-217 73-178 89-124 54-78 0-58-54-78-89-124-73-178-20-217Z"/>
+            <path d="M0-213 35-171 29-137 0-112-29-137-35-171Z M0-233 11-219 0-205-11-219Z"/>
+          </g>
+          <g id="quarter">
+            <use href="#petal"/>
+            <use href="#petal" transform="rotate(22.5)"/>
+            <use href="#petal" transform="rotate(45)"/>
+            <use href="#petal" transform="rotate(67.5)"/>
+          </g>
+        </defs>
+        <use href="#quarter"/>
+        <use href="#quarter" transform="rotate(90)"/>
+        <use href="#quarter" transform="rotate(180)"/>
+        <use href="#quarter" transform="rotate(270)"/>
+      </svg>
+      <div class="hero-phone">
+        <!-- Show only the light Ayah Chat screen, independent of both theme selectors. -->
+        <svg viewBox="64 211 760 1544" aria-hidden="true">
+          <image href="ayah.png" width="1712" height="1824"/>
+        </svg>
+      </div>
+      <div class="study-slip tafsir-slip">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#book"/></svg>
+        <span>Tafsir<br>Ibnu Katsir</span>
+      </div>
+      <div class="study-slip notes-slip">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#note"/></svg>
+        <span>Catatanku</span>
+      </div>
+    </div>
   </section>
   <section id="fitur" class="wrap tiles" aria-label="Fitur">
     <article><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#book"/></svg><h2>Mushaf Madinah</h2><p>Baca 604 halaman mushaf dan bandingkan terjemahan bahasa Indonesia dan Inggris.</p></article>
