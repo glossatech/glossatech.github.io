@@ -115,6 +115,12 @@ header { border-bottom: 1px solid var(--line) }
 .screen.selected { display: block }
 .screen .crop { width: 758px; height: 1540px }
 .study { fill: #191816; font-family: Arial,sans-serif }
+.study text[lang="ar"] {
+  font-family: "Noto Naskh Arabic", "Geeza Pro", "Amiri", "mry_KacstQurn", "Traditional Arabic", Arial, sans-serif;
+  letter-spacing: normal;
+  unicode-bidi: isolate;
+  text-rendering: geometricPrecision
+}
 .dark .study { fill: #fafafa }
 .modes { border: 1px solid #d8cfc0; background: #fbfaf7; padding: 4px; border-radius: 44px }
 .modes button { min-width: 84px; min-height: 38px; border-radius: inherit; font-size: 14px }
@@ -163,6 +169,7 @@ footer { background: #231f1d; color: #fcfaf6; padding-block: 65px 28px }
 .article a:hover{color:#851322}
 
 html[dir=rtl] :is(h1, h2, .hero h1 em, small, .tag, #choices button) { letter-spacing: normal; line-height: 1.35 }
+html[dir=rtl] .paper-head time { display: inline-block; unicode-bidi: isolate }
 html[dir=rtl] .hero h1 { font-size: min(5.8vw,82px) }
 html[dir=rtl] .hero h1 em { font-style: normal }
 html[dir=rtl] .hero p { font-size: 20px }
@@ -208,7 +215,8 @@ html[dir=rtl] :is(.article p,.article li, .tiles p, .faq p, #explain) { line-hei
   .brand img { width: 34px }
   .tools { gap: 10px }
   .hero { grid-template-columns: 1fr; gap: 36px; text-align: center; padding-block: 44px 40px }
-  .hero h1, html[dir=rtl] .hero h1 { font-size: min(11.6vw,72px); margin-block: 21px 18px }
+  .hero h1, html[dir=rtl] .paper-head time { display: inline-block; unicode-bidi: isolate }
+html[dir=rtl] .hero h1 { font-size: min(11.6vw,72px); margin-block: 21px 18px }
   .hero p { max-width: 420px; margin: auto; text-wrap: balance }
   .actions, .tag { justify-content: center }
   .hero .art { width: min(95%, 430px); margin: auto }

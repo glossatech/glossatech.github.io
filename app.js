@@ -7,7 +7,11 @@ function toggleMenu(open) {
   bar.classList.toggle('open', open);
   menuButton.setAttribute('aria-expanded', String(open));
 }
-menuButton.addEventListener('click', () => toggleMenu(!bar.classList.contains('open')));
+menuButton.addEventListener('click', event => {
+  const open = !bar.classList.contains('open');
+  toggleMenu(open);
+  if (open && event.detail === 0) document.querySelector('#nav a').focus();
+});
 document.addEventListener('click', event => {
   if (!menuButton.contains(event.target)) toggleMenu(false);
 });
@@ -31,7 +35,7 @@ document.addEventListener('keydown', event => {
 });
 document.addEventListener('focusin', event => {
   if (!picker.contains(event.target)) picker.open = false;
-  if (!bar.contains(event.target)) toggleMenu(false);
+  if (!event.target.closest('#nav, #menu')) toggleMenu(false);
 });
 const phones = document.getElementById('phones');
 
