@@ -83,13 +83,21 @@ header { border-bottom: 1px solid var(--line) }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   :root { --theme-fade: 340ms cubic-bezier(.4,0,.2,1) }
-  body, header, #nav, a, button, summary, .languages div, .tag, .tag i,
-  .hero h1 em, p, small, .rosette, .study-slip, .study-slip svg,
-  .study-slip::before, .study-slip::after, .tiles, .tiles article, .tiles svg,
-  #preview, #choices, .visual::before, .visual::after, .modes,
-  .faq details, .faq summary::after, footer, .paper-head, .sheet-index,
-  .sheet-index strong, .article section, .article strong, .article li, .article li::marker {
-    transition: background-color var(--theme-fade), color var(--theme-fade),
+  /* Let inherited text follow its parent. A second color transition lags behind it. */
+  body, .tag, .hero h1 em, p, small, .rosette, .study-slip svg, .tiles svg,
+  .faq summary::after, .sheet-index, .sheet-index strong, .article strong,
+  .article li, .article li::marker {
+    transition: color var(--theme-fade), background-color var(--theme-fade)
+  }
+  header, #nav, .languages div, .tag i, .study-slip, .study-slip::before, .study-slip::after,
+  .tiles, .tiles article, #preview, #choices, .visual::before, .visual::after, .modes,
+  .faq details, footer, .paper-head, .article section, #phones, .primary {
+    transition: background-color var(--theme-fade), border-color var(--theme-fade), box-shadow var(--theme-fade)
+  }
+  a:where(.bar a, .see), summary, .site-theme, .modes button { color: var(--ink) }
+  .bar a, .see, summary, .site-theme, .modes button, #choices button, .faq p a,
+  .article a, .sheet-index a:last-child {
+    transition: color var(--theme-fade), background-color var(--theme-fade),
                 border-color var(--theme-fade), box-shadow var(--theme-fade)
   }
   .study-art {
@@ -423,6 +431,7 @@ html[dir=rtl] :is(.article p,.article li, .tiles p, .faq p, #explain) { line-hei
   .showcase h2 { margin: 11px 0 24px }
   #choices { display: grid; grid-template-columns: 1fr 1fr; border: none; gap: 6px }
   #choices button { justify-content: center; text-align: center; border: 1px solid var(--divider); border-radius: 9px; font: 15px/1.35 Arial,sans-serif; padding: 8px; min-height: 46px; letter-spacing: 0 }
+  #choices button:last-child:nth-child(odd) { grid-column: 1 / -1 }
   #choices [aria-pressed=true] { background: var(--panel) }
   #choices svg, #choices button::before { display: none }
   #explain { margin: 17px auto 0; font-size: 15px; min-height: 5em; text-wrap: balance }

@@ -18,7 +18,7 @@
     } catch {}
   </script>
   <link rel="preload" as="image" href="page-3-ink.webp">
-  <link rel="stylesheet" href="style.css?v=7c9c24e0">
+  <link rel="stylesheet" href="style.css?v=1b6e3727">
   <script defer src="app.js?v=9e68dba0"></script>
   <title>Glossa Qur’an — Baca dan pahami Al-Qur’an</title>
 </head>
@@ -218,6 +218,51 @@
   <circle cx="336" cy="706" r="16" opacity=".08"/>
   <path d="M336 713v-14m-6.5 6.5 6.5-6.5 6.5 6.5" stroke="var(--subtle)" stroke-width="1.8" fill="none"/>
 </g>
+<!-- Notes for one ayah. These are sample reflections, not a user's saved notes. -->
+<g id="note-frame">
+  <path d="M18 58H334" stroke="var(--rule)" stroke-width="1"/>
+  <path d="M324 24v.1m0 5.9v.1m0 5.9v.1" stroke="currentColor" stroke-width="3.3"/>
+</g>
+<g id="notes-view">
+  <rect y="30" width="380" height="718" fill="var(--canvas)"/>
+  <rect y="30" width="380" height="56" fill="#101010"/>
+  <g fill="#f8f8f8" text-anchor="middle">
+    <path d="M32 58H16m7-7-7 7 7 7" fill="none" stroke="#f8f8f8" stroke-width="2"/>
+    <text x="190" y="54" font-weight="600">Notes</text>
+    <text x="190" y="72" font-size="12" fill="#c8c8c8">Al-Faatiha • Verse 6</text>
+    <path d="M347 53h2v2h-2zm4 0h14v2h-14zm-4 4h2v2h-2zm4 0h14v2h-14zm-4 4h2v2h-2zm4 0h14v2h-14z"/>
+  </g>
+  <g transform="translate(14 100)">
+    <rect width="352" height="136" rx="16" fill="var(--card)"/>
+    <use href="#note-frame"/>
+    <text x="18" y="36" font-weight="600">🧭 Asking for guidance</text>
+    <text x="18" y="88">Before I reply to that message, I want
+      <tspan x="18" dy="24">to pause and ask for guidance.</tspan></text>
+  </g>
+  <g transform="translate(14 248)">
+    <rect width="352" height="160" rx="16" fill="var(--card)"/>
+    <use href="#note-frame"/>
+    <text x="18" y="36" font-weight="600">🤲 Why do we say “us”?</text>
+    <text x="18" y="88">Even when I pray alone, I ask for
+      <tspan x="18" dy="24">guidance for all of us. Today I’ll keep</tspan>
+      <tspan x="18" dy="24">my brother in mind as I pray.</tspan></text>
+  </g>
+  <g transform="translate(14 420)">
+    <rect width="352" height="136" rx="16" fill="var(--card)"/>
+    <use href="#note-frame"/>
+    <text x="18" y="36" font-weight="600">🌱 One small step</text>
+    <text x="18" y="88">I’ll call my brother after Maghrib and
+      <tspan x="18" dy="24">listen before I offer advice.</tspan></text>
+  </g>
+  <g transform="translate(14 568)">
+    <rect width="352" height="160" rx="16" fill="var(--card)"/>
+    <use href="#note-frame"/>
+    <text x="18" y="36" font-weight="600">📖 Reading the next ayah</text>
+    <text x="18" y="88">Verse 6 asks for guidance. How does
+      <tspan x="18" dy="24">verse 7 help me picture the path I’m</tspan>
+      <tspan x="18" dy="24">asking to follow?</tspan></text>
+  </g>
+</g>
 <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15M5 8l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></symbol>
 <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-15v10m4-7v4"/></symbol>
@@ -317,6 +362,7 @@
           <button type="button" data-view="search" aria-controls="phones explain" aria-pressed="false" data-description="Cari tema seperti “sabar menghadapi kesulitan”, lalu buka ayatnya untuk membaca konteksnya.">Cari ayat<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></button>
           <button type="button" data-view="morphology" aria-controls="phones explain" aria-pressed="false" data-description="Pelajari ayat kata demi kata. Lihat arti, bentuk, dan peran setiap kata dalam kalimat bahasa Arab.">Analisis Morfologi<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></button>
           <button type="button" data-view="ayah" aria-controls="phones explain" aria-pressed="false" data-description="Tanyakan makna ayat yang sedang kamu baca, lalu periksa kutipan tafsir yang dirujuk dalam jawaban.">Tanya Glossa AI<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></button>
+          <button type="button" data-view="notes" aria-controls="phones explain" aria-pressed="false" data-description="Simpan renunganmu pada setiap ayat dan buka kembali saat kamu membacanya.">Catatanku<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></button>
         </div>
         <p id="explain" aria-live="polite">Lanjutkan dari ayat terakhir yang kamu baca atau pilih surah dan juz.</p>
       </div>
