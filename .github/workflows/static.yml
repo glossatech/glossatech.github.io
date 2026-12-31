@@ -36,8 +36,18 @@ jobs:
             edition=$(basename "$snapshot" .html)
             dest="public/whitepaper/archive/$edition"
             install -Dm644 "$snapshot" "$dest/index.html"
+            for lang in id ar; do
+              if [ -f "whitepaper/$lang-$edition.html" ]; then
+                install -m644 "whitepaper/$lang-$edition.html" "$dest/$lang.html"
+              fi
+            done
           done
           install -Dm644 whitepaper/index.html public/whitepaper/index.html
+          for lang in id ar; do
+            if [ -f "whitepaper/$lang.html" ]; then
+              install -m644 "whitepaper/$lang.html" "public/whitepaper/$lang.html"
+            fi
+          done
           cp *.html style.css app.js quran.svg app-store.svg google-play.svg ayah.png *.webp public/
           test -s public/index.html && test -s public/privacy.html && test -s public/delete-account.html
       - name: Upload the site
