@@ -6,19 +6,27 @@
   <meta name="description" content="اقرأ مصحف المدينة واستمع إلى التلاوات وتدبّر الآيات مع تطبيق Glossa Qur’an لأندرويد.">
   <meta name="theme-color" content="#fcfaf6">
   <meta name="referrer" content="no-referrer">
-  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="en" href="/">
   <link rel="alternate" hreflang="ar" href="ar.html">
   <link rel="alternate" hreflang="id" href="id.html">
-  <link rel="alternate" hreflang="x-default" href="index.html">
+  <link rel="alternate" hreflang="x-default" href="/">
   <link rel="canonical" href="https://glossatech.github.io/ar.html">
   <link rel="icon" href="quran.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=9d09a7b">
-  <script defer src="app.js?v=9d09a7b"></script>
+  <link rel="stylesheet" href="style.css?v=4de2c747">
+  <script defer src="app.js?v=4de2c747"></script>
   <title>اقرأ القرآن وتدبّر آياته · Glossa Qur’an</title>
 </head>
 <body id="top" class="landing">
 <a class="skip" href="#content">انتقل إلى المحتوى</a>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<!-- Tint the light screenshots without changing the original artwork or the phone frame. -->
+<filter id="sepia-paper" color-interpolation-filters="sRGB">
+  <feComponentTransfer>
+    <feFuncR type="table" tableValues="0 .20 .29 .40 .51 .62 .73 .85 .98"/>
+    <feFuncG type="table" tableValues="0 .16 .26 .37 .48 .59 .70 .82 .94"/>
+    <feFuncB type="table" tableValues="0 .114 .21 .31 .42 .53 .64 .74 .85"/>
+  </feComponentTransfer>
+</filter>
 <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15M5 8l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></symbol>
 <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-15v10m4-7v4"/></symbol>
@@ -32,7 +40,7 @@
       <details class="languages">
         <summary aria-label="اللغة · العربية"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4" ry="9.4"/><path d="M3 12h18"/></svg>العربية<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></summary>
         <div>
-          <a class="language" href="index.html" lang="en" hreflang="en">English</a>
+          <a class="language" href="/" lang="en" hreflang="en">English</a>
           <a class="language" href="ar.html" lang="ar" hreflang="ar" aria-current="page">العربية</a>
           <a class="language" href="id.html" lang="id" hreflang="id">Indonesia</a>
         </div>
@@ -50,7 +58,7 @@
       <p>استمع إلى التلاوة، وتعرّف إلى معاني الكلمات، ودوّن تأملاتك بجوار كل آية.</p>
       <div class="actions">
         <a class="primary" href="#preview">استكشف التطبيق<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></a>
-        <a class="see" href="https://youtu.be/D_tnvqGv9us" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor" stroke="none"/></svg>شاهد الفيديو</a>
+        <a class="see" aria-haspopup="dialog" aria-controls="trailer" href="https://youtu.be/D_tnvqGv9us" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor" stroke="none"/></svg>شاهد الفيديو</a>
       </div>
     </div>
     <img class="art" src="book.webp" width="1402" height="1122" alt="" fetchpriority="high">
@@ -117,7 +125,11 @@
           </svg>
           <svg class="screen" data-view="ayah" data-light="65" data-dark="889" viewBox="65 212 758 1540" aria-hidden="true"><image href="ayah.png" width="1712" height="1824"/></svg>
         </div>
-        <div class="modes" role="group" aria-label="المظهر"><button type="button" aria-pressed="true">فاتح</button><button type="button" aria-pressed="false">داكن</button></div>
+        <div class="modes" role="group" aria-label="المظهر">
+          <button type="button" data-theme="light" aria-pressed="true">فاتح</button>
+          <button type="button" data-theme="dark" aria-pressed="false">داكن</button>
+          <button type="button" data-theme="sepia" aria-pressed="false">ورقي</button>
+        </div>
       </div>
     </div>
   </section>
@@ -150,5 +162,11 @@
     <div class="legal"><span>© 2026 PT Glossa Teknologi Indonesia</span><a href="#top">العودة إلى الأعلى ↑</a></div>
   </div>
 </footer>
+<dialog id="trailer" aria-label="فيديو تعريفي بتطبيق غلوسا قرآن">
+  <form method="dialog">
+    <strong dir="ltr" lang="en">Glossa Qur’an</strong>
+    <button type="submit" aria-label="إغلاق الفيديو" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </form>
+</dialog>
 </body>
 </html>

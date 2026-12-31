@@ -82,6 +82,21 @@ header { border-bottom: 1px solid var(--line) }
 .tiles h2 { font-size: clamp(23px,1.94vw,30px); letter-spacing: -.033em; margin: 13px 0 12px }
 .tiles p { font-size: 15px; max-width: 255px }
 
+/* The title and close button sit outside the YouTube frame. */
+html:has(#trailer[open]) { overflow: hidden }
+#trailer {
+  padding: 0; border: none; border-radius: 18px; background: var(--paper); color: var(--ink);
+  box-shadow: 0 24px 90px #140a064d; width: min(94vw, 920px, 158vh);
+  width: min(94vw, 920px, max(320px, calc((100dvh - 90px) * 16 / 9)));
+  max-width: 96vw; max-height: 96dvh
+}
+#trailer::backdrop { background: #140f0bd4; backdrop-filter: blur(5px) }
+#trailer form { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; padding-inline-start: 20px }
+#trailer strong { font: 600 21px var(--serif); letter-spacing: -.04em }
+#trailer button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50% }
+#trailer button:hover { color: var(--red); background: #a6283610 }
+#trailer iframe { display: block; width: 100%; aspect-ratio: 16 / 9; min-height: 200px; border: 0; background: #000 }
+
 /* Interactive app preview */
 #preview { background: #f2eee6; border-block: 1px solid #e9e3d9 }
 .showcase { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; padding-block: clamp(58px,6vw,94px); max-width: 1040px }
@@ -110,7 +125,7 @@ header { border-bottom: 1px solid var(--line) }
   border: 5px solid #121213; border-radius: 12% / 5.75%; overflow: hidden;
   --surface: #fbfbfa; --subtle: #585655; --rule: #e6e3df; --active: #bb192b
 }
-#phones.dark { --surface: #101010; --subtle: #c4c3c0; --rule: #323232; --active: #e34c52 }
+#phones[data-theme=dark] { --surface: #101010; --subtle: #c4c3c0; --rule: #323232; --active: #e34c52 }
 .screen { display: none; width: 100%; height: 100%; stroke: none }
 .screen.selected { display: block }
 .screen .crop { width: 758px; height: 1540px }
@@ -121,10 +136,14 @@ header { border-bottom: 1px solid var(--line) }
   unicode-bidi: isolate;
   text-rendering: geometricPrecision
 }
-.dark .study { fill: #fafafa }
+#phones[data-theme=dark] .study { fill: #fafafa }
+#phones[data-theme=sepia] { --surface: #f6ecd5; --subtle: #645340; --rule: #d5c4a4; --active: #ad3434 }
+#phones[data-theme=sepia] .study { fill: #33291d }
+#phones[data-theme=sepia] .screen image { filter: url(#sepia-paper) }
 .modes { border: 1px solid #d8cfc0; background: #fbfaf7; padding: 4px; border-radius: 44px }
-.modes button { min-width: 84px; min-height: 38px; border-radius: inherit; font-size: 14px }
+.modes button { min-width: min(25vw,84px); min-height: 38px; border-radius: inherit; font-size: 14px }
 .modes [aria-pressed=true] { background: var(--ink); color: white }
+.modes [data-theme=sepia][aria-pressed=true] { background: #f6ecd5; color: #33291d; box-shadow: inset 0 0 0 1px #d5c4a4 }
 .faq { display: grid; grid-template-columns: 36% 56%; gap: 8%; padding-block: clamp(75px,8vw,125px) }
 .faq details { border-top: 1px solid var(--line) }
 .faq details:last-child { border-bottom: 1px solid var(--line) }
