@@ -46,10 +46,10 @@ window.addEventListener('pageshow', event => {
   }
 });
 
-// Leave the theme switch in its corner unless it would obscure a hero card.
+// Leave the theme switch in its corner unless it would obscure a hero card or store badge.
 const hero = document.querySelector('.hero');
 if (hero) {
-  const cards = hero.querySelectorAll('.study-slip');
+  const cards = hero.querySelectorAll('.study-slip, .store-marks');
   let lift = 0;
 
   function clearStudyCards() {

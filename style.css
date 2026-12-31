@@ -137,19 +137,21 @@ header { border-bottom: 1px solid var(--line) }
 
 /* Reading */
 .hero { display: grid; grid-template-columns: 52% 48%; align-items: center; padding-block: clamp(44px,4.65vw,70px) clamp(50px,5.2vw,80px) }
-/* Use the original badge ratios. The Play PNG includes 41px of clear space per edge. */
+/* Center the badges under the phone, allowing for the space at the bottom of the artwork. */
+.hero-visual { min-width: 0 }
 .store-marks {
   --badge: clamp(40px, 3.2vw, 46px);
   display: flex; align-items: center; gap: calc(var(--badge) * .36);
-  width: fit-content; margin-top: 28px; max-width: 100%; flex-wrap: wrap;
+  width: fit-content; max-width: 100%; margin: calc(28px - 1.45%) auto 0;
+  justify-content: center; flex-wrap: wrap;
   isolation: isolate
 }
 .store-marks img { display: block; height: var(--badge); width: auto; flex: none }
+/* The Google Play artwork includes 41 units of clear space per edge. */
 .store-marks img + img {
   height: calc(var(--badge) * 250 / 168);
   margin: calc(var(--badge) * -41 / 168)
 }
-html[dir=rtl] .store-marks { margin-left: auto }
 
 /* The frame stays upright so the browser scales the source directly to the screen. */
 .study-art {
@@ -414,8 +416,8 @@ html[dir=rtl] :is(.article p,.article li, .tiles p, .faq p, #explain) { line-hei
   .hero h1, html[dir=rtl] .hero h1 { font-size: min(11.6vw,72px); margin-block: 21px 18px }
   .hero p { max-width: 420px; margin: auto; text-wrap: balance }
   .actions, .tag { justify-content: center }
-  .hero .store-marks { margin: 24px auto 0; justify-content: center }
-  .hero .study-art { width: min(100%, 460px); margin: auto; aspect-ratio: 100 / 108 }
+  .hero-visual { width: min(100%, 460px); margin-inline: auto }
+  .study-art { aspect-ratio: 100 / 108 }
   .hero-phone { width: 53%; left: 23.5% }
   .word-slip, .notes-slip { right: -1.5% }
   .tafsir-slip { left: -1.5% }
@@ -460,7 +462,7 @@ html[dir=rtl] :is(.article p,.article li, .tiles p, .faq p, #explain) { line-hei
   .tools { gap: 4px }
   .languages summary svg:first-child { display: none }
   .actions { gap: 12px }
-  .hero .store-marks { gap: 12px; max-width: calc(100vw - 26px) }
+  .store-marks { gap: 12px }
   .actions .primary { padding-inline: 14px }
   .actions a { font-size: 13px }
   .tag { letter-spacing: .08em }
