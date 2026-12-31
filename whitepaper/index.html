@@ -157,16 +157,8 @@
           <p>An answer may contain both source-supported statements and supplementary AI-generated explanations. Citation validation does not guarantee the correctness of every interpretation, and readers are encouraged to examine the referenced passages directly.</p>
 
           <h3 id="ai-infrastructure">1.4 AI Infrastructure</h3>
-          <p>Glossa Qur’an currently supports two approaches to accessing generative AI.</p>
-          <table aria-label="Access to generative AI">
-            <thead><tr><th scope="col">Access Method</th><th scope="col">Description</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Glossa AI API</th><td data-label="Description">A managed backend integrating language model inference, tafsir retrieval, linguistic resources, response validation, and usage management.</td></tr>
-              <tr><th scope="row">Personal API Key</th><td data-label="Description">Direct access to supported third-party AI providers using credentials supplied by the user.</td></tr>
-            </tbody>
-          </table>
-          <p>The managed backend currently uses a large language model (LLM) provided by OpenAI. Personal API configurations support models from OpenAI, Anthropic, and Google.</p>
-          <p>The availability of knowledge retrieval, source grounding, and validation mechanisms depends on the selected access method and feature.</p>
+          <p>In the Android beta, generative AI requests go through the <strong>Glossa AI API</strong>. The service uses a large language model (LLM) provided by OpenAI to generate responses and manages usage limits.</p>
+          <p>How the service uses sources depends on the task. For interpretive questions, it can retrieve tafsir passages and check citations. For morphological analysis, it checks the submitted words and grammatical labels against Glossa’s linguistic corpus.</p>
 
           <h3 id="limitations">1.5 Scope and Limitations</h3>
           <p>Glossa Qur’an is developed as an educational and reflective tool. AI-generated explanations may contain factual inaccuracies, incomplete contextual information, linguistic errors, or interpretations that require further scholarly examination.</p>
@@ -200,7 +192,7 @@
       </section>
       <section id="changelog">
         <h2><span aria-hidden="true">07</span>Changelog</h2>
-        <p><strong>31 December 2026</strong> · Added the <a href="#overview">Overview</a> covering AI usage, tafsir sources, access methods, and limitations.</p>
+        <p><strong>31 December 2026</strong> · Added the <a href="#overview">Overview</a> covering AI usage, tafsir sources, AI infrastructure, and limitations.</p>
         <p><strong>v1.0.0-Beta</strong> · 1 January 2026<br>First outline of the eight sections. Technical details and evaluation results will follow.</p>
       </section>
       <section id="references">
