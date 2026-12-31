@@ -140,8 +140,21 @@ if (phones) {
   let active = views.find(view => view.dataset.view === params.get('view')) || views[0];
   let theme = modes.find(mode => mode.dataset.theme === params.get('theme')) || modes[0];
 
+  // Keep the previous palette over the new one so even the page ink fades with the paper.
   function show() {
-    screen.dataset.theme = theme.dataset.theme;
+    const nextTheme = theme.dataset.theme;
+    const changed = screen.dataset.theme && screen.dataset.theme !== nextTheme;
+    phones.querySelector('.outgoing')?.remove();
+    if (changed && screen.animate && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      const previous = screen.cloneNode(true);
+      previous.classList.add('outgoing');
+      phones.append(previous);
+      const fade = previous.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: 300, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards'
+      });
+      fade.onfinish = fade.oncancel = () => previous.remove();
+    }
+    screen.dataset.theme = nextTheme;
     screen.querySelector('.screen').setAttribute('href', '#' + active.dataset.view + '-view');
     views.forEach(view => view.setAttribute('aria-pressed', String(view === active)));
     modes.forEach(mode => mode.setAttribute('aria-pressed', String(mode === theme)));

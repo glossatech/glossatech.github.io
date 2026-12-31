@@ -25,7 +25,6 @@ summary, button { cursor: pointer }
 summary { list-style: none }
 summary::-webkit-details-marker { display: none }
 :focus-visible { outline: 3px solid #bb7742; outline-offset: 4px }
-a,button,summary { transition: color .2s, background .2s }
 svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none }
 .wrap { width: min(86%, 1192px); margin-inline: auto }
 h1,h2 { margin: 0; font: 400 clamp(42px,4.2vw,66px)/1.05 var(--serif); letter-spacing: -.046em; text-wrap: balance }
@@ -73,8 +72,33 @@ header { border-bottom: 1px solid var(--line) }
 }
 .site-theme:hover { color: var(--red); border-color: currentColor }
 .site-theme svg { width: 21px; height: 21px }
-.site-theme .sun, .night .site-theme .moon { display: none }
-.night .site-theme .sun { display: inline }
+/* Match the paper, text and controls in both directions. Keep the app palette separate. */
+@property --slip-top { syntax: "<color>"; inherits: true; initial-value: #fffefa }
+@property --slip-bottom { syntax: "<color>"; inherits: true; initial-value: #fcf6eb }
+@property --shade { syntax: "<color>"; inherits: true; initial-value: #62340e24 }
+.site-theme .moon, .site-theme .sun { transform-origin: center }
+.site-theme .sun { opacity: 0; transform: rotate(-40deg) scale(.65) }
+.night .site-theme .moon { opacity: 0; transform: rotate(40deg) scale(.65) }
+.night .site-theme .sun { opacity: 1; transform: none }
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  :root { --theme-fade: 340ms cubic-bezier(.4,0,.2,1) }
+  body, header, #nav, a, button, summary, .languages div, .tag, .tag i,
+  .hero h1 em, p, small, .rosette, .study-slip, .study-slip svg,
+  .study-slip::before, .study-slip::after, .tiles, .tiles article, .tiles svg,
+  #preview, #choices, .visual::before, .visual::after, .modes,
+  .faq details, .faq summary::after, footer, .paper-head, .sheet-index,
+  .sheet-index strong, .article section, .article strong, .article li, .article li::marker {
+    transition: background-color var(--theme-fade), color var(--theme-fade),
+                border-color var(--theme-fade), box-shadow var(--theme-fade)
+  }
+  .study-art {
+    transition: --slip-top var(--theme-fade), --slip-bottom var(--theme-fade), --shade var(--theme-fade)
+  }
+  .site-theme .moon, .site-theme .sun {
+    transition: opacity var(--theme-fade), transform var(--theme-fade)
+  }
+}
 @media screen {
   :root.night {
     color-scheme: dark;
@@ -124,7 +148,7 @@ html[dir=rtl] .store-marks { margin-left: auto }
   position: relative; isolation: isolate; width: 100%; aspect-ratio: 100 / 100;
   container-type: inline-size;
   --tracery: #bc8b4b;
-  --slip: linear-gradient(145deg,#fffefa 8%,#fcf6eb 100%);
+  --slip-top: #fffefa; --slip-bottom: #fcf6eb;
   --edge: #e7d9c8;
   --ruling: #dfd1be;
   --shade: #62340e24
@@ -184,7 +208,8 @@ html[dir=rtl] .store-marks { margin-left: auto }
 .study-slip {
   position: absolute; width: 26.5%; display: grid; grid-template-columns: auto 1fr;
   align-items: center; gap: 1.55cqw; padding: 2.6% 2.2%; text-align: start;
-  border: 1px solid var(--edge); border-radius: 2.7cqw; background: var(--slip);
+  border: 1px solid var(--edge); border-radius: 2.7cqw;
+  background: linear-gradient(145deg,var(--slip-top) 8%,var(--slip-bottom));
   box-shadow: inset 0 .2cqw .3cqw #ffffff24, 0 .7cqw 1.5cqw -.6cqw var(--shade),
               0 2.3cqw 3.8cqw -1cqw var(--shade);
   font: 500 3.42cqw/1.08 var(--serif); letter-spacing: -.025em;
@@ -208,7 +233,7 @@ html[dir=rtl] .study-slip { letter-spacing: normal; font-size: 3.7cqw; line-heig
 @media screen {
   .night .study-art {
     --tracery: #c39763;
-    --slip: linear-gradient(140deg,#3a3330,#282321);
+    --slip-top: #3a3330; --slip-bottom: #282321;
     --edge: #665348;
     --ruling: #6d5d51;
     --shade: #0007
@@ -277,10 +302,11 @@ html:has(#trailer[open], #phone-detail[open]) { overflow: hidden }
 }
 .visual::after { width: 91%; background: var(--halo); border: 0 }
 #phones {
-  display: block; width: clamp(238px,21vw,292px); background: #090909; cursor: zoom-in;
+  position: relative; display: block; width: clamp(238px,21vw,292px); background: #090909; cursor: zoom-in;
   box-shadow: 0 0 0 1px #51473f, 0 26px 40px -18px #32200f66, 0 6px 12px -5px #251b1030;
   border: 5px solid #121213; border-radius: 12% / 5.75%; overflow: hidden
 }
+#phones .outgoing { position: absolute; inset: 0; pointer-events: none }
 .modes { border: 1px solid #d8cfc0; background: #fbfaf7; padding: 4px; border-radius: 44px }
 .modes button { min-width: min(25vw,84px); min-height: 38px; border-radius: inherit; font-size: 14px }
 .modes [aria-pressed=true] { background: var(--ink); color: var(--paper) }
