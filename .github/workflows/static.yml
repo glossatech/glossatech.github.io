@@ -32,7 +32,7 @@ jobs:
       - name: Stage public pages and assets
         run: |
           mkdir public
-          cp *.html style.css app.js quran.svg ayah.png *.webp public/
+          cp *.html style.css app.js quran.svg app-store.svg google-play.svg ayah.png *.webp public/
           test -s public/index.html && test -s public/privacy.html && test -s public/delete-account.html
       - name: Upload the site
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
