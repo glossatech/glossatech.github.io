@@ -378,8 +378,6 @@ html[dir=rtl] :is(.article p,.article li, .tiles p, .faq p, #explain) { line-hei
 
 @media (max-width: 1120px) {
   .wrap { width: 90% }
-  html[dir=rtl] .legal { padding-right: 54px }
-  .site-theme { width: 44px; height: 44px; bottom: calc(14px + env(safe-area-inset-bottom)); right: max(12px, env(safe-area-inset-right)) }
   .brand { font-size: 24px }
   .bar { font-size: 14px }
   .contact { padding: 10px 14px; gap: 6px; font-size: 14px }
@@ -469,10 +467,33 @@ html[dir=rtl] :is(.article p,.article li, .tiles p, .faq p, #explain) { line-hei
   .brand { font-size: 19px; gap: 6px }
   .brand img { width: 28px }
 }
-@media (max-width: 355px) {
+/* Keep text and controls clear of the floating switch on narrow screens.
+   The hero already moves the switch away from the cards and badges. */
+@media screen and (max-width: 1120px) {
+  :root {
+    --theme-edge: max(4px, env(safe-area-inset-right));
+    --reading-inset: calc(42px + var(--theme-edge))
+  }
+  .site-theme {
+    right: var(--theme-edge); bottom: calc(14px + env(safe-area-inset-bottom));
+    width: 36px; height: 36px
+  }
+  .site-theme svg { width: 18px; height: 18px }
+  .site-theme::after { content: ""; position: absolute; inset: -5px; border-radius: inherit }
+  .paper, .tiles, .showcase, .faq, footer .wrap {
+    max-width: calc(100% - 2 * var(--reading-inset))
+  }
+  .modes { max-width: 100% }
+  .modes button { min-width: 0; width: min(25vw,84px) }
+  .visual { grid-template-columns: minmax(0, 1fr) }
+}
+@media screen and (max-width: 410px) {
   .tiles { grid-template-columns: 1fr; gap: 20px }
   .tiles article:nth-child(even) { border: 0; padding: 0 }
-  #choices button { font-size: 14px }
+}
+@media screen and (max-width: 355px) {
+  #choices button { font-size: 14px; padding-inline: 4px }
+  .paper-head h1, html[lang=en] .paper-head h1 { font-size: 33px }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }
