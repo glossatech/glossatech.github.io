@@ -37,6 +37,12 @@
       .outline a { font-size: 14px; padding: 10px 0 }
       .chapters p { margin-left: 0; font-size: 16px }
     }
+    .cover .edition { font-size: 16px; color: var(--ink); margin-bottom: 16px }
+    .edition b { color: var(--red) }
+    .edition span { display: block; font-size: 14px; color: var(--muted) }
+    .edlinks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px }
+    .edlinks a, .chapters p a { color: var(--red); text-decoration: underline; text-underline-offset: 4px; font-size: 15px; padding-block: 6px }
+    .edlinks a:hover, .chapters p a:hover { color: var(--ink) }
   </style>
 </head>
 <body id="top">
@@ -54,9 +60,17 @@
 </header>
 <main class="wrap" id="content">
   <div class="cover">
-    <small>AI transparency · Draft outline</small>
+    <small>AI transparency · Beta outline</small>
     <h1>Glossa Qur’an<br><em>Technical Whitepaper</em></h1>
+    <p class="edition"><b>v1.0.0-Beta</b> · <time datetime="2026-01-01">1 January 2026</time>
+      <span>Android version covered · 1.0.0-beta (build 18)</span>
+    </p>
     <p>We’ll publish this whitepaper section by section as we document how Glossa Qur’an uses AI. The outline below shows what we plan to cover.</p>
+    <nav class="edlinks" aria-label="Edition">
+      <a href="#changelog">View changelog</a>
+      <a href="#archive">Version archive</a>
+      <a href="/whitepaper/archive/v1.0.0-Beta/Glossa-Quran-Whitepaper-v1.0.0-Beta.pdf" download>Download PDF ↓</a>
+    </nav>
   </div>
   <div class="layout">
     <nav class="outline" aria-label="Whitepaper contents">
@@ -99,11 +113,15 @@
       </section>
       <section id="changelog">
         <h2><span aria-hidden="true">07</span>Changelog</h2>
-        <p>Changes to the corpus, prompts, algorithms and evaluation methods.</p>
+        <p><strong>v1.0.0-Beta</strong> · 1 January 2026<br>First outline of the eight sections. Technical details and evaluation results will follow.</p>
       </section>
       <section id="references">
         <h2><span aria-hidden="true">08</span>References</h2>
         <p>Editions of tafsir, linguistic datasets and research cited in the whitepaper.</p>
+      </section>
+      <section id="archive">
+        <h2>Version archive</h2>
+        <p><a href="/whitepaper/archive/v1.0.0-Beta/">v1.0.0-Beta</a> · 1 January 2026 · First edition</p>
       </section>
       <a class="return" href="#top">Back to top ↑</a>
     </div>
