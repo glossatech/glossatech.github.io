@@ -84,6 +84,15 @@ document.addEventListener('focusin', event => {
   if (!event.target.closest('#nav, #menu')) toggleMenu(false);
 });
 
+// Open the same light screen at reading size without changing the app preview.
+const detail = document.getElementById('phone-detail');
+if (detail) {
+  const phone = document.querySelector('.hero-phone');
+  detail.append(phone.querySelector('.phone-screen').cloneNode(true));
+  phone.addEventListener('click', () => detail.showModal());
+  detail.addEventListener('click', () => detail.close());
+}
+
 // Keep the original link as a fallback. Create the player only after a click.
 const trailer = document.getElementById('trailer');
 if (trailer && typeof trailer.showModal === 'function') {

@@ -104,58 +104,89 @@ header { border-bottom: 1px solid var(--line) }
 }
 
 /* Reading */
-.hero { display: grid; grid-template-columns: 52% 48%; align-items: center; padding-block: clamp(48px,5.6vw,90px) clamp(54px,6.2vw,97px) }
-/* Keep the phone, margin notes and ornament proportional as one illustration. */
+.hero { display: grid; grid-template-columns: 52% 48%; align-items: center; padding-block: clamp(44px,4.65vw,70px) clamp(50px,5.2vw,80px) }
+.store-marks, .store-marks span { display: flex; align-items: center }
+.store-marks {
+  margin-top: 28px; width: fit-content; gap: 18px;
+  font: 600 16px/1.25 Arial,sans-serif; letter-spacing: -.035em
+}
+.store-marks span { gap: 9px; white-space: nowrap }
+.store-marks span + span { border-inline-start: 1px solid var(--line); padding-inline-start: 18px }
+html[dir=rtl] .store-marks { margin-left: auto }
+
+/* The frame stays upright so the browser scales the source directly to the screen. */
 .study-art {
-  position: relative; isolation: isolate; width: 100%; aspect-ratio: 6 / 5;
+  position: relative; isolation: isolate; width: 100%; aspect-ratio: 100 / 95;
   container-type: inline-size;
-  --tracery: #b88949;
+  --tracery: #bc8b4b;
   --slip: linear-gradient(145deg,#fffefa 8%,#fcf6eb 100%);
   --edge: #e7d9c8;
   --ruling: #dfd1be;
   --shade: #62340e24
 }
 .study-art::before {
-  content: ""; position: absolute; inset: 94% 6% -5%; border-radius: 50%;
+  content: ""; position: absolute; inset: 95% 11% -4%; border-radius: 50%;
   background: radial-gradient(ellipse closest-side, var(--shade), transparent);
   filter: blur(1cqw)
 }
 .rosette {
-  position: absolute; width: 86%; height: auto; left: 7%; top: -4%;
-  color: var(--tracery); stroke-width: 1.1; opacity: .38;
-  mask-image: linear-gradient(#000 20%, #000b 65%, transparent 95%)
+  position: absolute; width: 94%; height: auto; left: 3%; top: .5%;
+  color: var(--tracery); stroke-width: 1; opacity: .42;
+  mask-image: linear-gradient(#000 15%, #000e 64%, #0004 97%)
 }
 .hero-phone {
-  position: absolute; width: 40%; left: 30%; top: 2%; padding: 1.13%;
-  border-radius: 12.8% / 6.4%;
-  background: linear-gradient(135deg,#514842,#191716 14%,#0c0c0d 70%,#282627);
-  box-shadow: inset 0 0 0 .22cqw #0b0a09, inset 0 0 0 .39cqw #74685e,
-              -.48cqw .12cqw .1cqw #6d5b50, -.68cqw .16cqw .12cqw #342620,
-              -1cqw 2.3cqw 4cqw -.5cqw var(--shade);
-  transform: perspective(260cqw) rotateY(-12deg) rotateX(7deg) rotateZ(4.5deg)
+  position: absolute; width: 46.5%; left: 26.75%; top: 1.55%; padding: 1.2%;
+  border-radius: 12.4% / 6.25%; cursor: zoom-in;
+  background: linear-gradient(135deg,#413c39,#171616 14%,#0c0c0d 70%,#282627);
+  box-shadow: inset 0 0 0 .22cqw #13100f, inset 0 0 0 .42cqw #81786f,
+              0 .3cqw .4cqw #18161440, 0 2.6cqw 4cqw -.5cqw var(--shade)
 }
-.hero-phone svg {
-  display: block; width: 100%; height: auto; border-radius: 10% / 5%;
-  background: #070707; stroke: none; overflow: hidden
+/* The light screenshot starts at (64, 211) in the original paired app preview. */
+.phone-screen {
+  display: block; position: relative; aspect-ratio: 760 / 1544;
+  border-radius: 10.5% / 5.2%; background: #080808; overflow: hidden
 }
+.phone-screen img {
+  display: block; position: absolute; max-width: none; height: auto;
+  width: calc(100% * 1712 / 760); left: calc(-100% * 64 / 760); top: calc(-100% * 211 / 1544)
+}
+#phone-detail {
+  background: transparent; padding: 0; border: none; cursor: zoom-out;
+  width: min(92vw, calc((100vh - 76px) * 760 / 1544), 760px);
+  width: min(92vw, calc((100dvh - 76px) * 760 / 1544), 760px);
+  max-height: none; max-width: none
+}
+#phone-detail button {
+  display: grid; place-items: center; border-radius: 50%; color: white;
+  margin: 0 0 4px auto; width: 44px; height: 44px
+}
+#phone-detail button:hover { background: #ffffff20 }
+#phone-detail button:focus-visible { outline: 2px solid white; outline-offset: -4px }
+#phone-detail button svg { width: 24px; height: 24px }
 .study-slip {
-  position: absolute; display: grid; grid-template-columns: auto 1fr; align-items: center;
-  gap: 2cqw; padding: 2.9% 3.3%; text-align: start; border: 1px solid var(--edge);
-  border-radius: 3.2cqw; background: var(--slip);
+  position: absolute; width: 26.5%; display: grid; grid-template-columns: auto 1fr;
+  align-items: center; gap: 1.55cqw; padding: 2.6% 2.2%; text-align: start;
+  border: 1px solid var(--edge); border-radius: 2.7cqw; background: var(--slip);
   box-shadow: inset 0 .2cqw .3cqw #ffffff24, 0 .7cqw 1.5cqw -.6cqw var(--shade),
-              0 2.6cqw 4cqw -1cqw var(--shade);
-  font: 500 3.85cqw/1.06 var(--serif); letter-spacing: -.03em
+              0 2.3cqw 3.8cqw -1cqw var(--shade);
+  font: 500 3.42cqw/1.08 var(--serif); letter-spacing: -.025em;
+  pointer-events: none
 }
-.study-slip svg { width: 6.1cqw; height: 6.1cqw; color: var(--red); stroke-width: 1.45 }
-.study-slip::after {
-  content: ""; grid-column: 1 / -1; height: .85cqw; border-radius: 2cqw;
-  margin: .3cqw 0 2.3cqw; width: 78%; background: var(--ruling);
-  box-shadow: 0 2.35cqw 0 var(--ruling)
-}
-.tafsir-slip { left: .6%; width: 32%; top: 42%; transform: rotate(-5deg) }
-.notes-slip { right: 1%; width: 31.5%; top: 62%; transform: rotate(5deg) }
+.study-slip svg { width: 5.2cqw; height: 5.2cqw; color: var(--red); stroke-width: 1.5 }
 .study-slip span { white-space: nowrap }
-html[dir=rtl] .study-slip { letter-spacing: normal; font-size: 4.2cqw; line-height: 1.15 }
+.study-slip::after {
+  content: ""; grid-column: 1 / -1; height: .77cqw; border-radius: 2cqw;
+  margin: .4cqw 0 2.1cqw; width: 100%; background: var(--ruling)
+}
+.study-slip::before {
+  content: ""; position: absolute; bottom: 2.65cqw; inset-inline-start: 2.2cqw;
+  height: .77cqw; width: 55%; border-radius: 2cqw; background: var(--ruling)
+}
+.word-slip { right: -.25%; top: 16%; transform: rotate(3deg) }
+.tafsir-slip { left: .45%; top: 41%; transform: rotate(-3deg) }
+.notes-slip { right: .45%; bottom: 16%; transform: rotate(3deg) }
+.notes-slip span { line-height: 1.85 }
+html[dir=rtl] .study-slip { letter-spacing: normal; font-size: 3.7cqw; line-height: 1.12 }
 @media screen {
   .night .study-art {
     --tracery: #c39763;
@@ -191,14 +222,14 @@ html[dir=rtl] .study-slip { letter-spacing: normal; font-size: 4.2cqw; line-heig
 .tiles p { font-size: 15px; max-width: 255px }
 
 /* The title and close button sit outside the YouTube frame. */
-html:has(#trailer[open]) { overflow: hidden }
+html:has(#trailer[open], #phone-detail[open]) { overflow: hidden }
 #trailer {
   padding: 0; border: none; border-radius: 18px; background: var(--paper); color: var(--ink);
   box-shadow: 0 24px 90px #140a064d; width: min(94vw, 920px, 158vh);
   width: min(94vw, 920px, max(320px, calc((100dvh - 90px) * 16 / 9)));
   max-width: 96vw; max-height: 96dvh
 }
-#trailer::backdrop { background: #140f0bd4; backdrop-filter: blur(5px) }
+#trailer::backdrop, #phone-detail::backdrop { background: #140f0bd4; backdrop-filter: blur(5px) }
 #trailer form { display: flex; align-items: center; justify-content: space-between; padding: 6px 10px; padding-inline-start: 20px }
 #trailer strong { font: 600 21px var(--serif); letter-spacing: -.04em }
 #trailer button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50% }
@@ -349,6 +380,7 @@ html[dir=rtl] :is(.article p,.article li, .tiles p, .faq p, #explain) { line-hei
   .hero h1, html[dir=rtl] .hero h1 { font-size: min(11.6vw,72px); margin-block: 21px 18px }
   .hero p { max-width: 420px; margin: auto; text-wrap: balance }
   .actions, .tag { justify-content: center }
+  .hero .store-marks { margin: 23px auto 0; font-size: 15px }
   .hero .study-art { width: min(100%, 460px); margin: auto }
   .tag, small { font-size: 11px }
   .actions a { font-size: 14px; gap: 8px }
@@ -390,6 +422,9 @@ html[dir=rtl] :is(.article p,.article li, .tiles p, .faq p, #explain) { line-hei
   .tools { gap: 4px }
   .languages summary svg:first-child { display: none }
   .actions { gap: 12px }
+  .hero .store-marks { gap: 12px; font-size: 14px }
+  .store-marks span + span { padding-inline-start: 12px }
+  .store-marks span { gap: 7px }
   .actions .primary { padding-inline: 14px }
   .actions a { font-size: 13px }
   .tag { letter-spacing: .08em }
