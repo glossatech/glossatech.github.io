@@ -1,5 +1,51 @@
 'use strict';
 
+// The website palette is independent of the app preview inside #phones.
+const root = document.documentElement;
+const siteThemeKey = 'glossa-site-theme';
+const siteTheme = document.createElement('button');
+siteTheme.type = 'button';
+siteTheme.className = 'site-theme';
+siteTheme.innerHTML = `
+  <svg aria-hidden="true" viewBox="0 0 24 24">
+    <path class="moon" d="M20.9 13.2A9 9 0 0 1 10.8 3.1a9 9 0 1 0 10.1 10.1Z"/>
+    <g class="sun">
+      <circle cx="12" cy="12" r="4"/>
+      <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/>
+    </g>
+  </svg>`;
+const themeLabels = {
+  en: { dark: 'Switch to dark mode', light: 'Switch to light mode' },
+  id: { dark: 'Aktifkan mode gelap', light: 'Aktifkan mode terang' },
+  ar: { dark: 'تفعيل الوضع الداكن', light: 'تفعيل الوضع الفاتح' }
+};
+
+function setSiteTheme(dark) {
+  root.classList.toggle('night', dark);
+  const labels = themeLabels[root.lang] || themeLabels.en;
+  siteTheme.title = dark ? labels.light : labels.dark;
+  siteTheme.setAttribute('aria-label', siteTheme.title);
+  document.querySelector('meta[name="theme-color"]').content =
+    getComputedStyle(root).getPropertyValue('--paper').trim();
+}
+
+setSiteTheme(root.classList.contains('night'));
+document.querySelector('header').after(siteTheme);
+siteTheme.addEventListener('click', () => {
+  const dark = !root.classList.contains('night');
+  setSiteTheme(dark);
+  try { localStorage.setItem(siteThemeKey, dark ? 'dark' : 'light'); }
+  catch { /* The button also works when storage is unavailable. */ }
+});
+window.addEventListener('storage', event => {
+  if (event.key === siteThemeKey || event.key === null) setSiteTheme(event.newValue === 'dark');
+});
+window.addEventListener('pageshow', event => {
+  if (event.persisted) {
+    try { setSiteTheme(localStorage.getItem(siteThemeKey) === 'dark'); } catch {}
+  }
+});
+
 const bar = document.querySelector('.bar');
 const menuButton = document.getElementById('menu');
 

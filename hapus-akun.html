@@ -12,8 +12,13 @@
   <link rel="alternate" hreflang="x-default" href="delete-account.html">
   <link rel="canonical" href="https://glossatech.github.io/hapus-akun.html">
   <link rel="icon" href="quran.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=9d09a7b">
-  <script defer src="app.js?v=9d09a7b"></script>
+  <script>
+    try {
+      if (localStorage.getItem('glossa-site-theme') === 'dark') document.documentElement.classList.add('night');
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css?v=24c54c24">
+  <script defer src="app.js?v=cc3aafcf"></script>
   <title>Hapus akun Glossa Qur’an</title>
 </head>
 <body id="top" class="document">
