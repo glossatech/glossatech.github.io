@@ -341,15 +341,37 @@
   </div>
 </footer>
 <script>
-  const links = document.querySelectorAll('.outline a');
+  const outlineItems = Array.from(document.querySelectorAll('.outline a[href^="#"]'), link => ({
+    link, section: document.getElementById(link.hash.slice(1))
+  })).filter(item => item.section);
+  let outlineFrame = 0;
   function markSection() {
-    for (const link of links) {
-      if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
+    outlineFrame = 0;
+    // Track the reading position, rather than the last clicked URL fragment.
+    const readingLine = Math.min(260, window.innerHeight * 0.3);
+    const positions = outlineItems.map(item => ({ ...item, rect: item.section.getBoundingClientRect() }));
+    // Preserve the active section when a short chapter is reached by its anchor.
+    const aligned = positions.find(item => item.rect.top >= 0 && item.rect.top <= 48);
+    const active = aligned || positions.find(item => item.rect.top <= readingLine && item.rect.bottom > readingLine);
+    for (const { link } of outlineItems) {
+      if (link === active?.link) {
+        if (!link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location');
+      } else if (link.hasAttribute('aria-current')) {
+        link.removeAttribute('aria-current');
+      }
     }
   }
-  addEventListener('hashchange', markSection);
+  function queueSectionUpdate() {
+    if (!outlineFrame) outlineFrame = requestAnimationFrame(markSection);
+  }
+  window.addEventListener('scroll', queueSectionUpdate, { passive: true });
+  window.addEventListener('resize', queueSectionUpdate);
+  window.addEventListener('hashchange', queueSectionUpdate);
+  window.addEventListener('pageshow', queueSectionUpdate);
+  window.addEventListener('load', queueSectionUpdate);
+  if (document.fonts) document.fonts.ready.then(queueSectionUpdate);
   markSection();
+  queueSectionUpdate();
 </script>
 </body>
 </html>
