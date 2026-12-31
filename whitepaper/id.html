@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf6">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Cara Glossa Qur’an menggunakan AI, sumber yang mendasari jawabannya, dan hal yang dapat diperiksa pembaca.">
+  <title>Whitepaper Teknis — Glossa Qur’an</title>
+  <link rel="canonical" href="https://glossatech.github.io/whitepaper/id.html">
+  <link rel="alternate" hreflang="en" href="https://glossatech.github.io/whitepaper/">
+  <link rel="alternate" hreflang="id" href="https://glossatech.github.io/whitepaper/id.html">
+  <link rel="alternate" hreflang="ar" href="https://glossatech.github.io/whitepaper/ar.html">
+  <link rel="alternate" hreflang="x-default" href="https://glossatech.github.io/whitepaper/">
+  <link rel="icon" href="/quran.svg" type="image/svg+xml">
+  <script>try { if (localStorage.getItem('glossa-site-theme') === 'dark') document.documentElement.classList.add('night'); } catch {}</script>
+  <link rel="stylesheet" href="/style.css?v=af4bcc5b">
+  <script defer src="/app.js?v=47bd5394"></script>
+  <style>
+    #nav [aria-current], .outline a:hover, .outline a[aria-current], section:target h2, h1 em, .return { color: var(--red) }
+    .cover { padding-block: clamp(42px,6vw,86px); border-bottom: 1px solid var(--line) }
+    .cover h1 { font-size: clamp(38px,5.5vw,80px); margin: 20px 0; line-height: 1.08 }
+    .cover p, .chapters p { margin: 0; max-width: 62ch; color: var(--muted); line-height: 1.65 }
+    .cover p { font-size: clamp(16px,1.5vw,20px) }
+    .layout { display: grid; grid-template-columns: 24% minmax(0,1fr); gap: 7%; padding: 50px 0 82px; align-items: start }
+    .outline { position: sticky; top: 32px; max-height: calc(100vh - 64px); overflow: auto }
+    .outline small { display: block; margin-bottom: 14px }
+    .outline a { display: block; padding: 8px 0; color: var(--muted); font-size: 15px }
+    .outline span, .chapters h2 span { display: inline-block; color: var(--red); font: 13px Arial,sans-serif; letter-spacing: .06em; width: 38px; font-variant-numeric: tabular-nums }
+    .chapters section { padding: 32px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 24px }
+    .chapters section:first-child { padding-top: 0 }
+    .chapters h2 { font-size: clamp(28px,3vw,40px); letter-spacing: -.035em; line-height: 1.2 }
+    .chapters h2 span { vertical-align: middle }
+    .chapters p { margin: 10px 0 0; margin-inline-start: 38px; font-size: 17px }
+    .return { display: inline-block; margin-top: 30px }
+    @media (max-width: 800px) {
+      .layout { display: block; padding-top: 26px }
+      .outline { position: static; max-height: none; margin-bottom: 32px; border-bottom: 1px solid var(--line); padding-bottom: 20px }
+      .outline div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px }
+      .outline span { display: none }
+      .outline a { font-size: 14px; padding: 10px 0 }
+      .chapters p { margin-inline-start: 0; font-size: 16px }
+    }
+    .cover .edition { font-size: 16px; color: var(--ink); margin-bottom: 16px }
+    .edition b { color: var(--red) }
+    .edition span { display: block; font-size: 14px; color: var(--muted) }
+    .edlinks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px }
+    .edlinks a, .chapters p a { color: var(--red); text-decoration: underline; text-underline-offset: 4px; font-size: 15px; padding-block: 6px }
+    .edlinks a:hover, .chapters p a:hover { color: var(--ink) }
+    .layout > *, .chapters { min-width: 0 }
+    .prose { margin-inline-start: 38px; max-width: 68ch; color: var(--article); font-size: 17px; line-height: 1.7 }
+    .prose p { margin: 16px 0 0; max-width: none; font: inherit; color: inherit }
+    .prose p a { font-size: inherit; padding: 0 }
+    .prose strong, .prose th { color: var(--ink) }
+    .prose h3 { margin: 42px 0 0; font: 400 clamp(24px,2.3vw,31px)/1.2 var(--serif); letter-spacing: -.025em; color: var(--ink); scroll-margin-top: 24px }
+    .prose h3:target, .prose li::marker { color: var(--red) }
+    .prose ul { padding-left: 1.2em }
+    .prose li + li { margin-top: 12px }
+    .prose table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 15px; line-height: 1.5 }
+    .prose th, .prose td { padding: 13px 12px; vertical-align: top; text-align: start; border-bottom: 1px solid var(--line) }
+    .prose thead { background: var(--highlight) }
+    .prose tbody th { width: 27% }
+    .prose td:nth-child(3) { width: 24% }
+    @media (max-width: 800px) {
+      .prose { margin-inline-start: 0; font-size: 16px }
+    }
+    @media (max-width: 580px) {
+      .prose thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+      .prose table, .prose tbody, .prose tr, .prose tbody th, .prose td { display: block }
+      .prose tbody th, .prose td, .prose td:nth-child(3) { width: 100%; padding: 6px 10px; border: 0 }
+      .prose tbody th { background: var(--highlight); border-top: 1px solid var(--line); padding-block: 10px }
+      .prose td::before { content: attr(data-label); display: block; font-size: 12px; color: var(--red); font-weight: 600 }
+      .prose td:last-child { padding-bottom: 16px }
+    }
+    .figures { display: grid; grid-template-columns: 1fr 1fr 1.3fr; border-block: 1px solid var(--line); padding: 18px 0; margin: 14px 0 22px }
+    .figures div { display: flex; flex-direction: column-reverse; justify-content: end }
+    .figures dd { margin: 0; font: 400 clamp(29px,3vw,40px)/1.2 var(--serif); color: var(--red); font-variant-numeric: lining-nums }
+    .figures dt { color: var(--muted); font-size: 14px; line-height: 1.4; margin-top: 4px }
+    .flow { padding: 0; margin: 24px 0 0; list-style: none; counter-reset: stage }
+    .flow li { position: relative; counter-increment: stage; padding: 0 0 24px 44px }
+    .flow li + li { margin: 0 }
+    .flow li:last-child { padding-bottom: 0 }
+    .flow li::before { content: counter(stage); position: absolute; inset-inline-start: 0; top: 0; width: 28px; height: 28px; border: 1px solid var(--divider); border-radius: 50%; color: var(--red); text-align: center; font: 16px/28px var(--serif) }
+    .flow li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 15px; top: 30px; bottom: 0; border-left: 1px solid var(--divider) }
+    @media (max-width: 500px) {
+      .figures { grid-template-columns: 1fr; gap: 8px }
+      .figures div { flex-direction: row-reverse; align-items: center; justify-content: start; gap: 12px }
+      .figures dd { width: 94px; font-size: 26px }
+      .figures dt { margin: 0 }
+    }
+    @media (min-width:961px) and (max-width:1200px) { #nav {gap:16px} .bar {font-size:14px} }
+    [dir=rtl] .prose h3, [dir=rtl] .cover em { letter-spacing: normal; line-height: 1.45; font-style: normal }
+    [dir=rtl] .prose { line-height: 1.9 }
+    [dir=rtl] .edition b, [dir=rtl] .chapters strong, [dir=rtl] .figures dd { unicode-bidi: isolate }
+    [dir=rtl] .outline span, [dir=rtl] .chapters h2 span { direction: ltr }
+    [dir=rtl] .outline a { font-size: 16px }
+    [dir=rtl] .chapters h2 { line-height: 1.45 }
+    @media (max-width: 530px) { [dir=rtl] .languages div { inset-inline-end: -30px } }
+  </style>
+</head>
+<body id="top">
+<a class="skip" href="#content">Langsung ke isi</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" lang="en" href="/id.html"><img src="/quran.svg" width="42" height="42" alt="">Glossa Qur’an</a>
+    <nav id="nav" aria-label="Menu utama"><a href="/id.html#fitur">Fitur</a><a href="/id.html#preview">Pratinjau</a><a href="/id.html#faq">FAQ</a><a href="/whitepaper/id.html" lang="en" aria-current="page">Whitepaper</a><a href="/privasi.html">Privasi</a><a class="mobileContact" href="#contact">Kontak</a></nav>
+    <div class="tools">
+      <details class="languages">
+        <summary aria-label="Bahasa · Indonesia"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4" ry="9.4"/><path d="M3 12h18"/></svg>Indonesia<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></summary>
+        <div>
+          <a class="language" href="/whitepaper/" lang="en" hreflang="en">English</a>
+          <a class="language" href="/whitepaper/ar.html" lang="ar" hreflang="ar">العربية</a>
+          <a class="language" href="/whitepaper/id.html" lang="id" hreflang="id" aria-current="page">Indonesia</a>
+        </div>
+      </details>
+      <a class="contact" href="#contact">Hubungi kami<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <button type="button" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="content">
+  <div class="cover">
+    <small>Transparansi AI · Beta</small>
+    <h1>Glossa Qur’an<br><em>Whitepaper Teknis</em></h1>
+    <p class="edition"><b>v1.0.0-Beta</b> · <time datetime="2026-01-01">1 Januari 2026</time>
+      <span>Versi Android yang dibahas · 1.0.0-beta (build 18)</span>
+    </p>
+    <p>Cara Glossa Qur’an menggunakan AI, sumber yang mendasari jawabannya, dan hal yang dapat diperiksa pembaca.</p>
+    <nav class="edlinks" aria-label="Edisi">
+      <a href="#changelog">Lihat riwayat perubahan</a>
+      <a href="#archive">Arsip versi</a>
+    </nav>
+  </div>
+  <div class="layout">
+    <nav class="outline" aria-label="Daftar isi whitepaper">
+      <small>Daftar isi</small>
+      <div>
+        <a href="#overview"><span aria-hidden="true">01</span>Ikhtisar</a>
+        <a href="#architecture"><span aria-hidden="true">02</span>Arsitektur sistem</a>
+        <a href="#knowledge-base"><span aria-hidden="true">03</span>Basis pengetahuan</a>
+        <a href="#methodology"><span aria-hidden="true">04</span>Metodologi AI</a>
+        <a href="#evaluation"><span aria-hidden="true">05</span>Evaluasi</a>
+        <a href="#responsible-ai"><span aria-hidden="true">06</span>Penggunaan AI yang bertanggung jawab</a>
+        <a href="#changelog"><span aria-hidden="true">07</span>Riwayat perubahan</a>
+        <a href="#references"><span aria-hidden="true">08</span>Referensi</a>
+      </div>
+    </nav>
+    <div class="chapters">
+      <section id="overview">
+        <h2><span aria-hidden="true">01</span>Ikhtisar</h2>
+        <div class="prose">
+          <p id="design-principles">Glossa Qur’an menampilkan teks Al-Qur’an dari data aplikasi. AI membantu pembaca menemukan dan mengkaji ayat tanpa membuat atau mengubah teks mushaf.</p>
+
+          <h3 id="tafsir-driven-ai">1.1 Cakupan tafsir</h3>
+          <p>Indeks tafsir Glossa, 27 Desember 2026</p>
+          <dl class="figures">
+            <div><dt>Ayat</dt><dd>6.236</dd></div>
+            <div><dt>Kitab tafsir</dt><dd>9</dd></div>
+            <div><dt>Pasangan ayat dan kitab</dt><dd>56.124</dd></div>
+          </dl>
+          <p>Setiap pasangan menghubungkan satu ayat dengan satu kitab tafsir. Setelah peninjauan, Glossa mengecualikan <strong>161</strong> pasangan dari sumber jawaban.</p>
+          <p>Untuk <strong>5.991 dari 6.236 ayat (96,07%)</strong>, tersedia tafsir langsung dari kesembilan kitab. Untuk 245 ayat lainnya, tersedia tafsir langsung dari tujuh atau delapan kitab. Persentase ini mengukur cakupan sumber, bukan akurasi jawaban.</p>
+
+          <h3 id="ai-scope">1.2 Penggunaan AI</h3>
+          <table aria-label="Penggunaan AI saat fitur dijalankan">
+            <thead><tr><th scope="col">Fitur</th><th scope="col">Cara kerja</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Membaca dan mendengarkan</th><td data-label="Sumber">Halaman mushaf, terjemahan yang telah diterbitkan, dan rekaman tilawah berasal dari sumber yang sudah ada. Sebagian perlu diunduh.</td></tr>
+              <tr><th scope="row">Fitur lokal</th><td data-label="Di perangkat">Pencarian lokal, penanda, catatan, dan Bantuan Glossa berfungsi tanpa AI generatif.</td></tr>
+              <tr><th scope="row">Morfologi</th><td data-label="Kajian kata">Korpus bahasa Arab dan glosarium berisi 190 istilah tersedia secara luring. Permintaan analisis lanjutan melalui percakapan menggunakan AI generatif.</td></tr>
+              <tr><th scope="row">Dikte</th><td data-label="Di perangkat">Setelah model diunduh satu kali, pengenalan suara di perangkat mengubah ucapan menjadi draf yang dapat disunting.</td></tr>
+              <tr><th scope="row">Pencarian AI</th><td data-label="Pencarian">AI mengurutkan rujukan ayat berdasarkan relevansi. Aplikasi memeriksa rujukan dan menampilkan teks yang sesuai dari data lokal.</td></tr>
+              <tr><th scope="row">Percakapan Ayat dan Ayat Hari Ini</th><td data-label="Kajian">AI memberikan penjelasan dalam percakapan. Aplikasi memilih ayat harian di perangkat dari daftar yang telah dikurasi. Pembaca dapat meminta bahan renungan jika diinginkan.</td></tr>
+            </tbody>
+          </table>
+          <p id="limitations">AI dapat keliru dalam menafsirkan ayat. Periksa kembali teks yang dikutip dan konsultasikan persoalan hukum agama dengan ulama yang berkompeten.</p>
+          <p id="living-whitepaper">Kami memperbarui whitepaper ini seiring perkembangan sistem. Lihat <a href="#changelog">riwayat perubahan</a> dan <a href="#archive">edisi sebelumnya</a>.</p>
+        </div>
+      </section>
+      <section id="architecture">
+        <h2><span aria-hidden="true">02</span>Arsitektur sistem</h2>
+        <div class="prose">
+          <p id="ai-infrastructure">Aplikasi Android versi beta mengirim permintaan AI generatif ke Glossa AI API. Layanan ini memeriksa hak akses dan batas penggunaan, lalu menyiapkan konteks sesuai tugas.</p>
+          <h3 id="ayah-chat-flow">2.1 Dari pertanyaan tentang ayat hingga jawaban</h3>
+          <ol class="flow">
+            <li><strong>Aplikasi Android</strong><br>Aplikasi mengirim rujukan ayat, pertanyaan, pilihan bahasa, dan percakapan terbaru yang relevan. Untuk renungan harian, aplikasi juga menyertakan topik yang dipilih.</li>
+            <li><strong>Pencarian tafsir</strong><br>Glossa mengambil kutipan yang relevan dari koleksi tafsir yang telah ditinjau untuk memberikan konteks bagi pertanyaan.</li>
+            <li><strong>Penyusunan jawaban</strong><br>API mengirim pertanyaan, konteks ayat, dan kutipan yang tersedia ke model bahasa besar (LLM) dari OpenAI. Model dapat menambahkan penjelasan dari pengetahuan umum. Jika pencarian tafsir gagal, jawaban dapat mengandalkan ayat dan teks di sekitarnya tanpa mengutip tafsir.</li>
+            <li><strong>Pemeriksaan kutipan</strong><br>Glossa memeriksa apakah rujukan mengarah ke kutipan yang diberikan kepada model. Pembaca dapat melihat teks Arabnya melalui <em>Sumber jawaban terakhir</em>. Pemeriksaan ini belum dapat memastikan apakah kutipan tersebut mendukung penafsiran model.</li>
+          </ol>
+          <h3 id="search-and-morphology">2.2 Pencarian dan morfologi</h3>
+          <p><strong>Pencarian AI</strong> mengirim kueri tanpa riwayat percakapan. Model menyarankan rujukan ayat. Jika permintaan daring gagal, aplikasi dapat kembali ke pencarian lokal.</p>
+          <p><strong>Analisis morfologi dengan AI</strong> menggunakan korpus bahasa Arab untuk menjelaskan kata dan fungsi gramatikalnya. Kedua fitur ini tidak menggunakan tahap pencarian tafsir di atas.</p>
+        </div>
+      </section>
+      <section id="knowledge-base">
+        <h2><span aria-hidden="true">03</span>Basis pengetahuan</h2>
+        <p>Dari mana teks tafsir serta data tata bahasa dan morfologi Arab berasal?</p>
+      </section>
+      <section id="methodology">
+        <h2><span aria-hidden="true">04</span>Metodologi AI</h2>
+        <p>Bagaimana algoritma pencarian, pemilihan sumber, dan instruksi untuk model memengaruhi jawaban?</p>
+      </section>
+      <section id="evaluation">
+        <h2><span aria-hidden="true">05</span>Evaluasi</h2>
+        <p>Bagaimana kami menguji jawaban dan memeriksa kutipannya?</p>
+      </section>
+      <section id="responsible-ai">
+        <h2><span aria-hidden="true">06</span>Penggunaan AI yang bertanggung jawab</h2>
+        <p>Apa batasan AI dalam kajian Al-Qur’an dan bagaimana data pribadi dikelola?</p>
+      </section>
+      <section id="changelog">
+        <h2><span aria-hidden="true">07</span>Riwayat perubahan</h2>
+        <p><strong>31 Desember 2026</strong> · Kami menerbitkan <a href="#overview">Ikhtisar</a> beserta angka cakupan tafsir dan mendokumentasikan <a href="#architecture">arsitektur sistem</a>.</p>
+        <p><strong>v1.0.0-Beta</strong> · 1 Januari 2026<br>Kerangka awal delapan bagian. Rincian teknis dan hasil evaluasi akan menyusul.</p>
+      </section>
+      <section id="references">
+        <h2><span aria-hidden="true">08</span>Referensi</h2>
+        <p>Edisi kitab tafsir, kumpulan data linguistik, dan penelitian yang dirujuk dalam whitepaper ini.</p>
+      </section>
+      <section id="archive">
+        <h2>Arsip versi</h2>
+        <p><a href="/whitepaper/archive/v1.0.0-Beta/id.html">v1.0.0-Beta</a> · 1 Januari 2026 · Edisi pertama</p>
+      </section>
+      <a class="return" href="#top">Kembali ke atas ↑</a>
+    </div>
+  </div>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <a class="brand" href="/id.html"><img src="/quran.svg" alt="" width="38" height="38">Glossa Qur’an</a>
+        <p>Aplikasi dari PT Glossa Teknologi Indonesia untuk membantu kamu membaca, memahami, dan merenungkan Al-Qur’an.</p>
+      </div>
+      <div class="links">
+        <strong>Bantuan</strong>
+        <a href="/id.html#faq">Pertanyaan umum</a>
+        <a class="mail" href="mailto:ptglossa@gmail.com">ptglossa@gmail.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <div class="links">
+        <strong>Akun dan privasi</strong>
+        <a href="/privasi.html">Kebijakan privasi</a>
+        <a href="/hapus-akun.html">Hapus akun</a>
+        <a href="/ketentuan.html">Ketentuan penggunaan</a>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 PT Glossa Teknologi Indonesia</span></div>
+  </div>
+</footer>
+<script>
+  const links = document.querySelectorAll('.outline a');
+  function markSection() {
+    for (const link of links) {
+      if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  addEventListener('hashchange', markSection);
+  markSection();
+</script>
+</body>
+</html>

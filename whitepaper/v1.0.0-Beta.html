@@ -8,6 +8,10 @@
   <meta name="description" content="An outline of the Glossa Qur’an technical whitepaper on AI, Qur’anic sources and evaluation.">
   <title>v1.0.0-Beta · Technical Whitepaper — Glossa Qur’an</title>
   <link rel="canonical" href="https://glossatech.github.io/whitepaper/archive/v1.0.0-Beta/">
+  <link rel="alternate" hreflang="en" href="https://glossatech.github.io/whitepaper/archive/v1.0.0-Beta/">
+  <link rel="alternate" hreflang="id" href="https://glossatech.github.io/whitepaper/archive/v1.0.0-Beta/id.html">
+  <link rel="alternate" hreflang="ar" href="https://glossatech.github.io/whitepaper/archive/v1.0.0-Beta/ar.html">
+  <link rel="alternate" hreflang="x-default" href="https://glossatech.github.io/whitepaper/archive/v1.0.0-Beta/">
   <link rel="icon" href="/quran.svg" type="image/svg+xml">
   <script>try { if (localStorage.getItem('glossa-site-theme') === 'dark') document.documentElement.classList.add('night'); } catch {}</script>
   <link rel="stylesheet" href="/style.css?v=af4bcc5b">
@@ -27,7 +31,7 @@
     .chapters section:first-child { padding-top: 0 }
     .chapters h2 { font-size: clamp(28px,3vw,40px); letter-spacing: -.035em; line-height: 1.2 }
     .chapters h2 span { vertical-align: middle }
-    .chapters p { margin: 10px 0 0 38px; font-size: 17px }
+    .chapters p { margin: 10px 0 0; margin-inline-start: 38px; font-size: 17px }
     .return { display: inline-block; margin-top: 30px }
     @media (max-width: 800px) {
       .layout { display: block; padding-top: 26px }
@@ -35,7 +39,7 @@
       .outline div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px }
       .outline span { display: none }
       .outline a { font-size: 14px; padding: 10px 0 }
-      .chapters p { margin-left: 0; font-size: 16px }
+      .chapters p { margin-inline-start: 0; font-size: 16px }
     }
     .cover .edition { font-size: 16px; color: var(--ink); margin-bottom: 16px }
     .edition b { color: var(--red) }
@@ -43,16 +47,31 @@
     .edlinks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px }
     .edlinks a, .chapters p a { color: var(--red); text-decoration: underline; text-underline-offset: 4px; font-size: 15px; padding-block: 6px }
     .edlinks a:hover, .chapters p a:hover { color: var(--ink) }
+    @media (min-width:961px) and (max-width:1200px) { #nav {gap:16px} .bar {font-size:14px} }
+    [dir=rtl] .prose h3, [dir=rtl] .cover em { letter-spacing: normal; line-height: 1.45; font-style: normal }
+    [dir=rtl] .prose { line-height: 1.9 }
+    [dir=rtl] .edition b, [dir=rtl] .chapters strong, [dir=rtl] .figures dd { unicode-bidi: isolate }
+    [dir=rtl] .outline span, [dir=rtl] .chapters h2 span { direction: ltr }
+    [dir=rtl] .outline a { font-size: 16px }
+    [dir=rtl] .chapters h2 { line-height: 1.45 }
+    @media (max-width: 530px) { [dir=rtl] .languages div { inset-inline-end: -30px } }
   </style>
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="/"><img src="/quran.svg" width="42" height="42" alt="">Glossa Qur’an</a>
-    <nav id="nav" aria-label="Main menu"><a href="/#fitur">Features</a><a href="/#preview">Explore</a><a href="/#faq">FAQ</a><a href="/whitepaper/" aria-current="page">Whitepaper</a><a href="/privacy.html">Privacy</a><a class="mobileContact" href="#contact">Contact</a></nav>
+    <a class="brand" lang="en" href="/"><img src="/quran.svg" width="42" height="42" alt="">Glossa Qur’an</a>
+    <nav id="nav" aria-label="Main menu"><a href="/#fitur">Features</a><a href="/#preview">Explore</a><a href="/#faq">FAQ</a><a href="/whitepaper/" lang="en" aria-current="page">Whitepaper</a><a href="/privacy.html">Privacy</a><a class="mobileContact" href="#contact">Contact</a></nav>
     <div class="tools">
-      <details class="languages" hidden><summary>English</summary></details>
+      <details class="languages">
+        <summary aria-label="Language · English"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4" ry="9.4"/><path d="M3 12h18"/></svg>English<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></summary>
+        <div>
+          <a class="language" href="/whitepaper/archive/v1.0.0-Beta/" lang="en" hreflang="en" aria-current="page">English</a>
+          <a class="language" href="/whitepaper/archive/v1.0.0-Beta/ar.html" lang="ar" hreflang="ar">العربية</a>
+          <a class="language" href="/whitepaper/archive/v1.0.0-Beta/id.html" lang="id" hreflang="id">Indonesia</a>
+        </div>
+      </details>
       <a class="contact" href="#contact">Contact us<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <button type="button" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
     </div>
@@ -132,7 +151,7 @@
       <div class="links">
         <strong>Support</strong>
         <a href="/#faq">Frequently asked questions</a>
-        <a class="mail" href="mailto:ptglossa@gmail.com">ptglossa@gmail.com</a>
+        <a class="mail" href="mailto:ptglossa@gmail.com">ptglossa@gmail.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
       <div class="links">
         <strong>Account and privacy</strong>

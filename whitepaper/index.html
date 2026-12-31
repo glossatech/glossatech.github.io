@@ -8,6 +8,10 @@
   <meta name="description" content="How Glossa Qur’an uses AI, where tafsir sources inform answers, and what limitations readers should know.">
   <title>Technical Whitepaper — Glossa Qur’an</title>
   <link rel="canonical" href="https://glossatech.github.io/whitepaper/">
+  <link rel="alternate" hreflang="en" href="https://glossatech.github.io/whitepaper/">
+  <link rel="alternate" hreflang="id" href="https://glossatech.github.io/whitepaper/id.html">
+  <link rel="alternate" hreflang="ar" href="https://glossatech.github.io/whitepaper/ar.html">
+  <link rel="alternate" hreflang="x-default" href="https://glossatech.github.io/whitepaper/">
   <link rel="icon" href="/quran.svg" type="image/svg+xml">
   <script>try { if (localStorage.getItem('glossa-site-theme') === 'dark') document.documentElement.classList.add('night'); } catch {}</script>
   <link rel="stylesheet" href="/style.css?v=af4bcc5b">
@@ -27,7 +31,7 @@
     .chapters section:first-child { padding-top: 0 }
     .chapters h2 { font-size: clamp(28px,3vw,40px); letter-spacing: -.035em; line-height: 1.2 }
     .chapters h2 span { vertical-align: middle }
-    .chapters p { margin: 10px 0 0 38px; font-size: 17px }
+    .chapters p { margin: 10px 0 0; margin-inline-start: 38px; font-size: 17px }
     .return { display: inline-block; margin-top: 30px }
     @media (max-width: 800px) {
       .layout { display: block; padding-top: 26px }
@@ -35,7 +39,7 @@
       .outline div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px }
       .outline span { display: none }
       .outline a { font-size: 14px; padding: 10px 0 }
-      .chapters p { margin-left: 0; font-size: 16px }
+      .chapters p { margin-inline-start: 0; font-size: 16px }
     }
     .cover .edition { font-size: 16px; color: var(--ink); margin-bottom: 16px }
     .edition b { color: var(--red) }
@@ -44,7 +48,7 @@
     .edlinks a, .chapters p a { color: var(--red); text-decoration: underline; text-underline-offset: 4px; font-size: 15px; padding-block: 6px }
     .edlinks a:hover, .chapters p a:hover { color: var(--ink) }
     .layout > *, .chapters { min-width: 0 }
-    .prose { margin-left: 38px; max-width: 68ch; color: var(--article); font-size: 17px; line-height: 1.7 }
+    .prose { margin-inline-start: 38px; max-width: 68ch; color: var(--article); font-size: 17px; line-height: 1.7 }
     .prose p { margin: 16px 0 0; max-width: none; font: inherit; color: inherit }
     .prose p a { font-size: inherit; padding: 0 }
     .prose strong, .prose th { color: var(--ink) }
@@ -53,12 +57,12 @@
     .prose ul { padding-left: 1.2em }
     .prose li + li { margin-top: 12px }
     .prose table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 15px; line-height: 1.5 }
-    .prose th, .prose td { padding: 13px 12px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line) }
+    .prose th, .prose td { padding: 13px 12px; vertical-align: top; text-align: start; border-bottom: 1px solid var(--line) }
     .prose thead { background: var(--highlight) }
     .prose tbody th { width: 27% }
     .prose td:nth-child(3) { width: 24% }
     @media (max-width: 800px) {
-      .prose { margin-left: 0; font-size: 16px }
+      .prose { margin-inline-start: 0; font-size: 16px }
     }
     @media (max-width: 580px) {
       .prose thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
@@ -76,24 +80,39 @@
     .flow li { position: relative; counter-increment: stage; padding: 0 0 24px 44px }
     .flow li + li { margin: 0 }
     .flow li:last-child { padding-bottom: 0 }
-    .flow li::before { content: counter(stage); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border: 1px solid var(--divider); border-radius: 50%; color: var(--red); text-align: center; font: 16px/28px var(--serif) }
-    .flow li:not(:last-child)::after { content: ""; position: absolute; left: 15px; top: 30px; bottom: 0; border-left: 1px solid var(--divider) }
+    .flow li::before { content: counter(stage); position: absolute; inset-inline-start: 0; top: 0; width: 28px; height: 28px; border: 1px solid var(--divider); border-radius: 50%; color: var(--red); text-align: center; font: 16px/28px var(--serif) }
+    .flow li:not(:last-child)::after { content: ""; position: absolute; inset-inline-start: 15px; top: 30px; bottom: 0; border-left: 1px solid var(--divider) }
     @media (max-width: 500px) {
       .figures { grid-template-columns: 1fr; gap: 8px }
       .figures div { flex-direction: row-reverse; align-items: center; justify-content: start; gap: 12px }
       .figures dd { width: 94px; font-size: 26px }
       .figures dt { margin: 0 }
     }
+    @media (min-width:961px) and (max-width:1200px) { #nav {gap:16px} .bar {font-size:14px} }
+    [dir=rtl] .prose h3, [dir=rtl] .cover em { letter-spacing: normal; line-height: 1.45; font-style: normal }
+    [dir=rtl] .prose { line-height: 1.9 }
+    [dir=rtl] .edition b, [dir=rtl] .chapters strong, [dir=rtl] .figures dd { unicode-bidi: isolate }
+    [dir=rtl] .outline span, [dir=rtl] .chapters h2 span { direction: ltr }
+    [dir=rtl] .outline a { font-size: 16px }
+    [dir=rtl] .chapters h2 { line-height: 1.45 }
+    @media (max-width: 530px) { [dir=rtl] .languages div { inset-inline-end: -30px } }
   </style>
 </head>
 <body id="top">
 <a class="skip" href="#content">Skip to content</a>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="/"><img src="/quran.svg" width="42" height="42" alt="">Glossa Qur’an</a>
-    <nav id="nav" aria-label="Main menu"><a href="/#fitur">Features</a><a href="/#preview">Explore</a><a href="/#faq">FAQ</a><a href="/whitepaper/" aria-current="page">Whitepaper</a><a href="/privacy.html">Privacy</a><a class="mobileContact" href="#contact">Contact</a></nav>
+    <a class="brand" lang="en" href="/"><img src="/quran.svg" width="42" height="42" alt="">Glossa Qur’an</a>
+    <nav id="nav" aria-label="Main menu"><a href="/#fitur">Features</a><a href="/#preview">Explore</a><a href="/#faq">FAQ</a><a href="/whitepaper/" lang="en" aria-current="page">Whitepaper</a><a href="/privacy.html">Privacy</a><a class="mobileContact" href="#contact">Contact</a></nav>
     <div class="tools">
-      <details class="languages" hidden><summary>English</summary></details>
+      <details class="languages">
+        <summary aria-label="Language · English"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4" ry="9.4"/><path d="M3 12h18"/></svg>English<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></summary>
+        <div>
+          <a class="language" href="/whitepaper/" lang="en" hreflang="en" aria-current="page">English</a>
+          <a class="language" href="/whitepaper/ar.html" lang="ar" hreflang="ar">العربية</a>
+          <a class="language" href="/whitepaper/id.html" lang="id" hreflang="id">Indonesia</a>
+        </div>
+      </details>
       <a class="contact" href="#contact">Contact us<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       <button type="button" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
     </div>
@@ -130,17 +149,17 @@
       <section id="overview">
         <h2><span aria-hidden="true">01</span>Overview</h2>
         <div class="prose">
-          <p id="design-principles">Glossa Qur’an helps readers study an ayah through its Arabic wording, translations and tafsir. The app displays the Qur’anic text from its own dataset. AI can suggest passages and explain them, but it does not write or alter the text readers see in the Mushaf.</p>
+          <p id="design-principles">Glossa Qur’an displays Qur’anic text from its own dataset. AI helps readers find and study ayahs without generating or altering the text of the Mushaf.</p>
 
           <h3 id="tafsir-driven-ai">1.1 Tafsir coverage</h3>
           <p>Glossa’s tafsir index, 27 December 2026</p>
           <dl class="figures">
             <div><dt>Ayahs</dt><dd>6,236</dd></div>
             <div><dt>Works of tafsir</dt><dd>9</dd></div>
-            <div><dt>Indexed text segments</dt><dd>319,410</dd></div>
+            <div><dt>Ayah–work pairs</dt><dd>56,124</dd></div>
           </dl>
-          <p>The index records <strong>56,124</strong> ayah–work pairs. Following review, Glossa excludes <strong>161</strong> pairs from retrieval. A commentary can span several ayahs or be split into smaller segments for search.</p>
-          <p>For <strong>5,991 of 6,236 ayahs (96.07%)</strong>, all nine works have a direct passage available. The remaining 245 have direct passages from seven or eight works. This measures source coverage. It does not measure answer accuracy or how many sources an answer cites.</p>
+          <p>Each pair links one ayah to one work of tafsir. After review, Glossa excluded <strong>161</strong> pairs from use in answers.</p>
+          <p>For <strong>5,991 of 6,236 ayahs (96.07%)</strong>, all nine works have direct commentary. The remaining 245 have direct commentary from seven or eight works. This percentage measures source coverage, not answer accuracy.</p>
 
           <h3 id="ai-scope">1.2 Where AI is used</h3>
           <table aria-label="How features use AI at runtime">
@@ -161,17 +180,17 @@
       <section id="architecture">
         <h2><span aria-hidden="true">02</span>System architecture</h2>
         <div class="prose">
-          <p id="ai-infrastructure">In the Android beta, the app sends generative AI requests to the Glossa AI API. The server verifies the user’s sign-in and access, checks usage limits before calling the model, and prepares different inputs for each task.</p>
+          <p id="ai-infrastructure">The Android beta sends generative AI requests to the Glossa AI API. The service checks access and usage limits, then prepares the context needed for each task.</p>
           <h3 id="ayah-chat-flow">2.1 How an ayah question becomes an answer</h3>
           <ol class="flow">
             <li><strong>Android app</strong><br>The app sends the ayah reference, question, language preference and relevant recent exchanges. A daily reflection also includes the selected topic.</li>
-            <li><strong>Tafsir retrieval</strong><br>The server filters passages by ayah, review status and any requested authors. It ranks candidates by word overlap and cosine similarity between text vectors. Standard requests can draw on up to <strong>3 works</strong>. Comparisons can draw on up to <strong>9</strong>.</li>
+            <li><strong>Tafsir retrieval</strong><br>Glossa retrieves relevant passages from its reviewed tafsir collection to provide context for the question.</li>
             <li><strong>Answer generation</strong><br>The API sends the question, Qur’anic context and available excerpts to a large language model (LLM) provided by OpenAI. The model can add explanations from general knowledge. If retrieval fails, an answer may rely on the ayah and its surrounding text without a tafsir citation.</li>
-            <li><strong>Citation checks</strong><br>The server checks citation identifiers against the supplied passages. Readers can open the cited Arabic excerpts under <em>Sources for the last answer</em>. These checks cannot establish whether a passage supports the model’s interpretation.</li>
+            <li><strong>Citation checks</strong><br>Glossa checks that citations point to passages supplied to the model. Readers can open the Arabic excerpts under <em>Sources for the last answer</em>. These checks cannot establish whether a passage supports the model’s interpretation.</li>
           </ol>
           <h3 id="search-and-morphology">2.2 Search and morphology</h3>
           <p><strong>AI Search</strong> sends the query without chat history. The model suggests references, and the app can fall back to local search if the online request fails.</p>
-          <p><strong>AI morphological analysis</strong> uses the linguistic corpus. The server checks Arabic words and grammar labels against the selected ayah before asking the model to explain them. Neither workflow uses the tafsir retrieval step above.</p>
+          <p><strong>AI morphological analysis</strong> uses the Arabic corpus to explain words and their grammatical roles. Neither workflow uses the tafsir retrieval step above.</p>
         </div>
       </section>
       <section id="knowledge-base">
@@ -217,7 +236,7 @@
       <div class="links">
         <strong>Support</strong>
         <a href="/#faq">Frequently asked questions</a>
-        <a class="mail" href="mailto:ptglossa@gmail.com">ptglossa@gmail.com</a>
+        <a class="mail" href="mailto:ptglossa@gmail.com">ptglossa@gmail.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
       </div>
       <div class="links">
         <strong>Account and privacy</strong>

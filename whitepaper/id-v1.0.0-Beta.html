@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfaf6">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Kami akan menerbitkan whitepaper ini secara bertahap seiring pendokumentasian penggunaan AI di Glossa Qur’an. Berikut kerangka pembahasannya.">
+  <title>v1.0.0-Beta · Whitepaper Teknis — Glossa Qur’an</title>
+  <link rel="canonical" href="https://glossatech.github.io/whitepaper/archive/v1.0.0-Beta/id.html">
+  <link rel="alternate" hreflang="en" href="https://glossatech.github.io/whitepaper/archive/v1.0.0-Beta/">
+  <link rel="alternate" hreflang="id" href="https://glossatech.github.io/whitepaper/archive/v1.0.0-Beta/id.html">
+  <link rel="alternate" hreflang="ar" href="https://glossatech.github.io/whitepaper/archive/v1.0.0-Beta/ar.html">
+  <link rel="alternate" hreflang="x-default" href="https://glossatech.github.io/whitepaper/archive/v1.0.0-Beta/">
+  <link rel="icon" href="/quran.svg" type="image/svg+xml">
+  <script>try { if (localStorage.getItem('glossa-site-theme') === 'dark') document.documentElement.classList.add('night'); } catch {}</script>
+  <link rel="stylesheet" href="/style.css?v=af4bcc5b">
+  <script defer src="/app.js?v=47bd5394"></script>
+  <style>
+    #nav [aria-current], .outline a:hover, .outline a[aria-current], section:target h2, h1 em, .return { color: var(--red) }
+    .cover { padding-block: clamp(42px,6vw,86px); border-bottom: 1px solid var(--line) }
+    .cover h1 { font-size: clamp(38px,5.5vw,80px); margin: 20px 0; line-height: 1.08 }
+    .cover p, .chapters p { margin: 0; max-width: 62ch; color: var(--muted); line-height: 1.65 }
+    .cover p { font-size: clamp(16px,1.5vw,20px) }
+    .layout { display: grid; grid-template-columns: 24% minmax(0,1fr); gap: 7%; padding: 50px 0 82px; align-items: start }
+    .outline { position: sticky; top: 32px; max-height: calc(100vh - 64px); overflow: auto }
+    .outline small { display: block; margin-bottom: 14px }
+    .outline a { display: block; padding: 8px 0; color: var(--muted); font-size: 15px }
+    .outline span, .chapters h2 span { display: inline-block; color: var(--red); font: 13px Arial,sans-serif; letter-spacing: .06em; width: 38px; font-variant-numeric: tabular-nums }
+    .chapters section { padding: 32px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 24px }
+    .chapters section:first-child { padding-top: 0 }
+    .chapters h2 { font-size: clamp(28px,3vw,40px); letter-spacing: -.035em; line-height: 1.2 }
+    .chapters h2 span { vertical-align: middle }
+    .chapters p { margin: 10px 0 0; margin-inline-start: 38px; font-size: 17px }
+    .return { display: inline-block; margin-top: 30px }
+    @media (max-width: 800px) {
+      .layout { display: block; padding-top: 26px }
+      .outline { position: static; max-height: none; margin-bottom: 32px; border-bottom: 1px solid var(--line); padding-bottom: 20px }
+      .outline div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px }
+      .outline span { display: none }
+      .outline a { font-size: 14px; padding: 10px 0 }
+      .chapters p { margin-inline-start: 0; font-size: 16px }
+    }
+    .cover .edition { font-size: 16px; color: var(--ink); margin-bottom: 16px }
+    .edition b { color: var(--red) }
+    .edition span { display: block; font-size: 14px; color: var(--muted) }
+    .edlinks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px }
+    .edlinks a, .chapters p a { color: var(--red); text-decoration: underline; text-underline-offset: 4px; font-size: 15px; padding-block: 6px }
+    .edlinks a:hover, .chapters p a:hover { color: var(--ink) }
+    @media (min-width:961px) and (max-width:1200px) { #nav {gap:16px} .bar {font-size:14px} }
+    [dir=rtl] .prose h3, [dir=rtl] .cover em { letter-spacing: normal; line-height: 1.45; font-style: normal }
+    [dir=rtl] .prose { line-height: 1.9 }
+    [dir=rtl] .edition b, [dir=rtl] .chapters strong, [dir=rtl] .figures dd { unicode-bidi: isolate }
+    [dir=rtl] .outline span, [dir=rtl] .chapters h2 span { direction: ltr }
+    [dir=rtl] .outline a { font-size: 16px }
+    [dir=rtl] .chapters h2 { line-height: 1.45 }
+    @media (max-width: 530px) { [dir=rtl] .languages div { inset-inline-end: -30px } }
+  </style>
+</head>
+<body id="top">
+<a class="skip" href="#content">Langsung ke isi</a>
+<header>
+  <div class="wrap bar">
+    <a class="brand" lang="en" href="/id.html"><img src="/quran.svg" width="42" height="42" alt="">Glossa Qur’an</a>
+    <nav id="nav" aria-label="Menu utama"><a href="/id.html#fitur">Fitur</a><a href="/id.html#preview">Pratinjau</a><a href="/id.html#faq">FAQ</a><a href="/whitepaper/id.html" lang="en" aria-current="page">Whitepaper</a><a href="/privasi.html">Privasi</a><a class="mobileContact" href="#contact">Kontak</a></nav>
+    <div class="tools">
+      <details class="languages">
+        <summary aria-label="Bahasa · Indonesia"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4" ry="9.4"/><path d="M3 12h18"/></svg>Indonesia<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></summary>
+        <div>
+          <a class="language" href="/whitepaper/archive/v1.0.0-Beta/" lang="en" hreflang="en">English</a>
+          <a class="language" href="/whitepaper/archive/v1.0.0-Beta/ar.html" lang="ar" hreflang="ar">العربية</a>
+          <a class="language" href="/whitepaper/archive/v1.0.0-Beta/id.html" lang="id" hreflang="id" aria-current="page">Indonesia</a>
+        </div>
+      </details>
+      <a class="contact" href="#contact">Hubungi kami<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      <button type="button" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="content">
+  <div class="cover">
+    <small>Edisi arsip · Kerangka beta</small>
+    <h1>Glossa Qur’an<br><em>Whitepaper Teknis</em></h1>
+    <p class="edition"><b>v1.0.0-Beta</b> · <time datetime="2026-01-01">1 Januari 2026</time>
+      <span>Versi Android yang dibahas · 1.0.0-beta (build 18)</span>
+    </p>
+    <p>Kami akan menerbitkan whitepaper ini secara bertahap seiring pendokumentasian penggunaan AI di Glossa Qur’an. Berikut kerangka pembahasannya.</p>
+    <nav class="edlinks" aria-label="Edisi">
+      <a href="#changelog">Lihat riwayat perubahan</a>
+      <a href="/whitepaper/id.html">Whitepaper terkini</a>
+    </nav>
+  </div>
+  <div class="layout">
+    <nav class="outline" aria-label="Daftar isi whitepaper">
+      <small>Daftar isi</small>
+      <div>
+        <a href="#overview"><span aria-hidden="true">01</span>Ikhtisar</a>
+        <a href="#architecture"><span aria-hidden="true">02</span>Arsitektur sistem</a>
+        <a href="#knowledge-base"><span aria-hidden="true">03</span>Basis pengetahuan</a>
+        <a href="#methodology"><span aria-hidden="true">04</span>Metodologi AI</a>
+        <a href="#evaluation"><span aria-hidden="true">05</span>Evaluasi</a>
+        <a href="#responsible-ai"><span aria-hidden="true">06</span>Penggunaan AI yang bertanggung jawab</a>
+        <a href="#changelog"><span aria-hidden="true">07</span>Riwayat perubahan</a>
+        <a href="#references"><span aria-hidden="true">08</span>Referensi</a>
+      </div>
+    </nav>
+    <div class="chapters">
+      <section id="overview">
+        <h2><span aria-hidden="true">01</span>Ikhtisar</h2>
+        <p>Fitur mana yang menggunakan AI dan mana yang dapat digunakan tanpa AI?</p>
+      </section>
+      <section id="architecture">
+        <h2><span aria-hidden="true">02</span>Arsitektur sistem</h2>
+        <p>Proses apa yang berlangsung di perangkat dan di server?</p>
+      </section>
+      <section id="knowledge-base">
+        <h2><span aria-hidden="true">03</span>Basis pengetahuan</h2>
+        <p>Dari mana teks tafsir serta data tata bahasa dan morfologi Arab berasal?</p>
+      </section>
+      <section id="methodology">
+        <h2><span aria-hidden="true">04</span>Metodologi AI</h2>
+        <p>Bagaimana algoritma pencarian, pemilihan sumber, dan instruksi untuk model memengaruhi jawaban?</p>
+      </section>
+      <section id="evaluation">
+        <h2><span aria-hidden="true">05</span>Evaluasi</h2>
+        <p>Bagaimana kami menguji jawaban dan memeriksa kutipannya?</p>
+      </section>
+      <section id="responsible-ai">
+        <h2><span aria-hidden="true">06</span>Penggunaan AI yang bertanggung jawab</h2>
+        <p>Apa batasan AI dalam kajian Al-Qur’an dan bagaimana data pribadi dikelola?</p>
+      </section>
+      <section id="changelog">
+        <h2><span aria-hidden="true">07</span>Riwayat perubahan</h2>
+        <p><strong>v1.0.0-Beta</strong> · 1 Januari 2026<br>Kerangka awal delapan bagian. Rincian teknis dan hasil evaluasi akan menyusul.</p>
+      </section>
+      <section id="references">
+        <h2><span aria-hidden="true">08</span>Referensi</h2>
+        <p>Edisi kitab tafsir, kumpulan data linguistik, dan penelitian yang dirujuk dalam whitepaper ini.</p>
+      </section>
+      <a class="return" href="#top">Kembali ke atas ↑</a>
+    </div>
+  </div>
+</main>
+<footer id="contact">
+  <div class="wrap">
+    <div class="footgrid">
+      <div>
+        <a class="brand" href="/id.html"><img src="/quran.svg" alt="" width="38" height="38">Glossa Qur’an</a>
+        <p>Aplikasi dari PT Glossa Teknologi Indonesia untuk membantu kamu membaca, memahami, dan merenungkan Al-Qur’an.</p>
+      </div>
+      <div class="links">
+        <strong>Bantuan</strong>
+        <a href="/id.html#faq">Pertanyaan umum</a>
+        <a class="mail" href="mailto:ptglossa@gmail.com">ptglossa@gmail.com <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+      </div>
+      <div class="links">
+        <strong>Akun dan privasi</strong>
+        <a href="/privasi.html">Kebijakan privasi</a>
+        <a href="/hapus-akun.html">Hapus akun</a>
+        <a href="/ketentuan.html">Ketentuan penggunaan</a>
+      </div>
+    </div>
+    <div class="legal"><span>© 2026 PT Glossa Teknologi Indonesia</span></div>
+  </div>
+</footer>
+<script>
+  const links = document.querySelectorAll('.outline a');
+  function markSection() {
+    for (const link of links) {
+      if (link.hash === location.hash) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+  }
+  addEventListener('hashchange', markSection);
+  markSection();
+</script>
+</body>
+</html>
