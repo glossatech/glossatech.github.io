@@ -96,6 +96,9 @@
     [dir=rtl] .outline a { font-size: 16px }
     [dir=rtl] .chapters h2 { line-height: 1.45 }
     @media (max-width: 530px) { [dir=rtl] .languages div { inset-inline-end: -30px } }
+    .prose h3:first-child { margin-top: 26px }
+    #knowledge-base th, #methodology th { overflow-wrap: anywhere }
+    @media (min-width:581px) { #methodology tbody th { width: 36% } }
   </style>
 </head>
 <body id="top">
@@ -195,11 +198,41 @@
       </section>
       <section id="knowledge-base">
         <h2><span aria-hidden="true">03</span>Basis pengetahuan</h2>
-        <p>Dari mana teks tafsir serta data tata bahasa dan morfologi Arab berasal?</p>
+        <div class="prose">
+          <h3 id="quran-text">3.1 Teks Al-Qur’an dan terjemahan</h3>
+          <p>Aplikasi menggunakan teks QPC Hafs v22 dari Kompleks Raja Fahd dengan rasm Utsmani. Mushaf Madinah 604 halaman mengikuti riwayat Hafs dari Asim. <a href="https://alquran.cloud/api">AlQuran Cloud</a> menyediakan terjemahan bahasa Inggris oleh Saheeh International dan terjemahan bahasa Indonesia.</p>
+          <h3 id="tafsir-collection">3.2 Koleksi tafsir</h3>
+          <p>Glossa menggunakan sembilan kitab tafsir. Tabel berikut mengelompokkan kitab berdasarkan sumber teks digitalnya.</p>
+          <table aria-label="Kitab tafsir">
+            <thead><tr><th scope="col">Sumber digital</th><th scope="col">Kitab tafsir</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><bdi dir="ltr">Quranic Universal Library (QUL)</bdi></th><td data-label="Kitab tafsir">Ibnu Katsir, At-Tahrir wa At-Tanwir, Al-Baghawi, At-Tabari, Ar-Razi, dan Al-Bahr Al-Muhit</td></tr>
+              <tr><th scope="row"><bdi dir="ltr">spa5k / tafsir_api</bdi></th><td data-label="Kitab tafsir">Al-Qurtubi, Al-Jalalain, dan As-Sa’di</td></tr>
+            </tbody>
+          </table>
+          <p>Seorang mufasir dapat membahas beberapa ayat sekaligus. Glossa membedakan tafsir langsung dari kutipan terkait yang memberi konteks tambahan. Perhitungan <a href="#tafsir-driven-ai">cakupan tafsir</a> hanya mencakup tafsir langsung.</p>
+          <h3 id="arabic-corpus">3.3 Tata bahasa dan morfologi Arab</h3>
+          <p>Catatan kebahasaan mengacu pada teks Utsmani <a href="https://tanzil.net/">Tanzil</a>, <a href="https://corpus.quran.com/download/">Quranic Arabic Corpus</a>, dan <a href="https://doi.org/10.17632/9yvrzxktmr.6">MASAQ v6</a>. Korpus ini mencakup 30 juz dengan <strong>77.429 entri kata</strong> dalam 6.236 ayat. Kata yang berulang dihitung setiap kali muncul.</p>
+          <p>Edisi 31 Desember 2026 memuat hasil tinjauan khusus atas 6.372 entri yang ditandai untuk diperiksa. Posisi kata telah dicocokkan dengan teks dalam aplikasi. Analisis tata bahasa untuk kata tertentu masih dapat berbeda menurut penafsiran.</p>
+        </div>
       </section>
       <section id="methodology">
         <h2><span aria-hidden="true">04</span>Metodologi AI</h2>
-        <p>Bagaimana algoritma pencarian, pemilihan sumber, dan instruksi untuk model memengaruhi jawaban?</p>
+        <div class="prose">
+          <h3 id="question-types">4.1 Bagaimana pertanyaan memengaruhi jawaban</h3>
+          <p>Glossa berangkat dari ayat yang dipilih. Percakapan sebelumnya membantu memperjelas maksud pembaca, tetapi tidak menjadi bukti atas pendapat seorang mufasir.</p>
+          <table aria-label="Cara Glossa menjawab">
+            <thead><tr><th scope="col">Contoh pertanyaan</th><th scope="col">Cara Glossa menjawab</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">“Apa pesan utama ayat ini?”</th><td data-label="Cara Glossa menjawab">Model mengutamakan tafsir yang relevan dan menggunakan susunan kata dalam bahasa Arab serta ayat di sekitarnya untuk menjelaskan gagasan utama.</td></tr>
+              <tr><th scope="row">“Bagaimana Ibnu Katsir menjelaskan frasa ini?”</th><td data-label="Cara Glossa menjawab">Glossa mencari kutipan dari Ibnu Katsir yang membahas frasa tersebut. Kesamaan ayat saja belum cukup untuk menyandarkan suatu pendapat kepadanya.</td></tr>
+              <tr><th scope="row">“Bagaimana saya bisa menerapkannya hari ini?”</th><td data-label="Cara Glossa menjawab">Model memisahkan contoh penerapan dari penjelasan ayat. Saran untuk renungan pribadi bukan fatwa.</td></tr>
+            </tbody>
+          </table>
+          <p>Pencarian AI menafsirkan kueri seperti “sabar saat menghadapi kesulitan” berdasarkan maknanya. Ayat dapat muncul meski terjemahannya memakai kata lain. Baca setiap ayat dalam konteksnya untuk menilai relevansinya.</p>
+          <h3 id="checking-an-answer">4.2 Cara memeriksa jawaban</h3>
+          <p>Rujukan menunjukkan sumber kutipan, tetapi belum tentu mendukung setiap kalimat dalam jawaban. Buka <em>Sumber jawaban terakhir</em> jika tersedia, lalu bandingkan pernyataan yang ingin diperiksa dengan kutipan bahasa Arab. Jika jawaban menyebut nama mufasir, periksa apakah kutipan itu mendukung pendapat yang dikaitkan dengannya.</p>
+        </div>
       </section>
       <section id="evaluation">
         <h2><span aria-hidden="true">05</span>Evaluasi</h2>
@@ -211,6 +244,7 @@
       </section>
       <section id="changelog">
         <h2><span aria-hidden="true">07</span>Riwayat perubahan</h2>
+        <p><strong>31 Desember 2026</strong> · Kami menerbitkan bagian <a href="#knowledge-base">basis pengetahuan</a> dan <a href="#methodology">metodologi AI</a>.</p>
         <p><strong>31 Desember 2026</strong> · Kami menerbitkan <a href="#overview">Ikhtisar</a> beserta angka cakupan tafsir dan mendokumentasikan <a href="#architecture">arsitektur sistem</a>.</p>
         <p><strong>v1.0.0-Beta</strong> · 1 Januari 2026<br>Kerangka awal delapan bagian. Rincian teknis dan hasil evaluasi akan menyusul.</p>
       </section>

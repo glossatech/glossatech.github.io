@@ -96,6 +96,9 @@
     [dir=rtl] .outline a { font-size: 16px }
     [dir=rtl] .chapters h2 { line-height: 1.45 }
     @media (max-width: 530px) { [dir=rtl] .languages div { inset-inline-end: -30px } }
+    .prose h3:first-child { margin-top: 26px }
+    #knowledge-base th, #methodology th { overflow-wrap: anywhere }
+    @media (min-width:581px) { #methodology tbody th { width: 36% } }
   </style>
 </head>
 <body id="top">
@@ -195,11 +198,41 @@
       </section>
       <section id="knowledge-base">
         <h2><span aria-hidden="true">03</span>قاعدة المعرفة</h2>
-        <p>ما مصادر نصوص التفسير وبيانات النحو والصرف؟</p>
+        <div class="prose">
+          <h3 id="quran-text"><bdi dir="ltr">3.1</bdi> النص القرآني وترجمات المعاني</h3>
+          <p>يستخدم التطبيق نصّ مجمّع الملك فهد لطباعة المصحف الشريف بالرسم العثماني، إصدار QPC Hafs v22. ويتّبع مصحف المدينة المنوّرة المؤلّف من 604 صفحات رواية حفص عن عاصم. وتوفّر منصة <a href="https://alquran.cloud/api">AlQuran Cloud</a> ترجمة Saheeh International الإنجليزية وترجمة المعاني الإندونيسية.</p>
+          <h3 id="tafsir-collection"><bdi dir="ltr">3.2</bdi> كتب التفسير</h3>
+          <p>يعتمد Glossa على تسعة كتب تفسير. يبيّن الجدول مصدر النسخة الرقمية لكل منها.</p>
+          <table aria-label="كتب التفسير">
+            <thead><tr><th scope="col">المصدر الرقمي</th><th scope="col">كتب التفسير</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><bdi dir="ltr">Quranic Universal Library (QUL)</bdi></th><td data-label="كتب التفسير">تفسير ابن كثير، والتحرير والتنوير، وتفسير البغوي، وتفسير الطبري، وتفسير الرازي، والبحر المحيط</td></tr>
+              <tr><th scope="row"><bdi dir="ltr">spa5k / tafsir_api</bdi></th><td data-label="كتب التفسير">تفسير القرطبي، وتفسير الجلالين، وتفسير السعدي</td></tr>
+            </tbody>
+          </table>
+          <p>قد يشرح المفسّر عدة آيات معًا. يميّز Glossa بين التفسير المباشر للآية والمقاطع ذات الصلة التي توضح السياق. وتقتصر <a href="#tafsir-driven-ai">إحصاءات التغطية</a> على التفسير المباشر.</p>
+          <h3 id="arabic-corpus"><bdi dir="ltr">3.3</bdi> النحو والصرف</h3>
+          <p>تستند الملاحظات اللغوية إلى نصّ <a href="https://tanzil.net/">تنزيل</a> بالرسم العثماني ومدوّنة القرآن الكريم اللغوية (<a href="https://corpus.quran.com/download/">Quranic Arabic Corpus</a>) ومجموعة <a href="https://doi.org/10.17632/9yvrzxktmr.6">MASAQ v6</a>. تشمل المدوّنة الأجزاء الثلاثين وتضمّ <strong>77,429 مدخلًا للكلمات</strong> موزّعة على 6,236 آية. وتُحسب الكلمة المتكررة في كل موضع ترد فيه.</p>
+          <p>يتضمّن إصدار 31 ديسمبر 2026 نتائج مراجعة لغوية ركّزت على 6,372 مدخلًا حُدّدت للمراجعة. وأكّدت الفحوص مطابقة مواضع الكلمات للنص المعروض في التطبيق. وقد تحتمل بعض الكلمات أكثر من وجه نحوي.</p>
+        </div>
       </section>
       <section id="methodology">
         <h2><span aria-hidden="true">04</span>منهجية الذكاء الاصطناعي</h2>
-        <p>كيف تؤثر خوارزميات البحث واختيار المصادر والتعليمات الموجّهة للنموذج في الإجابة؟</p>
+        <div class="prose">
+          <h3 id="question-types"><bdi dir="ltr">4.1</bdi> كيف يؤثر السؤال في الإجابة؟</h3>
+          <p>ينطلق Glossa من الآية المختارة. وقد توضّح المحادثة السابقة مقصود القارئ، لكنها لا تصلح دليلًا على رأي مفسّر.</p>
+          <table aria-label="كيف يجيب Glossa؟">
+            <thead><tr><th scope="col">مثال على السؤال</th><th scope="col">كيف يجيب Glossa؟</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">«ما المعنى الرئيس لهذه الآية؟»</th><td data-label="كيف يجيب Glossa؟">يستعين النموذج أولًا بالتفسير ذي الصلة، ثم يوضّح المعنى من خلال ألفاظ الآية وسياقها.</td></tr>
+              <tr><th scope="row">«كيف يفسّر ابن كثير هذه العبارة؟»</th><td data-label="كيف يجيب Glossa؟">يبحث Glossa عن مقطع من تفسير ابن كثير يتناول العبارة نفسها. ولا يكفي أن يتناول المقطع الآية ذاتها لنسبة الرأي إليه.</td></tr>
+              <tr><th scope="row">«كيف أطبّق هذا المعنى اليوم؟»</th><td data-label="كيف يجيب Glossa؟">يعرض النموذج مثالًا للتطبيق منفصلًا عن شرح الآية. وهذا التأمل الشخصي لا يُعدّ فتوى.</td></tr>
+            </tbody>
+          </table>
+          <p>يفهم البحث بالذكاء الاصطناعي عبارة مثل «الصبر عند الشدائد» بحسب معناها. وقد تظهر آيات تستخدم ألفاظًا مختلفة. اقرأ كل آية في سياقها لتقدير صلتها بالبحث.</p>
+          <h3 id="checking-an-answer"><bdi dir="ltr">4.2</bdi> كيف تتحقق من الإجابة؟</h3>
+          <p>يدلّ الاستشهاد على موضع النص، لكنه لا يثبت أن النص يؤيد كل جملة في الإجابة. افتح <em>مصادر الإجابة الأخيرة</em> إن توفّرت، وقارن العبارة التي تريد التحقق منها بالمقتطف العربي. وإذا ذُكر اسم مفسّر، فتحقق من أن النص يؤيد الرأي المنسوب إليه.</p>
+        </div>
       </section>
       <section id="evaluation">
         <h2><span aria-hidden="true">05</span>التقييم</h2>
@@ -211,6 +244,7 @@
       </section>
       <section id="changelog">
         <h2><span aria-hidden="true">07</span>سجل التغييرات</h2>
+        <p><strong>31 ديسمبر 2026</strong> · نشرنا قسمَي <a href="#knowledge-base">قاعدة المعرفة</a> و<a href="#methodology">منهجية الذكاء الاصطناعي</a>.</p>
         <p><strong>31 ديسمبر 2026</strong> · نشرنا <a href="#overview">نظرة عامة</a> مع إحصاءات تغطية كتب التفسير، ووثّقنا <a href="#architecture">بنية النظام</a>.</p>
         <p><strong>v1.0.0-Beta</strong> · 1 يناير 2026<br>المخطط الأولي للأقسام الثمانية. ستُضاف التفاصيل التقنية ونتائج التقييم لاحقًا.</p>
       </section>

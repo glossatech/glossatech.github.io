@@ -96,6 +96,9 @@
     [dir=rtl] .outline a { font-size: 16px }
     [dir=rtl] .chapters h2 { line-height: 1.45 }
     @media (max-width: 530px) { [dir=rtl] .languages div { inset-inline-end: -30px } }
+    .prose h3:first-child { margin-top: 26px }
+    #knowledge-base th, #methodology th { overflow-wrap: anywhere }
+    @media (min-width:581px) { #methodology tbody th { width: 36% } }
   </style>
 </head>
 <body id="top">
@@ -195,11 +198,41 @@
       </section>
       <section id="knowledge-base">
         <h2><span aria-hidden="true">03</span>Knowledge base</h2>
-        <p>Where do the tafsir texts and Arabic grammar and morphology data come from?</p>
+        <div class="prose">
+          <h3 id="quran-text">3.1 Qur’anic text and translations</h3>
+          <p>The reader uses the King Fahd Complex’s QPC Hafs v22 text in Uthmani script. The 604-page Madinah Mushaf follows the reading of Hafs from Asim. <a href="https://alquran.cloud/api">AlQuran Cloud</a> supplies the English translation by Saheeh International and the Indonesian translation.</p>
+          <h3 id="tafsir-collection">3.2 Tafsir collection</h3>
+          <p>Glossa’s collection draws on nine works. The groups below identify the digital sources of the texts.</p>
+          <table aria-label="Works of tafsir">
+            <thead><tr><th scope="col">Digital source</th><th scope="col">Works of tafsir</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><bdi dir="ltr">Quranic Universal Library (QUL)</bdi></th><td data-label="Works of tafsir">Ibn Kathir, Al-Tahrir wa Al-Tanwir, Al-Baghawi, Al-Tabari, Al-Razi and Al-Bahr Al-Muhit</td></tr>
+              <tr><th scope="row"><bdi dir="ltr">spa5k / tafsir_api</bdi></th><td data-label="Works of tafsir">Al-Qurtubi, Al-Jalalayn and As-Sa’di</td></tr>
+            </tbody>
+          </table>
+          <p>A commentator may discuss several ayahs together. Glossa distinguishes direct commentary from related passages that can provide context. The <a href="#tafsir-driven-ai">coverage figures</a> count only direct commentary.</p>
+          <h3 id="arabic-corpus">3.3 Arabic grammar and morphology</h3>
+          <p>The study notes draw on <a href="https://tanzil.net/">Tanzil</a>’s Uthmani text, the <a href="https://corpus.quran.com/download/">Quranic Arabic Corpus</a> and <a href="https://doi.org/10.17632/9yvrzxktmr.6">MASAQ v6</a>. They cover all 30 juz, with <strong>77,429 word entries</strong> across 6,236 ayahs. Repeated words count separately at each position.</p>
+          <p>The 31 December 2026 edition includes a targeted review of 6,372 flagged entries. Checks confirmed that word positions align with the reader. Individual grammatical analyses can still be open to interpretation.</p>
+        </div>
       </section>
       <section id="methodology">
         <h2><span aria-hidden="true">04</span>AI methodology</h2>
-        <p>How do search algorithms, source selection and prompts shape an answer?</p>
+        <div class="prose">
+          <h3 id="question-types">4.1 How the question shapes the answer</h3>
+          <p>Glossa uses the selected ayah as the starting point. Recent conversation can clarify what a reader means. It does not serve as evidence for a commentator’s view.</p>
+          <table aria-label="How Glossa approaches it">
+            <thead><tr><th scope="col">Example question</th><th scope="col">How Glossa approaches it</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">“What is the main message of this ayah?”</th><td data-label="How Glossa approaches it">The model draws first on relevant tafsir and uses the Arabic wording and surrounding ayahs to explain the central idea.</td></tr>
+              <tr><th scope="row">“How does Ibn Kathir explain this phrase?”</th><td data-label="How Glossa approaches it">Glossa looks for a passage from Ibn Kathir that addresses the phrase. A passage about the same ayah alone is insufficient for attribution.</td></tr>
+              <tr><th scope="row">“How might I apply this today?”</th><td data-label="How Glossa approaches it">The model presents a possible application separately from the explanation. A suggested reflection is not a religious ruling.</td></tr>
+            </tbody>
+          </table>
+          <p>AI Search interprets a query such as “patience during hardship” by meaning. An ayah can appear even if its translation uses different words. Read each result in context to judge its relevance.</p>
+          <h3 id="checking-an-answer">4.2 How to check an answer</h3>
+          <p>A citation points to a passage, but it does not establish that every sentence in an answer follows from that passage. Open <em>Sources for the last answer</em> when available and compare the specific claim with the Arabic excerpt. If the answer names a scholar, check whether the excerpt supports that attribution.</p>
+        </div>
       </section>
       <section id="evaluation">
         <h2><span aria-hidden="true">05</span>Evaluation</h2>
@@ -211,6 +244,7 @@
       </section>
       <section id="changelog">
         <h2><span aria-hidden="true">07</span>Changelog</h2>
+        <p><strong>31 December 2026</strong> · Published the <a href="#knowledge-base">knowledge base</a> and <a href="#methodology">AI methodology</a> sections.</p>
         <p><strong>31 December 2026</strong> · Published the <a href="#overview">Overview</a> with tafsir coverage figures and documented the <a href="#architecture">system architecture</a>.</p>
         <p><strong>v1.0.0-Beta</strong> · 1 January 2026<br>First outline of the eight sections. Technical details and evaluation results will follow.</p>
       </section>
