@@ -46,6 +46,44 @@ window.addEventListener('pageshow', event => {
   }
 });
 
+// Leave the theme switch in its corner unless it would obscure a hero card.
+const hero = document.querySelector('.hero');
+if (hero) {
+  const cards = hero.querySelectorAll('.study-slip');
+  let lift = 0;
+
+  function clearStudyCards() {
+    const button = siteTheme.getBoundingClientRect();
+    const bottom = button.bottom + lift;
+    const gap = 10;
+    let offset = 0;
+    for (const card of cards) {
+      const bounds = card.getBoundingClientRect();
+      if (bounds.right <= button.left || bounds.left >= button.right) continue;
+      if (bounds.top < bottom + gap && bounds.bottom > bottom - button.height - gap) {
+        offset = Math.max(offset, Math.ceil(bottom + gap - bounds.top));
+      }
+    }
+    if (lift === offset) return;
+    lift = offset;
+    siteTheme.style.transform = lift ? 'translateY(-' + lift + 'px)' : '';
+  }
+
+  clearStudyCards();
+  window.addEventListener('resize', clearStudyCards);
+  window.addEventListener('pageshow', clearStudyCards);
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) window.addEventListener('scroll', clearStudyCards, { passive: true });
+      else window.removeEventListener('scroll', clearStudyCards);
+      clearStudyCards();
+    });
+    observer.observe(hero);
+  } else {
+    window.addEventListener('scroll', clearStudyCards, { passive: true });
+  }
+}
+
 const bar = document.querySelector('.bar');
 const menuButton = document.getElementById('menu');
 

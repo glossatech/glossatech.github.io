@@ -236,7 +236,6 @@ html[dir=rtl] .store-marks { margin-left: auto }
 .word-slip { top: 16% }
 .tafsir-slip { left: -2.25%; top: 41% }
 .notes-slip { bottom: 16% }
-html[lang=id] .tafsir-slip { font-size: 3.05cqw }
 html[dir=rtl] .study-slip { letter-spacing: normal; font-size: 3.55cqw }
 @media screen {
   .night .study-art {
@@ -467,6 +466,7 @@ html[dir=rtl] :is(.article p,.article li, .tiles p, .faq p, #explain) { line-hei
   .brand img { width: 28px }
 }
 @media (max-width: 355px) {
+  .hero { padding-top: 32px }
   .tiles { grid-template-columns: 1fr; gap: 20px }
   .tiles article:nth-child(even) { border: 0; padding: 0 }
   #choices button { font-size: 14px }
