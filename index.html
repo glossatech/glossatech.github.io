@@ -1,34 +1,43 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Baca Mushaf Madinah, dengarkan muratal, dan pelajari makna setiap ayat bersama Glossa Qur’an untuk Android.">
-  <meta name="theme-color" content="#fbf9f4">
+  <meta name="description" content="Read the Madinah Mushaf, listen to recitations and explore each ayah with Glossa Qur’an for Android.">
+  <meta name="theme-color" content="#fcfaf6">
   <meta name="referrer" content="no-referrer">
-  <link rel="alternate" hreflang="id" href="index.html">
-  <link rel="alternate" hreflang="en" href="en.html">
+  <link rel="alternate" hreflang="en" href="index.html">
+  <link rel="alternate" hreflang="ar" href="ar.html">
+  <link rel="alternate" hreflang="id" href="id.html">
+  <link rel="alternate" hreflang="x-default" href="index.html">
+  <link rel="canonical" href="https://glossatech.github.io/">
   <link rel="icon" href="quran.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
-  <title>Glossa Qur’an — Baca dan pahami Al-Qur’an</title>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="app.js?v=3"></script>
+  <title>Glossa Qur’an — Read, understand and reflect on the Qur’an</title>
 </head>
 <body id="top" class="landing">
-<a class="skip" href="#content">Langsung ke isi</a>
+<a class="skip" href="#content">Skip to content</a>
 <svg style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
 <symbol id="arr" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-<symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4" ry="9.4"/><path d="M3 12h18"/></symbol>
 <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15M5 8l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></symbol>
 <symbol id="sound" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-15v10m4-7v4"/></symbol>
 <symbol id="spark" viewBox="0 0 24 24"><path d="M10 4q.8 8 8 9-7.2.8-8 9-1-8.2-8-9 7-1 8-9Z M19 2v6m-3-3h6m-2 13v4m-2-2h4"/></symbol>
 <symbol id="note" viewBox="0 0 24 24"><path d="M12 4H5a2 2 0 0 0-2 2v13q0 2 2 2h13q2 0 2-2v-7M9 15l1-4 9-9 3 3-9 9-4 1Zm8-11 3 3"/></symbol></defs></svg>
 <header>
   <div class="wrap bar">
-    <a class="brand" href="index.html"><img src="quran.svg" width="42" height="42" alt="">Glossa Qur’an</a>
-    <nav id="nav" aria-label="Menu utama"><a href="index.html#fitur">Fitur</a><a href="index.html#preview">Pratinjau</a><a href="index.html#faq">FAQ</a><a href="privasi.html">Privasi</a><a class="mobileContact" href="#contact">Kontak</a></nav>
+    <a class="brand" lang="en" href="index.html"><img src="quran.svg" width="42" height="42" alt="">Glossa Qur’an</a>
+    <nav id="nav" aria-label="Main menu"><a href="#fitur">Features</a><a href="#preview">Explore</a><a href="#faq">FAQ</a><a href="privacy.html">Privacy</a><a class="mobileContact" href="#contact">Contact</a></nav>
     <div class="tools">
-      <a class="language" href="en.html" hreflang="en" lang="en" title="Read in English" aria-label="Read in English"><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#globe"/></svg>EN</a>
-      <a class="contact" href="#contact">Hubungi kami<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></a>
+      <details class="languages">
+        <summary aria-label="Language · English"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.4"/><ellipse cx="12" cy="12" rx="4" ry="9.4"/><path d="M3 12h18"/></svg>English<svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 6 5 5 5-5"/></svg></summary>
+        <div>
+          <a class="language" href="index.html" lang="en" hreflang="en" aria-current="page">English</a>
+          <a class="language" href="ar.html" lang="ar" hreflang="ar">العربية</a>
+          <a class="language" href="id.html" lang="id" hreflang="id">Indonesia</a>
+        </div>
+      </details>
+      <a class="contact" href="#contact">Contact us<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></a>
       <button type="button" id="menu" aria-label="Menu" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
     </div>
   </div>
@@ -36,46 +45,87 @@
 <main id="content">
   <section class="hero wrap">
     <div>
-      <div class="tag"><i></i>Android · Uji coba terbatas</div>
-      <h1>Baca ayatnya.<br><em>Selami maknanya.</em></h1>
-      <p>Berhenti sejenak di satu ayat. Dengarkan bacaannya, pelajari setiap kata, dan simpan renungan Anda bersama ayat itu.</p>
+      <div class="tag"><i aria-hidden="true"></i>Android · Limited testing</div>
+      <h1>Read the Qur’an.<br><em>Reflect deeply.</em></h1>
+      <p>Listen to a recitation, explore the Arabic word by word, and keep your reflections alongside each ayah.</p>
       <div class="actions">
-        <a class="primary" href="#preview">Lihat pratinjau<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></a>
-        <a class="see" href="https://youtu.be/D_tnvqGv9us" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor" stroke="none"/></svg>Tonton video</a>
+        <a class="primary" href="#preview">Explore Glossa<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></a>
+        <a class="see" href="https://youtu.be/D_tnvqGv9us" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8l6 4-6 4z" fill="currentColor" stroke="none"/></svg>Watch video</a>
       </div>
     </div>
     <img class="art" src="book.webp" width="1402" height="1122" alt="" fetchpriority="high">
   </section>
-  <section id="fitur" class="wrap tiles" aria-label="Fitur">
-    <article><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#book"/></svg><h2>Mushaf Madinah</h2><p>Baca 604 halaman mushaf dan bandingkan terjemahan bahasa Indonesia dan Inggris.</p></article>
-    <article><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#sound"/></svg><h2>Muratal</h2><p>Pilih dari sembilan qari, atur kecepatan, atau ulangi rangkaian ayat.</p></article>
-    <article><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#spark"/></svg><h2>Tafsir dan AI</h2><p>Tanyakan makna ayat dan periksa kutipan dari sembilan kitab tafsir di Glossa AI API.</p></article>
-    <article><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#note"/></svg><h2>Catatan pribadi</h2><p>Tulis renungan per ayat dan ekspor catatan dalam format Markdown.</p></article>
+  <section id="fitur" class="wrap tiles" aria-label="Features">
+    <article><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#book"/></svg><h2>Madinah Mushaf</h2><p>Read all 604 pages and compare English and Indonesian translations.</p></article>
+    <article><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#sound"/></svg><h2>Recitation</h2><p>Choose from nine reciters, adjust the speed or repeat a passage.</p></article>
+    <article><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#spark"/></svg><h2>Tafsir and AI</h2><p>Ask about an ayah and explore references from nine works of tafsir.</p></article>
+    <article><svg aria-hidden="true" viewBox="0 0 24 24"><use href="#note"/></svg><h2>Personal notes</h2><p>Keep your reflections with the ayah and export your notes as Markdown.</p></article>
   </section>
   <section id="preview">
     <div class="wrap showcase">
       <div>
-        <small>Pratinjau aplikasi</small>
-        <h2>Jelajahi Glossa Qur’an</h2>
-        <div id="choices" role="group" aria-label="Tampilan aplikasi">
-        <button type="button" aria-controls="phones explain" aria-pressed="true" data-description="Mulai dari ayat terakhir yang Anda baca atau pilih surah dan juz.">Beranda</button>
-        <button type="button" aria-controls="phones explain" aria-pressed="false" data-description="Coba cari “sabar menghadapi kesulitan”, lalu buka salah satu ayat untuk membaca konteksnya.">Cari ayat</button>
-        <button type="button" aria-controls="phones explain" aria-pressed="false" data-description="Tekan lama pada ayat untuk melihat terjemahan, mempelajari bentuk kata, atau mengajukan pertanyaan.">Tanya Glossa AI</button>
-        <button type="button" aria-controls="phones explain" aria-pressed="false" data-description="Lihat daftar kitab tafsir yang dirujuk Glossa AI, termasuk karya Ibnu Katsir dan As-Sa’di.">Rujukan tafsir</button>
+        <small>App preview</small>
+        <h2>Explore Glossa Qur’an</h2>
+        <div id="choices" role="group" aria-label="App screens">
+          <button type="button" data-view="home" aria-controls="phones explain" aria-pressed="true" data-description="Pick up where you left off, or choose a surah or juz to start reading.">Home<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></button>
+          <button type="button" data-view="search" aria-controls="phones explain" aria-pressed="false" data-description="Search for a theme like “patience during hardship”. Open an ayah to read it in context.">Verse search<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></button>
+          <button type="button" data-view="morphology" aria-controls="phones explain" aria-pressed="false" data-description="Explore an ayah word by word. See what each word means and how it fits into the Arabic sentence.">Morphological analysis<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></button>
+          <button type="button" data-view="ayah" aria-controls="phones explain" aria-pressed="false" data-description="Ask about the ayah you’re reading, then check the tafsir passages cited in the answer.">Ask Glossa AI<svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></button>
         </div>
-        <p id="explain" aria-live="polite">Mulai dari ayat terakhir yang Anda baca atau pilih surah dan juz.</p>
+        <p id="explain" aria-live="polite">Pick up where you left off, or choose a surah or juz to start reading.</p>
       </div>
       <div class="visual">
-        <div id="phones" role="img" aria-label="Beranda Glossa Qur’an"><svg class="screen selected" data-view="home" data-light="45" data-dark="560" viewBox="45 162 475 1003" style="aspect-ratio:475/1003" aria-hidden="true"><image href="home.webp" width="1080" height="1223"/></svg><svg class="screen" data-view="preview" data-light="41" data-dark="561" viewBox="41 129 478 981" style="aspect-ratio:478/981" aria-hidden="true"><image href="preview.webp" width="1080" height="1151"/></svg><svg class="screen" data-view="ayah" data-light="65" data-dark="889" viewBox="65 212 758 1540" style="aspect-ratio:758/1540" aria-hidden="true"><image href="ayah.png" width="1712" height="1824"/></svg><svg class="screen" data-view="tafsir" data-light="43" data-dark="561" viewBox="43 161 476 1112" style="aspect-ratio:476/1112" aria-hidden="true"><image href="tafsir.webp" width="1080" height="1310"/></svg></div>
-        <div class="modes" role="group" aria-label="Tema"><button type="button" aria-pressed="true">Terang</button><button type="button" aria-pressed="false">Gelap</button></div>
+        <div id="phones" dir="ltr" lang="en" role="img" aria-label="Glossa Qur’an home">
+          <svg class="screen selected" data-view="home" data-light="45" data-dark="560" viewBox="45 162 475 1003" aria-hidden="true"><image href="home.webp" width="1080" height="1223"/></svg>
+          <svg class="screen" data-view="search" data-light="41" data-dark="561" viewBox="41 129 478 981" aria-hidden="true"><image href="preview.webp" width="1080" height="1151"/></svg>
+          <!-- Word list mirrors the app’s Al-Baqara 2:8 study panel. The original page image stays intact. -->
+          <svg class="screen" data-view="morphology" viewBox="0 0 758 1540" aria-hidden="true">
+            <svg class="crop" width="758" height="1540" data-light="65" data-dark="889" viewBox="65 212 758 1540">
+              <image href="ayah.png" width="1712" height="1824"/>
+            </svg>
+            <g class="study">
+              <rect x="0" y="823" width="758" height="670" fill="var(--surface)"/>
+              <g font-size="29" font-weight="500" text-anchor="middle">
+                <text x="142" y="877" fill="var(--subtle)">Translation</text>
+                <text x="379" y="877" font-weight="600">Morphology</text>
+                <text x="616" y="877" fill="var(--subtle)">Glossa AI</text>
+              </g>
+              <path d="M24 914H734M48 1096H710M48 1276H710" stroke="var(--rule)" stroke-width="2"/>
+              <rect x="261" y="909" width="236" height="6" rx="3" fill="var(--active)"/>
+              <g transform="translate(48 992)">
+                <text fill="var(--subtle)" font-size="24">1.</text>
+                <text x="49" font-size="32">And of</text>
+                <text x="593" lang="ar" direction="rtl" font-family="serif" font-size="52">وَمِنَ</text>
+                <path d="M635 -21l12 12 -12 12" stroke="var(--subtle)" stroke-width="4" fill="none"/>
+                <text fill="var(--subtle)" font-size="28" y="64">Harf Jar; Harf</text>
+              </g>
+              <g transform="translate(48 1172)">
+                <text fill="var(--subtle)" font-size="24">2.</text>
+                <text x="49" font-size="32">the people</text>
+                <text x="593" lang="ar" direction="rtl" font-family="serif" font-size="52">ٱلنَّاسِ</text>
+                <path d="M635 -21l12 12 -12 12" stroke="var(--subtle)" stroke-width="4" fill="none"/>
+                <text fill="var(--subtle)" font-size="28" y="64">Majrur; Harf Ta‘rif</text>
+              </g>
+              <g transform="translate(48 1352)">
+                <text fill="var(--subtle)" font-size="24">3.</text>
+                <text x="49" font-size="32">(are some) who</text>
+                <text x="593" lang="ar" direction="rtl" font-family="serif" font-size="52">مَن</text>
+                <path d="M635 -21l12 12 -12 12" stroke="var(--subtle)" stroke-width="4" fill="none"/>
+                <text fill="var(--subtle)" font-size="28" y="64">Isim Maushul; Mubtada; Fi Mahalli Raf‘</text>
+              </g>
+            </g>
+          </svg>
+          <svg class="screen" data-view="ayah" data-light="65" data-dark="889" viewBox="65 212 758 1540" aria-hidden="true"><image href="ayah.png" width="1712" height="1824"/></svg>
+        </div>
+        <div class="modes" role="group" aria-label="Theme"><button type="button" aria-pressed="true">Light</button><button type="button" aria-pressed="false">Dark</button></div>
       </div>
     </div>
   </section>
-  <section class="wrap faq" id="faq"><h2>Pertanyaan umum</h2><div>
-    <details open><summary>Kapan Glossa Qur’an bisa diunduh?</summary><p>Glossa Qur’an untuk Android masih dalam tahap uji coba terbatas. Tautan Google Play akan tersedia di sini setelah rilis publik.</p></details>
-    <details><summary>Bisakah saya membaca tanpa internet?</summary><p>Bisa. Unduh halaman mushaf, terjemahan, dan audio terlebih dahulu. Anda juga bisa mempelajari bentuk kata dan menulis catatan tanpa akun AI.</p></details>
-    <details><summary>Bagaimana cara menggunakan Glossa AI?</summary><p>Pilih ayat, buka Glossa AI, lalu ketik atau diktekan pertanyaan Anda. Fitur ini memerlukan internet dan akses ke Glossa AI API atau kunci API pribadi yang didukung. Jawaban AI bisa keliru. Periksa rujukan tafsir dan tanyakan kepada guru yang kompeten.</p></details>
-    <details><summary>Bagaimana cara melaporkan kekeliruan?</summary><p>Kirim nama surah, nomor ayat, versi aplikasi, dan uraian singkat ke <a href="mailto:ptglossa@gmail.com">ptglossa@gmail.com</a>. Sembunyikan informasi pribadi pada tangkapan layar.</p></details>
+  <section class="wrap faq" id="faq"><h2>Frequently asked questions</h2><div>
+    <details open><summary>Can I download Glossa Qur’an?</summary><p>Glossa Qur’an for Android is in limited testing. A Google Play link will appear here when the app is publicly available.</p></details>
+    <details><summary>Can I read offline?</summary><p>Yes. Download the pages, translations and recitations you need in advance. You can also study word forms and take notes without an AI account.</p></details>
+    <details><summary>How do I use Glossa AI?</summary><p>Select an ayah, open Glossa AI and type or dictate your question. You’ll need an internet connection and either access to the Glossa AI API or a supported personal API key. AI can make mistakes. Check the cited passages and consult a qualified teacher.</p></details>
+    <details><summary>How do I report a mistake?</summary><p>Email <a href="mailto:ptglossa@gmail.com">ptglossa@gmail.com</a> with the surah, ayah number, app version and a short description. Remove personal information from any screenshots.</p></details>
   </div></section>
 </main>
 <footer id="contact">
@@ -83,21 +133,21 @@
     <div class="footgrid">
       <div>
         <a class="brand" href="index.html"><img src="quran.svg" alt="" width="38" height="38">Glossa Qur’an</a>
-        <p>Aplikasi dari PT Glossa Teknologi Indonesia untuk membantu Anda membaca, memahami, dan merenungkan Al-Qur’an.</p>
+        <p>An app from PT Glossa Teknologi Indonesia to help you read, understand and reflect on the Qur’an.</p>
       </div>
       <div class="links">
-        <strong>Bantuan</strong>
-        <a href="index.html#faq">Pertanyaan umum</a>
+        <strong>Support</strong>
+        <a href="#faq">Frequently asked questions</a>
         <a class="mail" href="mailto:ptglossa@gmail.com">ptglossa@gmail.com <svg aria-hidden="true" viewBox="0 0 24 24"><use href="#arr"/></svg></a>
       </div>
       <div class="links">
-        <strong>Akun dan privasi</strong>
-        <a href="privasi.html">Kebijakan privasi</a>
-        <a href="hapus-akun.html">Hapus akun</a>
-        <a href="ketentuan.html">Ketentuan penggunaan</a>
+        <strong>Account and privacy</strong>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="delete-account.html">Delete account</a>
+        <a href="terms.html">Terms of use</a>
       </div>
     </div>
-    <div class="legal"><span>© 2026 PT Glossa Teknologi Indonesia</span><a href="#top">Kembali ke atas ↑</a></div>
+    <div class="legal"><span>© 2026 PT Glossa Teknologi Indonesia</span><a href="#top">Back to top ↑</a></div>
   </div>
 </footer>
 </body>

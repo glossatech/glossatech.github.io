@@ -18,36 +18,61 @@ document.addEventListener('keydown', event => {
   }
 });
 
-const phones = document.getElementById('phones');
-if (phones) {
-  const screens = [...phones.querySelectorAll('.screen')];
-  const views = [...document.querySelectorAll('#choices button')];
-  const modes = [...document.querySelectorAll('.modes button')];
-  const explain = document.getElementById('explain');
-  let active = 0;
-  let dark = false;
-
-  function show() {
-    screens.forEach((screen, index) => {
-      const bounds = screen.getAttribute('viewBox').split(' ');
-      bounds[0] = dark ? screen.dataset.dark : screen.dataset.light;
-      screen.setAttribute('viewBox', bounds.join(' '));
-      screen.classList.toggle('selected', active === index);
-    });
-    views.forEach((view, i) => view.setAttribute('aria-pressed', String(i === active)));
-    modes.forEach((mode, i) => mode.setAttribute('aria-pressed', String(i === Number(dark))));
-    phones.setAttribute('aria-label', views[active].textContent + ' · ' + modes[Number(dark)].textContent);
-    explain.textContent = views[active].dataset.description;
+const picker = document.querySelector('.languages');
+const languages = picker.querySelectorAll('a');
+document.addEventListener('click', event => {
+  if (!picker.contains(event.target)) picker.open = false;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && picker.open) {
+    picker.open = false;
+    picker.querySelector('summary').focus();
   }
-  views.forEach((view, i) => view.addEventListener('click', () => { active = i; show(); }));
-  modes.forEach((mode, i) => mode.addEventListener('click', () => { dark = Boolean(i); show(); }));
-  show();
-}
+});
+document.addEventListener('focusin', event => {
+  if (!picker.contains(event.target)) picker.open = false;
+  if (!bar.contains(event.target)) toggleMenu(false);
+});
+const phones = document.getElementById('phones');
 
-const language = document.querySelector('.language');
 function matchSection() {
   const hash = location.hash;
-  language.hash = hash && document.getElementById(hash.slice(1)) ? hash : '';
+  languages.forEach(link => { link.hash = hash && document.getElementById(hash.slice(1)) ? hash : ''; });
 }
 matchSection();
 window.addEventListener('hashchange', matchSection);
+
+if (phones) {
+  const screens = phones.querySelectorAll('.screen');
+  const views = [...document.querySelectorAll('#choices button')];
+  const modes = [...document.querySelectorAll('.modes button')];
+  const explain = document.getElementById('explain');
+  const params = new URLSearchParams(location.search);
+  let active = views.find(view => view.dataset.view === params.get('view')) || views[0];
+  let dark = params.get('theme') === 'dark';
+
+  function show() {
+    phones.classList.toggle('dark', dark);
+    screens.forEach(screen => {
+      const crop = screen.querySelector('.crop') || screen;
+      const bounds = crop.getAttribute('viewBox').split(' ');
+      bounds[0] = dark ? crop.dataset.dark : crop.dataset.light;
+      crop.setAttribute('viewBox', bounds.join(' '));
+      screen.classList.toggle('selected', screen.dataset.view === active.dataset.view);
+    });
+    views.forEach(view => view.setAttribute('aria-pressed', String(view === active)));
+    modes.forEach((mode, i) => mode.setAttribute('aria-pressed', String(i === Number(dark))));
+    phones.setAttribute('aria-label', active.textContent + ' · ' + modes[Number(dark)].textContent);
+    explain.textContent = active.dataset.description;
+
+    // Retain only the public preview settings when changing languages.
+    const next = new URLSearchParams();
+    if (active !== views[0]) next.set('view', active.dataset.view);
+    if (dark) next.set('theme', 'dark');
+    languages.forEach(link => { link.search = next.toString(); });
+  }
+
+  views.forEach(view => view.addEventListener('click', () => { active = view; show(); }));
+  modes.forEach((mode, i) => mode.addEventListener('click', () => { dark = Boolean(i); show(); }));
+  show();
+}
