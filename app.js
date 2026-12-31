@@ -1,5 +1,8 @@
 'use strict';
 
+const copyrightYear = document.querySelector('[data-copyright-year]');
+if (copyrightYear) copyrightYear.textContent = String(new Date().getFullYear());
+
 // The website palette is independent of the app preview inside #phones.
 const root = document.documentElement;
 const siteThemeKey = 'glossa-site-theme';
