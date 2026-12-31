@@ -99,6 +99,12 @@
     .prose h3:first-child { margin-top: 26px }
     #knowledge-base th, #methodology th { overflow-wrap: anywhere }
     @media (min-width:581px) { #methodology tbody th { width: 36% } }
+    #evaluation td { font-variant-numeric: tabular-nums }
+    #evaluation bdi { white-space: nowrap }
+    @media (min-width:581px) {
+      #evaluation tbody th { width: 40% }
+      #evaluation td { width: 30% }
+    }
   </style>
 </head>
 <body id="top">
@@ -236,14 +242,39 @@
       </section>
       <section id="evaluation">
         <h2><span aria-hidden="true">05</span>Evaluation</h2>
-        <p>How do we test answers and check their citations?</p>
+        <div class="prose">
+          <h3 id="evaluation-scope">5.1 What we measured</h3>
+          <p>The results below come from Glossa’s nine-work tafsir evaluation on 27 December 2026 using Android <strong dir="ltr">0.9.7-alpha</strong>. We have not published an answer accuracy score for the current beta.</p>
+          <p>We tested 67 scenarios in English, Indonesian and Arabic. Of the 201 answers, 135 belonged to the development set and 66 to a separate test set. One reviewer used AI assistance to assess evidence, attribution, relevance, language and restraint.</p>
+          <table aria-label="Answer review, 27 December 2026">
+            <thead><tr><th scope="col">Measure</th><th scope="col">All answers</th><th scope="col">Test set only</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Cited at least one tafsir passage</th><td data-label="All answers"><bdi dir="ltr">186/201 (92.5%)</bdi></td><td data-label="Test set only"><bdi dir="ltr">59/66 (89.4%)</bdi></td></tr>
+              <tr><th scope="row">Met the review criteria</th><td data-label="All answers"><bdi dir="ltr">168/201 (83.6%)</bdi></td><td data-label="Test set only"><bdi dir="ltr">51/66 (77.3%)</bdi></td></tr>
+              <tr><th scope="row">Met the criteria and cited tafsir</th><td data-label="All answers"><bdi dir="ltr">157/201 (78.1%)</bdi></td><td data-label="Test set only"><bdi dir="ltr">46/66 (69.7%)</bdi></td></tr>
+            </tbody>
+          </table>
+          <h3 id="evaluation-limits">5.2 How to read the results</h3>
+          <p>On the test set, 59 answers cited tafsir. Of those, 13 fell short of the review criteria. A citation alone cannot establish that an explanation is correct.</p>
+          <p>These findings are preliminary. They reflect one reviewer’s assessment and have no independent scholarly endorsement. A later run returned only 157 of 201 answers, so we excluded it from the comparison.</p>
+        </div>
       </section>
       <section id="responsible-ai">
         <h2><span aria-hidden="true">06</span>Responsible AI</h2>
-        <p>What are the limits of AI in Qur’anic study, and how is personal data handled?</p>
+        <div class="prose">
+          <h3 id="scholarly-guidance">6.1 When to seek guidance</h3>
+          <p>Glossa can help you study a passage, but it can miss context or overlook differences among scholars. For a religious ruling or a decision about your circumstances, consult a qualified scholar.</p>
+          <p>If an answer attributes a view to a commentator, compare that claim with the cited text. Where the evidence is unclear, treat the attribution as unverified.</p>
+          <h3 id="data-controls">6.2 Your data and controls</h3>
+          <p>Dictation runs on your device. Review the transcript and remove personal details before sending it. The Glossa AI API forwards your request and relevant context to OpenAI. Chat context can include up to four recent exchanges. AI Search sends the query without chat history.</p>
+          <p>For details on retention and your options, see the <a href="/privacy.html">Privacy Policy</a> or <a href="/delete-account.html">request account deletion</a>.</p>
+          <h3 id="report-an-error">6.3 Report an error</h3>
+          <p>Email <a dir="ltr" href="mailto:ptglossa@gmail.com">ptglossa@gmail.com</a> with the surah, ayah number, app version and a brief description. Remove personal information from screenshots.</p>
+        </div>
       </section>
       <section id="changelog">
         <h2><span aria-hidden="true">07</span>Changelog</h2>
+        <p><strong>31 December 2026</strong> · Added <a href="#evaluation">evaluation results</a> and <a href="#responsible-ai">responsible AI guidance</a>.</p>
         <p><strong>31 December 2026</strong> · Published the <a href="#knowledge-base">knowledge base</a> and <a href="#methodology">AI methodology</a> sections.</p>
         <p><strong>31 December 2026</strong> · Published the <a href="#overview">Overview</a> with tafsir coverage figures and documented the <a href="#architecture">system architecture</a>.</p>
         <p><strong>v1.0.0-Beta</strong> · 1 January 2026<br>First outline of the eight sections. Technical details and evaluation results will follow.</p>

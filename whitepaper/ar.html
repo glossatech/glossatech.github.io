@@ -99,6 +99,12 @@
     .prose h3:first-child { margin-top: 26px }
     #knowledge-base th, #methodology th { overflow-wrap: anywhere }
     @media (min-width:581px) { #methodology tbody th { width: 36% } }
+    #evaluation td { font-variant-numeric: tabular-nums }
+    #evaluation bdi { white-space: nowrap }
+    @media (min-width:581px) {
+      #evaluation tbody th { width: 40% }
+      #evaluation td { width: 30% }
+    }
   </style>
 </head>
 <body id="top">
@@ -236,14 +242,39 @@
       </section>
       <section id="evaluation">
         <h2><span aria-hidden="true">05</span>التقييم</h2>
-        <p>كيف نختبر الإجابات ونتحقق من الاستشهادات؟</p>
+        <div class="prose">
+          <h3 id="evaluation-scope"><bdi dir="ltr">5.1</bdi> ما الذي قيّمناه؟</h3>
+          <p>تعود النتائج التالية إلى تقييم Glossa باستخدام تسعة كتب تفسير في 27 ديسمبر 2026 على إصدار أندرويد <strong dir="ltr">0.9.7-alpha</strong>. لم ننشر بعد نسبة لدقة إجابات النسخة التجريبية الحالية.</p>
+          <p>اختبرنا 67 سيناريو بالإنجليزية والإندونيسية والعربية. من أصل 201 إجابة، خُصّصت 135 للتطوير و66 لمجموعة اختبار منفصلة. قيّم مراجع واحد بمساعدة الذكاء الاصطناعي مدى استناد الإجابات إلى الأدلة، ودقة نسبة الأقوال، والصلة بالسؤال، وسلامة اللغة، والحذر في الاستنتاج.</p>
+          <table aria-label="تقييم الإجابات، 27 ديسمبر 2026">
+            <thead><tr><th scope="col">المقياس</th><th scope="col">جميع الإجابات</th><th scope="col">مجموعة الاختبار فقط</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">الاستشهاد بنص تفسيري واحد على الأقل</th><td data-label="جميع الإجابات"><bdi dir="ltr">186/201 (92.5%)</bdi></td><td data-label="مجموعة الاختبار فقط"><bdi dir="ltr">59/66 (89.4%)</bdi></td></tr>
+              <tr><th scope="row">استيفاء معايير التقييم</th><td data-label="جميع الإجابات"><bdi dir="ltr">168/201 (83.6%)</bdi></td><td data-label="مجموعة الاختبار فقط"><bdi dir="ltr">51/66 (77.3%)</bdi></td></tr>
+              <tr><th scope="row">استيفاء المعايير مع الاستشهاد بالتفسير</th><td data-label="جميع الإجابات"><bdi dir="ltr">157/201 (78.1%)</bdi></td><td data-label="مجموعة الاختبار فقط"><bdi dir="ltr">46/66 (69.7%)</bdi></td></tr>
+            </tbody>
+          </table>
+          <h3 id="evaluation-limits"><bdi dir="ltr">5.2</bdi> كيف نقرأ النتائج؟</h3>
+          <p>استشهدت 59 إجابة في مجموعة الاختبار بنصوص التفسير، ولم تستوفِ 13 منها معايير التقييم. فوجود الاستشهاد وحده لا يضمن صحة الشرح.</p>
+          <p>هذه نتائج أولية تعبّر عن تقدير مراجع واحد، ولم يعتمدها مختصّ مستقل في التفسير. وفي اختبار لاحق تلقّينا 157 إجابة فقط من أصل 201 طلب، فاستبعدناه من المقارنة.</p>
+        </div>
       </section>
       <section id="responsible-ai">
         <h2><span aria-hidden="true">06</span>الاستخدام المسؤول للذكاء الاصطناعي</h2>
-        <p>ما حدود استخدام الذكاء الاصطناعي في دراسة القرآن الكريم، وكيف نتعامل مع البيانات الشخصية؟</p>
+        <div class="prose">
+          <h3 id="scholarly-guidance"><bdi dir="ltr">6.1</bdi> متى تستشير أهل العلم؟</h3>
+          <p>يساعدك Glossa على دراسة الآية، لكن الذكاء الاصطناعي قد يغفل السياق أو اختلاف أقوال العلماء. استفتِ أهل العلم في الأحكام الشرعية والمسائل المرتبطة بظروفك الشخصية.</p>
+          <p>إذا نُسب رأي إلى مفسّر، فقارن القول بالنص المستشهد به. وإذا لم يتضح الدليل فتعامل مع النسبة على أنها غير مؤكدة.</p>
+          <h3 id="data-controls"><bdi dir="ltr">6.2</bdi> بياناتك وخياراتك</h3>
+          <p>يجري تحويل الصوت إلى نص على جهازك. راجع النص واحذف التفاصيل الشخصية قبل إرساله. تُمرّر خدمة Glossa AI API طلبك والسياق المتصل به إلى OpenAI. وقد يشمل السياق آخر أربعة أسئلة وأجوبتها. ويُرسل البحث بالذكاء الاصطناعي عبارة البحث دون سجل المحادثة.</p>
+          <p>لمعرفة مدة الاحتفاظ بالبيانات والخيارات المتاحة لك، راجع <a href="/privacy-ar.html">سياسة الخصوصية</a> أو <a href="/delete-account-ar.html">اطلب حذف حسابك</a>.</p>
+          <h3 id="report-an-error"><bdi dir="ltr">6.3</bdi> الإبلاغ عن خطأ</h3>
+          <p>راسلنا على <a dir="ltr" href="mailto:ptglossa@gmail.com">ptglossa@gmail.com</a> واذكر اسم السورة ورقم الآية وإصدار التطبيق ووصفًا موجزًا للمشكلة. احذف المعلومات الشخصية من لقطات الشاشة.</p>
+        </div>
       </section>
       <section id="changelog">
         <h2><span aria-hidden="true">07</span>سجل التغييرات</h2>
+        <p><strong>31 ديسمبر 2026</strong> · أضفنا <a href="#evaluation">نتائج التقييم</a> و<a href="#responsible-ai">إرشادات الاستخدام المسؤول للذكاء الاصطناعي</a>.</p>
         <p><strong>31 ديسمبر 2026</strong> · نشرنا قسمَي <a href="#knowledge-base">قاعدة المعرفة</a> و<a href="#methodology">منهجية الذكاء الاصطناعي</a>.</p>
         <p><strong>31 ديسمبر 2026</strong> · نشرنا <a href="#overview">نظرة عامة</a> مع إحصاءات تغطية كتب التفسير، ووثّقنا <a href="#architecture">بنية النظام</a>.</p>
         <p><strong>v1.0.0-Beta</strong> · 1 يناير 2026<br>المخطط الأولي للأقسام الثمانية. ستُضاف التفاصيل التقنية ونتائج التقييم لاحقًا.</p>

@@ -99,6 +99,12 @@
     .prose h3:first-child { margin-top: 26px }
     #knowledge-base th, #methodology th { overflow-wrap: anywhere }
     @media (min-width:581px) { #methodology tbody th { width: 36% } }
+    #evaluation td { font-variant-numeric: tabular-nums }
+    #evaluation bdi { white-space: nowrap }
+    @media (min-width:581px) {
+      #evaluation tbody th { width: 40% }
+      #evaluation td { width: 30% }
+    }
   </style>
 </head>
 <body id="top">
@@ -236,14 +242,39 @@
       </section>
       <section id="evaluation">
         <h2><span aria-hidden="true">05</span>Evaluasi</h2>
-        <p>Bagaimana kami menguji jawaban dan memeriksa kutipannya?</p>
+        <div class="prose">
+          <h3 id="evaluation-scope">5.1 Apa yang kami ukur</h3>
+          <p>Hasil berikut berasal dari evaluasi Glossa dengan sembilan kitab tafsir pada 27 Desember 2026 menggunakan aplikasi Android <strong dir="ltr">0.9.7-alpha</strong>. Kami belum menerbitkan skor akurasi jawaban untuk versi beta saat ini.</p>
+          <p>Kami menguji 67 skenario dalam bahasa Inggris, Indonesia, dan Arab. Dari 201 jawaban, 135 berasal dari kelompok pengembangan dan 66 dari kelompok uji terpisah. Seorang penilai dengan bantuan AI menilai dukungan bukti, ketepatan atribusi, relevansi, bahasa, dan kehati-hatian dalam menarik kesimpulan.</p>
+          <table aria-label="Penilaian jawaban, 27 Desember 2026">
+            <thead><tr><th scope="col">Ukuran</th><th scope="col">Semua jawaban</th><th scope="col">Kelompok uji saja</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Mengutip setidaknya satu teks tafsir</th><td data-label="Semua jawaban"><bdi dir="ltr">186/201 (92,5%)</bdi></td><td data-label="Kelompok uji saja"><bdi dir="ltr">59/66 (89,4%)</bdi></td></tr>
+              <tr><th scope="row">Memenuhi kriteria penilaian</th><td data-label="Semua jawaban"><bdi dir="ltr">168/201 (83,6%)</bdi></td><td data-label="Kelompok uji saja"><bdi dir="ltr">51/66 (77,3%)</bdi></td></tr>
+              <tr><th scope="row">Memenuhi kriteria sekaligus mengutip tafsir</th><td data-label="Semua jawaban"><bdi dir="ltr">157/201 (78,1%)</bdi></td><td data-label="Kelompok uji saja"><bdi dir="ltr">46/66 (69,7%)</bdi></td></tr>
+            </tbody>
+          </table>
+          <h3 id="evaluation-limits">5.2 Cara membaca hasil</h3>
+          <p>Dalam kelompok uji, 59 jawaban mengutip tafsir. Dari jumlah itu, 13 belum memenuhi kriteria penilaian. Adanya kutipan saja tidak menjamin kebenaran penjelasan.</p>
+          <p>Hasil awal ini mencerminkan penilaian satu orang dan belum mendapat pengesahan independen dari ahli tafsir. Pengujian berikutnya hanya menghasilkan 157 jawaban dari 201 permintaan sehingga tidak kami sertakan dalam perbandingan.</p>
+        </div>
       </section>
       <section id="responsible-ai">
         <h2><span aria-hidden="true">06</span>Penggunaan AI yang bertanggung jawab</h2>
-        <p>Apa batasan AI dalam kajian Al-Qur’an dan bagaimana data pribadi dikelola?</p>
+        <div class="prose">
+          <h3 id="scholarly-guidance">6.1 Kapan perlu berkonsultasi</h3>
+          <p>Glossa dapat membantu mengkaji ayat, tetapi AI bisa melewatkan konteks atau perbedaan pendapat di antara ulama. Untuk persoalan hukum agama atau keputusan yang menyangkut keadaan pribadi, berkonsultasilah dengan ulama yang berkompeten.</p>
+          <p>Jika jawaban menyebut pendapat seorang mufasir, bandingkan pernyataan itu dengan teks yang dikutip. Jika buktinya belum jelas, anggap atribusi tersebut belum terverifikasi.</p>
+          <h3 id="data-controls">6.2 Data dan kendali pengguna</h3>
+          <p>Dikte diproses di perangkat. Periksa transkrip dan hapus informasi pribadi sebelum mengirimnya. Glossa AI API meneruskan permintaan dan konteks yang relevan ke OpenAI. Konteks dapat mencakup hingga empat pasang pertanyaan dan jawaban terakhir. Pencarian AI mengirim kueri tanpa riwayat percakapan.</p>
+          <p>Untuk mengetahui masa penyimpanan data dan pilihan yang tersedia, baca <a href="/privasi.html">Kebijakan Privasi</a> atau <a href="/hapus-akun.html">ajukan penghapusan akun</a>.</p>
+          <h3 id="report-an-error">6.3 Melaporkan kesalahan</h3>
+          <p>Kirim email ke <a dir="ltr" href="mailto:ptglossa@gmail.com">ptglossa@gmail.com</a> dengan mencantumkan nama surah, nomor ayat, versi aplikasi, dan uraian singkat masalah. Hapus informasi pribadi dari tangkapan layar.</p>
+        </div>
       </section>
       <section id="changelog">
         <h2><span aria-hidden="true">07</span>Riwayat perubahan</h2>
+        <p><strong>31 Desember 2026</strong> · Kami menambahkan <a href="#evaluation">hasil evaluasi</a> dan <a href="#responsible-ai">panduan penggunaan AI yang bertanggung jawab</a>.</p>
         <p><strong>31 Desember 2026</strong> · Kami menerbitkan bagian <a href="#knowledge-base">basis pengetahuan</a> dan <a href="#methodology">metodologi AI</a>.</p>
         <p><strong>31 Desember 2026</strong> · Kami menerbitkan <a href="#overview">Ikhtisar</a> beserta angka cakupan tafsir dan mendokumentasikan <a href="#architecture">arsitektur sistem</a>.</p>
         <p><strong>v1.0.0-Beta</strong> · 1 Januari 2026<br>Kerangka awal delapan bagian. Rincian teknis dan hasil evaluasi akan menyusul.</p>
