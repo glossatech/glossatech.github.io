@@ -226,7 +226,7 @@
 
           <h3 id="arabic-corpus">3.3 Arabic grammar and morphology</h3>
           <p>The study notes draw on <a href="https://tanzil.net/download/">Tanzil</a>’s Uthmani text, the <a href="https://corpus.quran.com/download/">Quranic Arabic Corpus</a> and <a href="https://data.mendeley.com/datasets/9yvrzxktmr/6">MASAQ v6</a>. They cover all 30 juz, with <strong>77,429 word entries</strong> across 6,236 ayahs. Repeated words count separately at each position.</p>
-          <p>The 31 December 2026 edition includes a targeted review of 6,372 flagged entries. Checks confirmed that word positions align with the reader. Individual grammatical analyses can still be open to interpretation.</p>
+          <p>See the <a href="#morphology-validation">morphology validation</a> for the scope and results of Glossa’s linguistic review.</p>
         </div>
       </section>
       <section id="methodology">
@@ -250,7 +250,7 @@
       <section id="evaluation">
         <h2><span aria-hidden="true">05</span>Evaluation</h2>
         <div class="prose">
-          <h3 id="evaluation-scope">5.1 What we measured</h3>
+          <h3 id="evaluation-scope">5.1 Tafsir-driven AI evaluation</h3>
           <p>The results below come from Glossa’s nine-work tafsir evaluation on 27 December 2026 using Android <strong dir="ltr">0.9.7-alpha</strong>. We have not published an answer accuracy score for the current beta.</p>
           <p>We tested 67 scenarios in English, Indonesian and Arabic. Of the 201 answers, 135 belonged to the development set and 66 to a separate test set. One reviewer used AI assistance to assess evidence, attribution, relevance, language and restraint.</p>
           <table aria-label="Answer review, 27 December 2026">
@@ -261,7 +261,12 @@
               <tr><th scope="row">Met the criteria and cited tafsir</th><td data-label="All answers"><bdi dir="ltr">157/201 (78.1%)</bdi></td><td data-label="Test set only"><bdi dir="ltr">46/66 (69.7%)</bdi></td></tr>
             </tbody>
           </table>
-          <h3 id="evaluation-limits">5.2 How to read the results</h3>
+          <h3 id="morphology-validation">5.2 Morphology validation</h3>
+          <p>On 31 December 2026, structural checks covered all <strong>77,429</strong> word entries and confirmed alignment with the reader. Linguistic review focused on <strong>6,372</strong> flagged entries and related words; 5,259 entries were revised and 718 grammatical explanations clarified. The corpus records 227 entries with sourced alternative analyses.</p>
+          <p>These figures describe validation work, not an accuracy rate or an independent linguistic review of every entry.</p>
+          <h3 id="ai-search-evaluation">5.3 AI Search evaluation</h3>
+          <p>On 1 January 2027, <strong><bdi dir="ltr">6/6</bdi></strong> local functional tests passed using simulated responses, including reference handling and result validation. We have not published a benchmark score for semantic relevance or ranking quality.</p>
+          <h3 id="evaluation-limits">5.4 Evaluation limitations</h3>
           <p>On the test set, 59 answers cited tafsir. Of those, 13 fell short of the review criteria. A citation alone cannot establish that an explanation is correct.</p>
           <p>These findings are preliminary. They reflect one reviewer’s assessment and have no independent scholarly endorsement.</p>
           <p>A later run produced 157 answers across 201 planned cases. Of the other 44 cases, 39 were never started, four returned server errors and one had no confirmed outcome. We excluded this incomplete run from the table.</p>
@@ -299,8 +304,9 @@
           <h3 id="glossa-records"><bdi dir="ltr">8.3</bdi> Glossa’s internal records</h3>
           <p>The public sources above identify the materials Glossa uses. The following internal records document Glossa’s own checks and results.</p>
           <p><strong>Tafsir index review, 27 December 2026</strong><br>Source of the <a href="#tafsir-driven-ai">coverage figures</a> and exclusions.</p>
-          <p><strong>Grammar and morphology review, 31 December 2026</strong><br>Source of the <a href="#arabic-corpus">word counts and review scope</a>.</p>
+          <p><strong>Grammar and morphology review, 31 December 2026</strong><br>Source of the <a href="#arabic-corpus">word counts</a> and <a href="#morphology-validation">validation results</a>.</p>
           <p><strong>Quranic Evaluation Corpus, 27 December 2026</strong><br>The <a href="#evaluation">evaluation table</a> reports the nine-work baseline for Android <bdi dir="ltr">0.9.7-alpha</bdi>. The underlying questions and individual responses remain private.</p>
+          <p><strong>AI Search functional tests, 1 January 2027</strong><br>Source of the <a href="#ai-search-evaluation">local test results</a>.</p>
         </div>
       </section>
       <section id="archive">
