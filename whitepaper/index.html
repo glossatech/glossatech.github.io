@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fcfaf6">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="An outline of the Glossa Qur’an technical whitepaper on AI, Qur’anic sources and evaluation.">
+  <meta name="description" content="How Glossa Qur’an uses AI, where tafsir sources inform answers, and what limitations readers should know.">
   <title>Technical Whitepaper — Glossa Qur’an</title>
   <link rel="canonical" href="https://glossatech.github.io/whitepaper/">
   <link rel="icon" href="/quran.svg" type="image/svg+xml">
@@ -43,6 +43,31 @@
     .edlinks { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 20px }
     .edlinks a, .chapters p a { color: var(--red); text-decoration: underline; text-underline-offset: 4px; font-size: 15px; padding-block: 6px }
     .edlinks a:hover, .chapters p a:hover { color: var(--ink) }
+    .layout > *, .chapters { min-width: 0 }
+    .prose { margin-left: 38px; max-width: 68ch; color: var(--article); font-size: 17px; line-height: 1.7 }
+    .prose p { margin: 16px 0 0; max-width: none; font: inherit; color: inherit }
+    .prose p a { font-size: inherit; padding: 0 }
+    .prose strong, .prose th { color: var(--ink) }
+    .prose h3 { margin: 42px 0 0; font: 400 clamp(24px,2.3vw,31px)/1.2 var(--serif); letter-spacing: -.025em; color: var(--ink); scroll-margin-top: 24px }
+    .prose h3:target, .prose li::marker { color: var(--red) }
+    .prose ul { padding-left: 1.2em }
+    .prose li + li { margin-top: 12px }
+    .prose table { width: 100%; border-collapse: collapse; margin: 22px 0; font-size: 15px; line-height: 1.5 }
+    .prose th, .prose td { padding: 13px 12px; vertical-align: top; text-align: left; border-bottom: 1px solid var(--line) }
+    .prose thead { background: var(--highlight) }
+    .prose tbody th { width: 27% }
+    .prose td:nth-child(3) { width: 24% }
+    @media (max-width: 800px) {
+      .prose { margin-left: 0; font-size: 16px }
+    }
+    @media (max-width: 580px) {
+      .prose thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+      .prose table, .prose tbody, .prose tr, .prose tbody th, .prose td { display: block }
+      .prose tbody th, .prose td, .prose td:nth-child(3) { width: 100%; padding: 6px 10px; border: 0 }
+      .prose tbody th { background: var(--highlight); border-top: 1px solid var(--line); padding-block: 10px }
+      .prose td::before { content: attr(data-label); display: block; font-size: 12px; color: var(--red); font-weight: 600 }
+      .prose td:last-child { padding-bottom: 16px }
+    }
   </style>
 </head>
 <body id="top">
@@ -60,12 +85,12 @@
 </header>
 <main class="wrap" id="content">
   <div class="cover">
-    <small>AI transparency · Beta outline</small>
+    <small>AI transparency · Beta</small>
     <h1>Glossa Qur’an<br><em>Technical Whitepaper</em></h1>
     <p class="edition"><b>v1.0.0-Beta</b> · <time datetime="2026-01-01">1 January 2026</time>
       <span>Android version covered · 1.0.0-beta (build 18)</span>
     </p>
-    <p>We’ll publish this whitepaper section by section as we document how Glossa Qur’an uses AI. The outline below shows what we plan to cover.</p>
+    <p>The Overview explains how Glossa Qur’an uses AI. We’ll expand the remaining sections as we document each part of the system.</p>
     <nav class="edlinks" aria-label="Edition">
       <a href="#changelog">View changelog</a>
       <a href="#archive">Version archive</a>
@@ -88,7 +113,70 @@
     <div class="chapters">
       <section id="overview">
         <h2><span aria-hidden="true">01</span>Overview</h2>
-        <p>Which features use AI, and which work without it?</p>
+        <div class="prose">
+          <p>Glossa Qur’an is a mobile application designed to support the reading, understanding, and reflection of the Qur’an through the integration of established Islamic scholarship, computational linguistics, and artificial intelligence.</p>
+          <p>The application combines a traditional Qur’anic reading experience with digital tools for linguistic analysis, contextual exploration, and personal reflection. Its design is guided by a fundamental principle: <strong>artificial intelligence should assist understanding while preserving the integrity of the Qur’anic text and respecting scholarly authority.</strong></p>
+
+          <h3 id="design-principles">1.1 Design Principles</h3>
+          <p>The development of Glossa Qur’an is guided by five principles.</p>
+          <ul>
+            <li><strong>Textual Integrity</strong> — Preserve the original Qur’anic text, orthography, verse boundaries, and reading conventions independently of generative AI.</li>
+            <li><strong>Scholarly Grounding</strong> — Draw upon recognized works of tafsir to support AI-generated explanations where relevant sources are available.</li>
+            <li><strong>Linguistic Accuracy</strong> — Use structured grammatical and morphological annotations to support the study of Qur’anic Arabic.</li>
+            <li><strong>Transparency</strong> — Document the data sources, computational methods, evaluation procedures, and limitations of the system as they evolve.</li>
+            <li><strong>Human Oversight</strong> — Encourage readers to examine primary references, exercise critical judgment, and consult qualified scholars.</li>
+          </ul>
+
+          <h3 id="ai-scope">1.2 Scope of Artificial Intelligence</h3>
+          <p>Glossa Qur’an adopts a hybrid architecture combining deterministic software, structured knowledge resources, information retrieval, and machine learning models.</p>
+          <p>The role of AI varies across individual features.</p>
+          <table aria-label="AI usage by feature">
+            <thead><tr><th scope="col">Feature</th><th scope="col">Primary Technology</th><th scope="col">AI Usage</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Mushaf Reading</th><td data-label="Primary Technology">Fixed Madinah Mushaf artwork</td><td data-label="AI Usage">None</td></tr>
+              <tr><th scope="row">Translation</th><td data-label="Primary Technology">Published translation datasets</td><td data-label="AI Usage">None</td></tr>
+              <tr><th scope="row">Recitation</th><td data-label="Primary Technology">Recorded human recitations</td><td data-label="AI Usage">None</td></tr>
+              <tr><th scope="row">Local Search</th><td data-label="Primary Technology">Text matching and indexed retrieval</td><td data-label="AI Usage">None</td></tr>
+              <tr><th scope="row">Morphology</th><td data-label="Primary Technology">Structured linguistic corpus</td><td data-label="AI Usage">None at runtime</td></tr>
+              <tr><th scope="row">Grammar Glossary</th><td data-label="Primary Technology">Curated terminology database</td><td data-label="AI Usage">None at runtime</td></tr>
+              <tr><th scope="row">AI Search</th><td data-label="Primary Technology">Language model-assisted retrieval and ranking</td><td data-label="AI Usage">Generative AI</td></tr>
+              <tr><th scope="row">Ayah Chat</th><td data-label="Primary Technology">Contextual language generation with optional tafsir grounding</td><td data-label="AI Usage">Generative AI</td></tr>
+              <tr><th scope="row">AI Morphological Analysis</th><td data-label="Primary Technology">Corpus-supported linguistic explanation</td><td data-label="AI Usage">Generative AI</td></tr>
+              <tr><th scope="row">Ayah of the Day</th><td data-label="Primary Technology">Curated thematic dataset and optional AI-assisted reflection</td><td data-label="AI Usage">Hybrid</td></tr>
+              <tr><th scope="row">Voice Dictation</th><td data-label="Primary Technology">On-device automatic speech recognition</td><td data-label="AI Usage">Local AI</td></tr>
+              <tr><th scope="row">Glossa Help</th><td data-label="Primary Technology">Built-in knowledge base</td><td data-label="AI Usage">None</td></tr>
+              <tr><th scope="row">Notes and Bookmarks</th><td data-label="Primary Technology">Local data management</td><td data-label="AI Usage">None</td></tr>
+            </tbody>
+          </table>
+          <p>This classification describes how each feature operates at runtime. The use of AI during dataset preparation, annotation, and validation is a separate consideration that will be documented in the <a href="#knowledge-base">Knowledge Base</a> section.</p>
+
+          <h3 id="tafsir-driven-ai">1.3 Tafsir-Driven Artificial Intelligence</h3>
+          <p>A central component of Glossa Qur’an is its approach to <strong>Tafsir-Driven AI with Source Grounding</strong>.</p>
+          <p>The Glossa AI API incorporates a knowledge base containing nine works of Qur’anic exegesis. For supported interpretive requests, the system retrieves relevant commentary passages associated with the selected ayah and provides them as contextual evidence to the language model.</p>
+          <p>The system also performs programmatic checks on cited references before presenting supported answers to the reader.</p>
+          <p>An answer may contain both source-supported statements and supplementary AI-generated explanations. Citation validation does not guarantee the correctness of every interpretation, and readers are encouraged to examine the referenced passages directly.</p>
+
+          <h3 id="ai-infrastructure">1.4 AI Infrastructure</h3>
+          <p>Glossa Qur’an currently supports two approaches to accessing generative AI.</p>
+          <table aria-label="Access to generative AI">
+            <thead><tr><th scope="col">Access Method</th><th scope="col">Description</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Glossa AI API</th><td data-label="Description">A managed backend integrating language model inference, tafsir retrieval, linguistic resources, response validation, and usage management.</td></tr>
+              <tr><th scope="row">Personal API Key</th><td data-label="Description">Direct access to supported third-party AI providers using credentials supplied by the user.</td></tr>
+            </tbody>
+          </table>
+          <p>The managed backend currently uses a large language model (LLM) provided by OpenAI. Personal API configurations support models from OpenAI, Anthropic, and Google.</p>
+          <p>The availability of knowledge retrieval, source grounding, and validation mechanisms depends on the selected access method and feature.</p>
+
+          <h3 id="limitations">1.5 Scope and Limitations</h3>
+          <p>Glossa Qur’an is developed as an educational and reflective tool. AI-generated explanations may contain factual inaccuracies, incomplete contextual information, linguistic errors, or interpretations that require further scholarly examination.</p>
+          <p>The application does not claim religious authority or provide authoritative religious rulings. Users should consult qualified scholars for matters requiring specialized religious judgment.</p>
+
+          <h3 id="living-whitepaper">1.6 A Living Whitepaper</h3>
+          <p>This whitepaper is a living technical document that evolves alongside Glossa Qur’an.</p>
+          <p>As the underlying datasets, linguistic corpora, language models, prompts, retrieval algorithms, and evaluation methodologies change, the documentation will be revised to reflect the corresponding implementation.</p>
+          <p>Previous editions will remain accessible through the <a href="#archive">version archive</a> to support transparency, historical traceability, and academic reference.</p>
+        </div>
       </section>
       <section id="architecture">
         <h2><span aria-hidden="true">02</span>System architecture</h2>
@@ -112,6 +200,7 @@
       </section>
       <section id="changelog">
         <h2><span aria-hidden="true">07</span>Changelog</h2>
+        <p><strong>31 December 2026</strong> · Added the <a href="#overview">Overview</a> covering AI usage, tafsir sources, access methods, and limitations.</p>
         <p><strong>v1.0.0-Beta</strong> · 1 January 2026<br>First outline of the eight sections. Technical details and evaluation results will follow.</p>
       </section>
       <section id="references">
