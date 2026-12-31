@@ -288,8 +288,7 @@ html[dir=rtl] :is(.article p,.article li, .tiles p, .faq p, #explain) { line-hei
   .brand img { width: 34px }
   .tools { gap: 10px }
   .hero { grid-template-columns: 1fr; gap: 36px; text-align: center; padding-block: 44px 40px }
-  .hero h1, html[dir=rtl] .paper-head time { display: inline-block; unicode-bidi: isolate }
-html[dir=rtl] .hero h1 { font-size: min(11.6vw,72px); margin-block: 21px 18px }
+  .hero h1, html[dir=rtl] .hero h1 { font-size: min(11.6vw,72px); margin-block: 21px 18px }
   .hero p { max-width: 420px; margin: auto; text-wrap: balance }
   .actions, .tag { justify-content: center }
   .hero .art { width: min(95%, 430px); margin: auto }
