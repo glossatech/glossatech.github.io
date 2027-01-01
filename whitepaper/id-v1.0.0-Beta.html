@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="/style.css?v=af4bcc5b">
   <script defer src="/app.js?v=20270101"></script>
   <style>
-    #nav [aria-current], .outline a:hover, .outline a[aria-current], section:target h2, h1 em, .return { color: var(--red) }
+    #nav [aria-current], .outline a:hover, .outline a[aria-current], .chapters section[data-current-section] > h2, h1 em, .return { color: var(--red) }
     .cover { padding-block: clamp(42px,6vw,86px); border-bottom: 1px solid var(--line) }
     .cover h1 { font-size: clamp(38px,5.5vw,80px); margin: 20px 0; line-height: 1.08 }
     .cover p, .chapters p { margin: 0; max-width: 62ch; color: var(--muted); line-height: 1.65 }
@@ -177,8 +177,10 @@
     // Preserve the active section when a short chapter is reached by its anchor.
     const aligned = positions.find(item => item.rect.top >= 0 && item.rect.top <= 48);
     const active = aligned || positions.find(item => item.rect.top <= readingLine && item.rect.bottom > readingLine);
-    for (const { link } of outlineItems) {
-      if (link === active?.link) {
+    for (const { link, section } of outlineItems) {
+      const isCurrent = link === active?.link;
+      section.toggleAttribute('data-current-section', isCurrent);
+      if (isCurrent) {
         if (!link.hasAttribute('aria-current')) link.setAttribute('aria-current', 'location');
       } else if (link.hasAttribute('aria-current')) {
         link.removeAttribute('aria-current');
