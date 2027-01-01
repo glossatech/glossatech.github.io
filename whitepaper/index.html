@@ -165,7 +165,10 @@
         <div class="prose">
           <p id="design-principles">Glossa Qur’an displays Qur’anic text from its own dataset. AI helps readers find and study ayahs without generating or altering the text of the Mushaf.</p>
 
-          <h3 id="tafsir-driven-ai">1.1 Tafsir coverage</h3>
+          <h3 id="motivation">1.1 Motivation</h3>
+          <p>Glossa Qur’an was developed in response to concerns about the reliability of general-purpose generative AI in Qur’anic interpretation. Its tafsir-driven approach seeks to improve the grounding, traceability, and verifiability of AI-generated explanations while acknowledging their limitations.</p>
+
+          <h3 id="tafsir-driven-ai">1.2 Tafsir coverage</h3>
           <p>Glossa’s tafsir index, 27 December 2026</p>
           <dl class="figures">
             <div><dt>Ayahs</dt><dd>6,236</dd></div>
@@ -175,7 +178,7 @@
           <p>Each pair links one ayah to one work of tafsir. After review, Glossa excluded <strong>161</strong> pairs from use in answers.</p>
           <p>For <strong>5,991 of 6,236 ayahs (96.07%)</strong>, all nine works have direct commentary. The remaining 245 have direct commentary from seven or eight works. This percentage measures source coverage, not answer accuracy.</p>
 
-          <h3 id="ai-scope">1.2 Where AI is used</h3>
+          <h3 id="ai-scope">1.3 Where AI is used</h3>
           <table aria-label="How features use AI at runtime">
             <thead><tr><th scope="col">Feature</th><th scope="col">What happens when you use it</th></tr></thead>
             <tbody>
@@ -199,7 +202,7 @@
           <ol class="flow">
             <li><strong>Android app</strong><br>The app sends the ayah reference, question, language preference and relevant recent exchanges. A daily reflection also includes the selected topic.</li>
             <li><strong>Tafsir retrieval</strong><br>Glossa retrieves relevant passages from its reviewed tafsir collection to provide context for the question.</li>
-            <li><strong>Answer generation</strong><br>The API sends the question, Qur’anic context and available excerpts to a large language model (LLM) provided by OpenAI. The model can add explanations from general knowledge. If retrieval fails, an answer may rely on the ayah and its surrounding text without a tafsir citation.</li>
+            <li><strong>Answer generation</strong><br>The API sends the question, Qur’anic context and available excerpts to a large language model (LLM). The model can add explanations from general knowledge. If retrieval fails, an answer may rely on the ayah and its surrounding text without a tafsir citation.</li>
             <li><strong>Citation checks</strong><br>Glossa checks that citations point to passages supplied to the model. Readers can open the Arabic excerpts under <em>Sources for the last answer</em>. These checks cannot establish whether a passage supports the model’s interpretation.</li>
           </ol>
           <h3 id="search-and-morphology">2.2 Search and morphology</h3>
@@ -279,7 +282,7 @@
           <p>Glossa can help you study a passage, but it can miss context or overlook differences among scholars. For a religious ruling or a decision about your circumstances, consult a qualified scholar.</p>
           <p>If an answer attributes a view to a commentator, compare that claim with the cited text. Where the evidence is unclear, treat the attribution as unverified.</p>
           <h3 id="data-controls">6.2 Your data and controls</h3>
-          <p>Dictation runs on your device. Review the transcript and remove personal details before sending it. The Glossa AI API forwards your request and relevant context to OpenAI. Chat context can include up to four recent exchanges. AI Search sends the query without chat history.</p>
+          <p>Dictation runs on your device. Review the transcript and remove personal details before sending it. The Glossa AI API forwards your request and relevant context to an external AI service provider. Chat context can include up to four recent exchanges. AI Search sends the query without chat history.</p>
           <p>For details on retention and your options, see the <a href="/privacy.html">Privacy Policy</a> or <a href="/delete-account.html">request account deletion</a>.</p>
           <h3 id="report-an-error">6.3 Report an error</h3>
           <p>Email <a dir="ltr" href="mailto:ptglossa@gmail.com">ptglossa@gmail.com</a> with the surah, ayah number, app version and a brief description. Remove personal information from screenshots.</p>

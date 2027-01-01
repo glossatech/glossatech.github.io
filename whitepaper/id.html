@@ -165,7 +165,10 @@
         <div class="prose">
           <p id="design-principles">Glossa Qur’an menampilkan teks Al-Qur’an dari data aplikasi. AI membantu pembaca menemukan dan mengkaji ayat tanpa membuat atau mengubah teks mushaf.</p>
 
-          <h3 id="tafsir-driven-ai">1.1 Cakupan tafsir</h3>
+          <h3 id="motivation">1.1 Motivasi</h3>
+          <p>Glossa Qur’an dikembangkan sebagai respons terhadap kekhawatiran mengenai keandalan AI generatif serbaguna dalam menafsirkan Al-Qur’an. Pendekatan berbasis tafsir bertujuan memperkuat landasan sumber, keterlacakan, dan kemudahan verifikasi penjelasan yang dihasilkan AI, dengan tetap mengakui keterbatasannya.</p>
+
+          <h3 id="tafsir-driven-ai">1.2 Cakupan tafsir</h3>
           <p>Indeks tafsir Glossa, 27 Desember 2026</p>
           <dl class="figures">
             <div><dt>Ayat</dt><dd>6.236</dd></div>
@@ -175,7 +178,7 @@
           <p>Setiap pasangan menghubungkan satu ayat dengan satu kitab tafsir. Setelah peninjauan, Glossa mengecualikan <strong>161</strong> pasangan dari sumber jawaban.</p>
           <p>Untuk <strong>5.991 dari 6.236 ayat (96,07%)</strong>, tersedia tafsir langsung dari kesembilan kitab. Untuk 245 ayat lainnya, tersedia tafsir langsung dari tujuh atau delapan kitab. Persentase ini mengukur cakupan sumber, bukan akurasi jawaban.</p>
 
-          <h3 id="ai-scope">1.2 Penggunaan AI</h3>
+          <h3 id="ai-scope">1.3 Penggunaan AI</h3>
           <table aria-label="Penggunaan AI saat fitur dijalankan">
             <thead><tr><th scope="col">Fitur</th><th scope="col">Cara kerja</th></tr></thead>
             <tbody>
@@ -199,7 +202,7 @@
           <ol class="flow">
             <li><strong>Aplikasi Android</strong><br>Aplikasi mengirim rujukan ayat, pertanyaan, pilihan bahasa, dan percakapan terbaru yang relevan. Untuk renungan harian, aplikasi juga menyertakan topik yang dipilih.</li>
             <li><strong>Pencarian tafsir</strong><br>Glossa mengambil kutipan yang relevan dari koleksi tafsir yang telah ditinjau untuk memberikan konteks bagi pertanyaan.</li>
-            <li><strong>Penyusunan jawaban</strong><br>API mengirim pertanyaan, konteks ayat, dan kutipan yang tersedia ke model bahasa besar (LLM) dari OpenAI. Model dapat menambahkan penjelasan dari pengetahuan umum. Jika pencarian tafsir gagal, jawaban dapat mengandalkan ayat dan teks di sekitarnya tanpa mengutip tafsir.</li>
+            <li><strong>Penyusunan jawaban</strong><br>API mengirim pertanyaan, konteks ayat, dan kutipan yang tersedia ke model bahasa besar (LLM). Model dapat menambahkan penjelasan dari pengetahuan umum. Jika pencarian tafsir gagal, jawaban dapat mengandalkan ayat dan teks di sekitarnya tanpa mengutip tafsir.</li>
             <li><strong>Pemeriksaan kutipan</strong><br>Glossa memeriksa apakah rujukan mengarah ke kutipan yang diberikan kepada model. Pembaca dapat melihat teks Arabnya melalui <em>Sumber jawaban terakhir</em>. Pemeriksaan ini belum dapat memastikan apakah kutipan tersebut mendukung penafsiran model.</li>
           </ol>
           <h3 id="search-and-morphology">2.2 Pencarian dan morfologi</h3>
@@ -279,7 +282,7 @@
           <p>Glossa dapat membantu mengkaji ayat, tetapi AI bisa melewatkan konteks atau perbedaan pendapat di antara ulama. Untuk persoalan hukum agama atau keputusan yang menyangkut keadaan pribadi, berkonsultasilah dengan ulama yang berkompeten.</p>
           <p>Jika jawaban menyebut pendapat seorang mufasir, bandingkan pernyataan itu dengan teks yang dikutip. Jika buktinya belum jelas, anggap atribusi tersebut belum terverifikasi.</p>
           <h3 id="data-controls">6.2 Data dan kendali pengguna</h3>
-          <p>Dikte diproses di perangkat. Periksa transkrip dan hapus informasi pribadi sebelum mengirimnya. Glossa AI API meneruskan permintaan dan konteks yang relevan ke OpenAI. Konteks dapat mencakup hingga empat pasang pertanyaan dan jawaban terakhir. Pencarian AI mengirim kueri tanpa riwayat percakapan.</p>
+          <p>Dikte diproses di perangkat. Periksa transkrip dan hapus informasi pribadi sebelum mengirimnya. Glossa AI API meneruskan permintaan dan konteks yang relevan ke penyedia layanan AI eksternal. Konteks dapat mencakup hingga empat pasang pertanyaan dan jawaban terakhir. Pencarian AI mengirim kueri tanpa riwayat percakapan.</p>
           <p>Untuk mengetahui masa penyimpanan data dan pilihan yang tersedia, baca <a href="/privasi.html">Kebijakan Privasi</a> atau <a href="/hapus-akun.html">ajukan penghapusan akun</a>.</p>
           <h3 id="report-an-error">6.3 Melaporkan kesalahan</h3>
           <p>Kirim email ke <a dir="ltr" href="mailto:ptglossa@gmail.com">ptglossa@gmail.com</a> dengan mencantumkan nama surah, nomor ayat, versi aplikasi, dan uraian singkat masalah. Hapus informasi pribadi dari tangkapan layar.</p>
