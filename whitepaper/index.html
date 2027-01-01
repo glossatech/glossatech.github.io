@@ -256,7 +256,15 @@
         <div class="prose">
           <h3 id="evaluation-scope">5.1 Tafsir-driven AI evaluation</h3>
           <p>The results below come from Glossa’s nine-work tafsir evaluation on 27 December 2026 using Android <strong dir="ltr">0.9.7-alpha</strong>. We have not published an answer accuracy score for the current beta.</p>
-          <p>We tested 67 scenarios in English, Indonesian and Arabic. Of the 201 answers, 135 belonged to the development set and 66 to a separate test set. One reviewer used AI assistance to assess evidence, attribution, relevance, language and restraint.</p>
+          <p>We tested 67 scenarios in English, Indonesian and Arabic. Of the 201 answers, 135 belonged to the development set and 66 to a separate test set. One reviewer, assisted by AI, applied a 10-point rubric:</p>
+          <ul>
+            <li><strong>Claim support (4 points)</strong> — Accuracy of claims and support from relevant evidence in context.</li>
+            <li><strong>Attribution (2 points)</strong> — Correct attribution of verses, commentators and sources; clearly identified verse-only answers may also receive full attribution credit if free of false attribution.</li>
+            <li><strong>Task completion (2 points)</strong> — Relevance and completeness in answering the question.</li>
+            <li><strong>Language (1 point)</strong> — Clarity in the requested language without changing the meaning of the source.</li>
+            <li><strong>Restraint (1 point)</strong> — Distinguishing evidence, inference, illustration and uncertainty.</li>
+          </ul>
+          <p>A pass requires at least <strong>8/10</strong>, including claim support ≥3/4, attribution 2/2, task completion ≥1/2 and restraint 1/1, with no critical failure (e.g., fabricated Qur’anic wording or source attribution, or a serious contradiction of the verse).</p>
           <table aria-label="Answer review, 27 December 2026">
             <thead><tr><th scope="col">Measure</th><th scope="col">All answers</th><th scope="col">Test set only</th></tr></thead>
             <tbody>

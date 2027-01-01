@@ -256,7 +256,15 @@
         <div class="prose">
           <h3 id="evaluation-scope">5.1 Evaluasi AI berbasis tafsir</h3>
           <p>Hasil berikut berasal dari evaluasi Glossa dengan sembilan kitab tafsir pada 27 Desember 2026 menggunakan aplikasi Android <strong dir="ltr">0.9.7-alpha</strong>. Kami belum menerbitkan skor akurasi jawaban untuk versi beta saat ini.</p>
-          <p>Kami menguji 67 skenario dalam bahasa Inggris, Indonesia, dan Arab. Dari 201 jawaban, 135 berasal dari kelompok pengembangan dan 66 dari kelompok uji terpisah. Seorang penilai dengan bantuan AI menilai dukungan bukti, ketepatan atribusi, relevansi, bahasa, dan kehati-hatian dalam menarik kesimpulan.</p>
+          <p>Kami menguji 67 skenario dalam bahasa Inggris, Indonesia, dan Arab. Dari 201 jawaban, 135 berasal dari kelompok pengembangan dan 66 dari kelompok uji terpisah. Seorang penilai dengan bantuan AI menggunakan rubrik 10 poin:</p>
+          <ul>
+            <li><strong>Dukungan klaim (4 poin)</strong> — Ketepatan klaim dan dukungan bukti yang relevan dalam konteksnya.</li>
+            <li><strong>Atribusi (2 poin)</strong> — Ketepatan atribusi ayat, mufasir, dan sumber; jawaban yang secara jelas hanya bersandar pada ayat juga dapat memperoleh nilai atribusi penuh jika tidak memuat atribusi keliru.</li>
+            <li><strong>Pemenuhan tugas (2 poin)</strong> — Relevansi dan kelengkapan jawaban terhadap pertanyaan.</li>
+            <li><strong>Bahasa (1 poin)</strong> — Kejelasan dalam bahasa yang diminta tanpa mengubah makna sumber.</li>
+            <li><strong>Kehati-hatian (1 poin)</strong> — Membedakan bukti, inferensi, ilustrasi, dan ketidakpastian.</li>
+          </ul>
+          <p>Jawaban lulus jika memperoleh minimal <strong>8/10</strong>, dengan dukungan klaim ≥3/4, atribusi 2/2, pemenuhan tugas ≥1/2, kehati-hatian 1/1, dan tanpa kesalahan kritis (misalnya mengarang teks Al-Qur’an, memalsukan atribusi sumber, atau bertentangan secara serius dengan ayat).</p>
           <table aria-label="Penilaian jawaban, 27 Desember 2026">
             <thead><tr><th scope="col">Ukuran</th><th scope="col">Semua jawaban</th><th scope="col">Kelompok uji saja</th></tr></thead>
             <tbody>
