@@ -97,7 +97,7 @@ const decisions=()=>({source:localized(["Pemetaan sumber", "Source mapping", "ر
 const statuses=()=>({reference_checked:localized(["Diperiksa dengan rujukan", "Checked against references", "رُوجع وفق المراجع"]),rule_checked:localized(["Diperiksa dengan kaidah", "Checked against rules", "رُوجع وفق القواعد"]),qac_initials:localized(["Huruf pembuka · QAC INL", "Initial letters · QAC INL", "الحروف المقطعة · QAC INL"])});
 const paper=$('paper'),rail=$('rail'),msg=$('message');
 let token='',db,expires=0,timer,controller,generation=0,view,juz,kind,term,page,key,selectedBook=60,level=levelNames[0],chosen,selectedAyah;
-// Public summary of Whitepaper §5. Keep it independent of private review requests.
+// Mount the Whitepaper §5 overview only after the service approves reviewer access.
 const copy={
   title:['Hasil evaluasi','Evaluation results','نتائج التقييم'],
   paper:['Whitepaper · §5','Whitepaper · §5','الورقة البيضاء · القسم 5'],
@@ -120,7 +120,8 @@ const copy={
   sim:['Pada 1 Jan 2027, pengujian lokal menggunakan respons simulasi untuk memeriksa rujukan dan validasi hasil. Skor relevansi dan kualitas peringkat belum diterbitkan.','Local tests on 1 Jan 2027 used simulated responses to check reference handling and result validation. Relevance and ranking quality remain unscored.','استخدمت الاختبارات المحلية في 1 يناير 2027 ردودًا محاكاة لفحص التعامل مع المراجع والتحقق من النتائج. لم تُنشر درجات للملاءمة وجودة الترتيب.'],
   more:['Cakupan pengujian','Test scope','نطاق الاختبار'],
   caveat:['Hasil awal versi alpha. Skor akurasi beta belum diterbitkan.','Preliminary alpha results. No beta accuracy score has been published.','نتائج أولية لنسخة ألفا. لم تُنشر درجة دقة لنسخة بيتا.'],
-  overview:['Ringkasan evaluasi','Evaluation overview','ملخص التقييم'],
+  workspace:['Ruang pemeriksa','Reviewer workspace','مساحة المراجعة'],
+  overview:['Ringkasan','Overview','نظرة عامة'],
   cases:['Periksa skenario','Review scenarios','مراجعة السيناريوهات']
 };
 for(const e of document.querySelectorAll('[data-copy]'))e.append(localized(copy[e.dataset.copy]));
@@ -129,39 +130,41 @@ const measures=[
   [['Memenuhi kriteria penilaian','Met the review criteria','استوفت معايير المراجعة'],168,51],
   [['Memenuhi kriteria dan mengutip tafsir','Met the criteria and cited tafsir','استوفت المعايير واستشهدت بالتفسير'],157,46]
 ];
-const sampleButtons=[...document.querySelectorAll('.sample button')];
-function showMeasures(index){
-  const total=index===0?201:66;
-  sampleButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
-  const rows=measures.map(([label,all,test])=>{
-    const count=index===0?all:test;
-    const pct=(100*count/total).toFixed(1)+'%';
-    const value=el('bdi','',count+'/'+total,el('strong','',pct));
-    value.dir='ltr';
-    const track=box('track',el('span'));
-    track.firstChild.style.width=pct;
-    return box('measure',box('between',localized(label),value),track)
-  });
-  $('measures').replaceChildren(...rows,sm(localized(copy.caveat)))
-}
-sampleButtons.forEach((b,i)=>b.onclick=()=>showMeasures(i));
-showMeasures(0);
+function mountReport(){
+  $('report-slot').replaceChildren($('report-template').content.cloneNode(true));
+  for(const e of $('report-slot').querySelectorAll('[data-copy]'))e.append(localized(copy[e.dataset.copy]));
+  const sampleButtons=[...document.querySelectorAll('.sample button')];
+  function showMeasures(index){
+    const total=index===0?201:66;
+    sampleButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+    const rows=measures.map(([label,all,test])=>{
+      const count=index===0?all:test;
+      const pct=(100*count/total).toFixed(1)+'%';
+      const value=el('bdi','',count+'/'+total,el('strong','',pct));
+      value.dir='ltr';
+      const track=box('track',el('span'));
+      track.firstChild.style.width=pct;
+      return box('measure',box('between',localized(label),value),track)
+    });
+    $('measures').replaceChildren(...rows,sm(localized(copy.caveat)))
+  }
+  sampleButtons.forEach((b,i)=>b.onclick=()=>showMeasures(i));
+  showMeasures(0);
 
-function toggleOverview(visible){
-  $('evaluation').hidden=!visible;
-  $('overview').setAttribute('aria-expanded',String(visible));
+  $('cases').onclick=()=>{
+    openView('questions');
+    $('desk').scrollIntoView({block:'start'});
+    $('collections').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+  };
 }
-$('overview').onclick=()=>{
-  toggleOverview($('evaluation').hidden);
-  if(!$('evaluation').hidden)$('evaluation').scrollIntoView({block:'start'})
-};
-$('cases').onclick=()=>{
-  openView('questions');
-  $('desk').scrollIntoView({block:'start'});
-  $('collections').querySelector('[aria-pressed=true]').focus({preventScroll:true})
-};
+function openOverview(){
+  $('report-slot').hidden=false;
+  $('browser-panel').hidden=true;
+  renderNav();
+  $('collections').scrollLeft=0;
+}
 function clear(message=''){
-  toggleOverview(true);$('cases').hidden=true;
+  $('report-slot').replaceChildren();view=null;
   token='';db=null;selectedAyah=null;selectedBook=60;level=levelNames[0];term='';chosen=null;expires=0;clearTimeout(timer);controller?.abort();generation++;
   for(const id of ['collections','controls','message','rail','paper','user'])$(id).replaceChildren();
   document.querySelectorAll('dialog').forEach(x=>x.remove());
@@ -195,7 +198,7 @@ async function login({credential}){
   const result=await request({action:'open'});if(!result)return;
   db=result;expires=db.exp*1000;timer=setTimeout(()=>clear(localized(["Sesi berakhir. Masuk kembali.", "Session expired. Sign in again.", "انتهت الجلسة. سجّل الدخول مجددًا."])),Math.max(1,expires-Date.now()));
   $('user').textContent=db.email;$('desk').hidden=$('exit').hidden=false;$('gate').hidden=true;
-  $('cases').hidden=false;openView('verses');
+  mountReport();openOverview();
 }
 function start(){
   if(window.self!==window.top){$('notice').replaceChildren(localized(["Buka portal langsung di situs Glossa.", "Open the portal directly on the Glossa website.", "افتح البوابة مباشرةً على موقع Glossa."]));return}
@@ -209,10 +212,25 @@ function start(){
   document.head.append(script);
 }
 function renderNav(){
-  $('collections').replaceChildren(...Object.keys(names()).map(k=>btn(names()[k],()=>openView(k),'',k===view)));
+  const items=names(), inCollection=$('report-slot').hidden;
+  const home=btn(localized(copy.overview),openOverview,'',!inCollection);
+  home.id='overview';
+  $('collections').replaceChildren(home,...Object.keys(items).map(k=>btn(items[k],()=>{
+    if(!inCollection && view===k){
+      $('report-slot').hidden=true;
+      $('browser-panel').hidden=false;
+      renderNav();
+    }else openView(k)
+  },'',inCollection&&k===view)));
+  const active=$('collections').querySelector('.sel');
+  const bar=$('collections');
+  if(active&&bar.scrollWidth>bar.clientWidth){
+    const a=active.getBoundingClientRect(),b=bar.getBoundingClientRect();
+    if(a.left<b.left||a.right>b.right)bar.scrollLeft+=a.left-b.left-(b.width-a.width)/2
+  }
 }
 function openView(v,search='',filter='',section='f0_24'){
-  toggleOverview(false);
+  $('report-slot').hidden=true;$('browser-panel').hidden=false;
   view=v;term=search;page=0;juz=0;kind=filter;key=section;selectedAyah=null;
   renderNav();controls();populate();
 }
@@ -314,7 +332,7 @@ async function display(row,scroll){
       paper.append(dataList(data))
     }
   }
-  if(scroll&&matchMedia('(max-width:820px)').matches)paper.scrollIntoView({block:'start'})
+  if(!$('browser-panel').hidden&&scroll&&matchMedia('(max-width:820px)').matches)paper.scrollIntoView({block:'start'})
 }
 function questionCard(where,data){
   const r=data.regression,ref=data.question['Ayah ID'];

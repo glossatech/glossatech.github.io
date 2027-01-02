@@ -11,10 +11,10 @@
 <meta name="theme-color" content="#fcfaf6">
 <link rel="stylesheet" href="/style.css?v=af4bcc5b">
 <style>@media (min-width:961px) and (max-width:1200px){#nav{gap:16px}.bar{font-size:14px}}</style>
-<link rel="stylesheet" href="./review.css?v=results1">
+<link rel="stylesheet" href="./review.css?v=workspace3">
 <script defer src="/app.js?v=20270101"></script>
 <script src="./config.js" defer></script>
-<script src="./review.js?v=results1"></script>
+<script src="./review.js?v=workspace3"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to corpus</a>
@@ -57,6 +57,7 @@
 <div class="entry"><div id="signin"></div><p id="notice" role="status"></p>
 <small><svg width="14" height="16" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="9" width="14" height="11" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3M10 13v3"/></svg>Only registered Google accounts can sign in.</small></div>
 </section>
+<template id="report-template">
 <section id="evaluation" aria-labelledby="report-title">
   <div class="report-heading">
     <h2 id="report-title" data-copy="title"></h2>
@@ -73,6 +74,7 @@
       </div>
     </div>
     <div id="measures" aria-live="polite" aria-atomic="true"></div>
+    <button id="cases" type="button" data-copy="cases"></button>
     <details class="method">
       <summary data-copy="how"></summary>
       <p data-copy="split"></p>
@@ -94,16 +96,23 @@
       <a href="/whitepaper/#ai-search-evaluation"><span data-copy="more"></span> ↗</a>
     </article>
   </div>
-  <button id="cases" hidden type="button" data-copy="cases"></button>
+
 </section>
 
+</template>
 <section hidden id="desk">
-<button type="button" id="overview" aria-controls="evaluation" aria-expanded="true" data-copy="overview"></button>
+
+<div class="desk-head">
+<div><div class="over" data-copy="workspace"></div><h1>Corpus <em>Glossa</em></h1></div>
 <div class="account"><span id="user"></span><button type="button" id="exit" hidden>Sign out</button></div>
+</div>
 <nav id="collections" aria-label="Collections"></nav>
+<div id="report-slot"></div>
+<div id="browser-panel">
 <div id="controls"></div>
 <div id="message" role="status" aria-live="polite"></div>
 <div id="layout"><aside id="rail"></aside><article id="paper"></article></div>
+</div>
 </section>
 </main>
 <footer id="contact">
