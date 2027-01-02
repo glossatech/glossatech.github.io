@@ -71,7 +71,7 @@ function applyLanguage(){
     if(n.attributes)for(const a of n.attributes)translations.get(a)?.()
   }
   if(typeof setSiteTheme==='function')setSiteTheme(root.classList.contains('night'));
-  if(googleReady)renderLogin()
+  if(googleReady){renderLogin();if(!$('renew').hidden)renderRenewButton()}
 }
 for(const a of choices)a.addEventListener('click',event=>{
   event.preventDefault();picker.open=false;summary.focus({preventScroll:true});
@@ -135,6 +135,7 @@ function mountReport(){
   for(const e of $('report-slot').querySelectorAll('[data-copy]'))e.append(localized(copy[e.dataset.copy]));
   const sampleButtons=[...document.querySelectorAll('.sample button')];
   function showMeasures(index){
+    sample=index;
     const total=index===0?201:66;
     sampleButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
     const rows=measures.map(([label,all,test])=>{
@@ -164,26 +165,152 @@ function openOverview(){
   $('collections').scrollLeft=0;
 }
 function clear(message=''){
+  stopAuth();kind='';key='';page=0;juz=0;
   $('report-slot').replaceChildren();view=null;
   token='';db=null;selectedAyah=null;selectedBook=60;level=levelNames[0];term='';chosen=null;expires=0;clearTimeout(timer);controller?.abort();generation++;
   for(const id of ['collections','controls','message','rail','paper','user'])$(id).replaceChildren();
   document.querySelectorAll('dialog').forEach(x=>x.remove());
   $('desk').hidden=$('exit').hidden=true;$('gate').hidden=false;$('notice').replaceChildren(message);
 }
-function logout(){clear(localized(["Anda telah keluar.", "You have signed out.", "تم تسجيل الخروج."]));window.google?.accounts.id.disableAutoSelect()}
+// Only a return hint and navigation coordinates may survive the page.
+// Google owns the persistent identity session. Every new ID token goes through open.
+const returnKey='glossa-corpus-return-v1', positionKey='glossa-corpus-place-v1';
+const lifetime=7*86400000, lead=5*60000;
+let reviewer='',renewTimer,renewAttempt=0,authRun=0,authController,manualOnly=false;
+let wakeLogin=false,lastPrompt=0;
+let rowIndex=0,activeTab='',sample=0,restoring=false;
+function read(key){
+  try{
+    const data=JSON.parse(localStorage.getItem(key));
+    if(data?.until>Date.now())return data;
+    localStorage.removeItem(key)
+  }catch{}
+}
+function write(key,data){
+  try{
+    if(data)localStorage.setItem(key,JSON.stringify({...data,until:Date.now()+lifetime}));
+    else localStorage.removeItem(key)
+  }catch{}
+}
+async function accountKey(email){
+  try{
+    const bytes=new TextEncoder().encode('corpus:'+email.trim().toLowerCase());
+    const hash=await crypto.subtle.digest('SHA-256',bytes);
+    return Array.from(new Uint8Array(hash),n=>n.toString(16).padStart(2,'0')).join('')
+  }catch{return ''}
+}
+function savePlace(){
+  if(!db||!reviewer||restoring||!read(returnKey))return;
+  const overview=!$('report-slot').hidden;
+  // Avoid persisting arbitrary search text or source records on a shared device.
+  const numeric=/^\d{1,3}(:\d{1,3}){0,2}$/.test(term);
+  const ref=selectedAyah?.ref;
+  const direct=term&&!numeric&&ref&&['words','verses','tafsir'].includes(view);
+  const fallback=direct?(view==='words'?chosen:ref):'';
+  write(positionKey,{reviewer,overview,sample,view,level,selectedBook,chosen,activeTab,
+    juz:direct?0:juz,term:numeric?term:fallback,
+    page:term&&!numeric?0:page,row:term&&!numeric?0:rowIndex,
+    filter:view==='themes'?db.topics.findIndex(t=>t[0]===kind):kind,
+    key,scroll:Math.round(window.scrollY),rail:$('rail').querySelector('.results')?.scrollTop||0})
+}
+async function resume(place){
+  if(!place||!reviewer||place.reviewer!==reviewer)return;
+  if(place.sample===1)$('report-slot').querySelectorAll('.sample button')[1].click();
+  if(place.overview||!Object.hasOwn(names(),place.view))return;
+  if(place.view==='audit'&&!db.sections.some(s=>s.key===place.key))return;
+  const within=(n,max)=>Number.isInteger(n)&&n>=0&&n<=max?n:0;
+  const validRef=x=>typeof x==='string'&&/^\d{1,3}(:\d{1,3}){0,2}$/.test(x);
+  const filter=place.view==='themes'?db.topics[place.filter]?.[0]:
+    ['pending','alt','ini','lex','en','id','ar'].includes(place.filter)?place.filter:'';
+  level=levelNames.includes(place.level)?place.level:levelNames[0];
+  if(db.books.some(b=>b.id===place.selectedBook))selectedBook=place.selectedBook;
+  const current=db;
+  restoring=true;
+  try{
+    await openView(place.view,validRef(place.term)?place.term:'',filter||'',place.view==='audit'?place.key:'f0_24',
+      {juz:within(place.juz,30),page:within(place.page,100000),row:within(place.row,1000),
+       chosen:validRef(place.chosen)?place.chosen:null,tab:['analysis','books','themes','qa'].includes(place.activeTab)?place.activeTab:null});
+    if(db!==current||view!==place.view||$('browser-panel').hidden)return;
+    const list=rail.querySelector('.results');
+    if(list)list.scrollTop=within(place.rail,100000);
+    if(window.scrollTo&&place.scroll>0)window.scrollTo({top:within(place.scroll,1000000),behavior:'instant'})
+  }finally{if(db===current)restoring=false}
+}
+function forget(){
+  write(returnKey,null);write(positionKey,null);
+}
+function askGoogle(){
+  if(!googleReady||manualOnly||!read(returnKey))return;
+  if(document.hidden||!navigator.onLine){wakeLogin=true;return}
+  wakeLogin=false;
+  if(Date.now()-lastPrompt<60000)return;
+  lastPrompt=Date.now();
+  try{google.accounts.id.prompt?.()}catch{} // A blocked prompt leaves the normal button available.
+}
+function stopAuth(){
+  authRun++;authController?.abort();clearTimeout(renewTimer);
+  $('renew').hidden=true;$('renew-button').replaceChildren();
+  reviewer='';renewAttempt=0;restoring=false;sample=0;activeTab='';rowIndex=0;
+}
+function expire(){
+  wakeLogin=!!db&&document.hidden;
+  const retry=!!db&&!renewAttempt;
+  savePlace();
+  clear(localized(['Sesi berakhir. Masuk kembali untuk melanjutkan.','Session expired. Sign in again to continue.','انتهت الجلسة. سجّل الدخول مجددًا للمتابعة.']))
+  if(retry&&!wakeLogin)askGoogle()
+}
+function checkSession(){
+  if(!db)return;
+  if(Date.now()>=expires){expire();return}
+  if(document.hidden||expires-Date.now()>lead||renewAttempt===expires)return;
+  renewAttempt=expires;
+  $('renew').hidden=false;
+  renderRenewButton();
+  askGoogle()
+}
+function schedule(){
+  clearTimeout(timer);clearTimeout(renewTimer);renewAttempt=0;
+  $('renew').hidden=true;$('renew-button').replaceChildren();
+  timer=setTimeout(expire,Math.max(0,expires-Date.now()));
+  renewTimer=setTimeout(checkSession,Math.max(0,expires-Date.now()-lead+50))
+}
+function renderRenewButton(){
+  $('renew-button').replaceChildren();
+  google.accounts.id.renderButton($('renew-button'),{type:'standard',theme:'outline',size:'medium',locale:lang,text:'continue_with',shape:'pill'})
+}
+function logout(){
+  manualOnly=true;wakeLogin=false;forget();
+  clear(localized(['Anda telah keluar.','You have signed out.','تم تسجيل الخروج.']));
+  try{google.accounts.id.cancel?.();google.accounts.id.disableAutoSelect()}catch{}
+}
 $('exit').onclick=logout;
-window.addEventListener('pagehide',()=>clear());
-document.addEventListener('visibilitychange',()=>{if(token&&Date.now()>=expires)clear(localized(["Sesi berakhir. Masuk kembali.", "Session expired. Sign in again.", "انتهت الجلسة. سجّل الدخول مجددًا."]))});
+window.addEventListener('storage',e=>{
+  if((e.key===returnKey||e.key===null)&&!e.newValue){
+    manualOnly=true;wakeLogin=false;clear();window.google?.accounts.id.cancel?.()
+  }
+});
+window.addEventListener('pagehide',()=>{savePlace();clear()});
+window.addEventListener('pageshow',e=>{if(e.persisted&&!db){lastPrompt=0;askGoogle()}});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)savePlace();
+  else if(db)checkSession();
+  else if(wakeLogin){wakeLogin=false;askGoogle()}
+});
+window.addEventListener('online',()=>{if(!db&&wakeLogin)askGoogle();else if(db&&expires-Date.now()<=lead){renewAttempt=0;checkSession()}});
 async function request(args){
   if(!token)return;
-  if(expires&&Date.now()>=expires){clear(localized(["Sesi berakhir. Masuk kembali.", "Session expired. Sign in again.", "انتهت الجلسة. سجّل الدخول مجددًا."]));return}
+  if(Date.now()>=expires){expire();return}
+  const sentToken=token;
   controller?.abort();controller=new AbortController();const run=++generation;
   msg.replaceChildren(localized(["Mengambil data…", "Loading data…", "جارٍ تحميل البيانات…"]));
   try{
     const res=await fetch(cfg.service+'/v1/review',{method:'POST',mode:'cors',cache:'no-store',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(args)});
     if(run!==generation)return;
-    if(res.status===403){clear(localized(["Akun ini tidak terdaftar sebagai pemeriksa. Pilih akun lain.", "This account is not registered as a reviewer. Choose another account.", "هذا الحساب غير مسجل للمراجعة. اختر حسابًا آخر."]));return}
-    if(res.status===401){clear(localized(["Sesi tidak valid atau telah berakhir. Silakan masuk kembali.", "Session invalid or expired. Please sign in again.", "الجلسة غير صالحة أو منتهية. سجّل الدخول مجددًا."]));return}
+    if(res.status===403){forget();clear(localized(["Akun ini tidak terdaftar sebagai pemeriksa. Pilih akun lain.", "This account is not registered as a reviewer. Choose another account.", "هذا الحساب غير مسجل للمراجعة. اختر حسابًا آخر."]));return}
+    if(res.status===401){
+      if(sentToken!==token)return request(args);
+      expire();return
+    }
     if(!res.ok)throw new Error(String(res.status));
     const data=await res.json();if(run!==generation)return;
     msg.replaceChildren('');return data;
@@ -193,12 +320,48 @@ async function request(args){
     if(!db)clear(message);else msg.replaceChildren(message);
   }
 }
-async function login({credential}){
-  clear(localized(["Memeriksa izin akun…", "Checking access…", "جارٍ التحقق من الصلاحيات…"]));token=credential;
-  const result=await request({action:'open'});if(!result)return;
-  db=result;expires=db.exp*1000;timer=setTimeout(()=>clear(localized(["Sesi berakhir. Masuk kembali.", "Session expired. Sign in again.", "انتهت الجلسة. سجّل الدخول مجددًا."])),Math.max(1,expires-Date.now()));
-  $('user').textContent=db.email;$('desk').hidden=$('exit').hidden=false;$('gate').hidden=true;
-  mountReport();openOverview();
+async function login({credential,select_by}){
+  const button=select_by?.startsWith('btn');
+  if(!credential||(manualOnly&&!button))return;
+  if(!db){
+    clear(localized(['Memeriksa izin akun…','Checking access…','جارٍ التحقق من الصلاحيات…']))
+  }else savePlace();
+  const run=++authRun;
+  authController?.abort();authController=new AbortController();
+  try{
+    const res=await fetch(cfg.service+'/v1/review',{method:'POST',mode:'cors',cache:'no-store',
+      redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:authController.signal,
+      headers:{'Content-Type':'application/json',Authorization:'Bearer '+credential},body:JSON.stringify({action:'open'})});
+    if(run!==authRun)return;
+    if(res.status===403){
+      forget();clear(localized(['Akun ini tidak terdaftar sebagai pemeriksa. Pilih akun lain.','This account is not registered as a reviewer. Choose another account.','هذا الحساب غير مسجل للمراجعة. اختر حسابًا آخر.']));return
+    }
+    if(res.status===401){expire();return}
+    if(!res.ok)throw new Error('open');
+    const result=await res.json();
+    const until=Number(result.exp)*1000;
+    if(typeof result.email!=='string'||!result.email||!Number.isFinite(until)||until<=Date.now())throw new Error('session');
+    const id=await accountKey(result.email);
+    if(run!==authRun)return;
+    if(db&&result.email===db.email&&until<=expires)return;
+    if(db&&result.email!==db.email){
+      clear();write(positionKey,null);
+      if(!button){manualOnly=true;forget();return}
+    }
+    manualOnly=false;token=credential;expires=until;reviewer=id;
+    write(returnKey,{enabled:true});schedule();
+    // A same-account renewal must not reset the DOM or abort a pending lookup.
+    if(db){db.exp=result.exp;return}
+    db=result;
+    $('user').textContent=db.email;$('desk').hidden=$('exit').hidden=false;$('gate').hidden=true;
+    mountReport();openOverview();
+    const place=read(positionKey);
+    if(place&&place.reviewer!==reviewer)write(positionKey,null);
+    try{await resume(place)}catch{if(db===result)openOverview()}
+  }catch{
+    if(run!==authRun||db)return;
+    clear(localized(['Login gagal. Periksa koneksi dan coba lagi.','Could not sign in. Check your connection and try again.','تعذر تسجيل الدخول. تحقق من الاتصال وحاول مجددًا.']))
+  }
 }
 function start(){
   if(window.self!==window.top){$('notice').replaceChildren(localized(["Buka portal langsung di situs Glossa.", "Open the portal directly on the Glossa website.", "افتح البوابة مباشرةً على موقع Glossa."]));return}
@@ -206,8 +369,10 @@ function start(){
     $('notice').replaceChildren(localized(["Login pemeriksa belum dikonfigurasi.", "Reviewer sign-in is not configured.", "لم يتم إعداد تسجيل دخول المراجعين."]));return;
   }
   const script=el('script');script.src='https://accounts.google.com/gsi/client';script.async=true;
-  script.onload=()=>{google.accounts.id.initialize({client_id:cfg.client,callback:login,auto_select:false,ux_mode:'popup'});
-    googleReady=true;renderLogin()};
+  script.onload=()=>{google.accounts.id.initialize({client_id:cfg.client,callback:login,auto_select:true,ux_mode:'popup'});
+    googleReady=true;renderLogin();
+    $('renew-text').append(localized(['Sesi akan berakhir. Konfirmasi akun untuk melanjutkan.','Your session will expire soon. Confirm your account to continue.','ستنتهي الجلسة قريبًا. أكّد حسابك للمتابعة.']));
+    askGoogle()};
   script.onerror=()=>{$('notice').replaceChildren(localized(["Login Google belum dapat dimuat. Periksa koneksi dan muat ulang halaman.", "Google sign-in could not load. Check your connection and reload the page.", "تعذر تحميل تسجيل الدخول عبر Google. تحقق من الاتصال وأعد تحميل الصفحة."]))};
   document.head.append(script);
 }
@@ -229,10 +394,10 @@ function renderNav(){
     if(a.left<b.left||a.right>b.right)bar.scrollLeft+=a.left-b.left-(b.width-a.width)/2
   }
 }
-function openView(v,search='',filter='',section='f0_24'){
+function openView(v,search='',filter='',section='f0_24',saved=null){
   $('report-slot').hidden=true;$('browser-panel').hidden=false;
-  view=v;term=search;page=0;juz=0;kind=filter;key=section;selectedAyah=null;
-  renderNav();controls();populate();
+  view=v;term=search;page=saved?.page||0;juz=saved?.juz||0;kind=filter;key=section;selectedAyah=null;
+  renderNav();controls();return populate(saved);
 }
 function controls(){
   const form=el('form');const field=el('input');field.type='search';field.dir='auto';field.value=term;field.maxLength=90;
@@ -279,7 +444,7 @@ function showDialog(title,...body){
   d.append(box('between',heading(title),close),...body);d.onclose=()=>d.remove();$('desk').append(d);d.showModal()
 }
 function sources(){showDialog(localized(["Daftar rujukan", "References", "المراجع"]),box('stack',...db.links.map(r=>link(r.title,r.url))),sm(localized(["Tautan sumber mengikuti izin Google Drive. Akses pemeriksa tidak mengubah izin berkas.", "Source links use Google Drive permissions. Reviewer access does not change file permissions.", "تخضع روابط المصادر لأذونات Google Drive. لا تغيّر صلاحيات المراجع أذونات الملفات."])))}
-function pages(r){
+function pages(r,selected){
   const start=page*r.size,next=btn('›',()=>{page++;populate()}),prev=btn('‹',()=>{page--;populate()});
   prev.disabled=!page;next.disabled=start+r.size>=r.total;
   attribute(prev,'aria-label',localized(["Hasil sebelumnya", "Previous results", "النتائج السابقة"]));attribute(next,'aria-label',localized(["Hasil berikutnya", "Next results", "النتائج التالية"]));
@@ -287,7 +452,7 @@ function pages(r){
   const list=box('results');rail.replaceChildren(pager,list);
   function select(b){for(const e of list.children){e.classList.toggle('sel',e===b);e.setAttribute('aria-pressed',String(e===b))}}
   r.rows.forEach((row,index)=>{
-    const b=btn('',()=>{select(b);display(row,true)},'item',index===0);
+    const b=btn('',()=>{select(b);rowIndex=index;display(row,true)},'item',index===selected);
     if(view==='words')b.append(el('small','',localized(["{0} · Juz {1}", "{0} · Juz {1}", "{0} · الجزء {1}"],row.id,row.juz),row.pending?localized([" · Ditahan {0}", " · Withheld {0}", " · محجوب {0}"],row.pending):''),box('between',row.focus||'QAC INL',ar(row.word)));
     else if(view==='verses'||view==='tafsir')b.append(el('small','',row.ref+' · '+db.surahs[+row.ref.split(':')[0]-1][1]+' · ',localized(["Juz {0}", "Juz {0}", "الجزء {0}"],row.kind)),ar(row.summary,'clip'));
     else if(view==='gloss')b.append(sm(localized(["Istilah {0}", "Term {0}", "المصطلح {0}"],row.id)),row.term.split(' — ')[0]);
@@ -295,7 +460,8 @@ function pages(r){
     list.append(b)
   });
 }
-async function populate(){
+async function populate(saved=null){
+  selectedAyah=null;chosen=null;activeTab="";rowIndex=0;
   controller?.abort();generation++;msg.replaceChildren('');rail.replaceChildren();paper.replaceChildren();
   let r;
   if(view==='gloss'){
@@ -305,19 +471,22 @@ async function populate(){
   else if(['verses','tafsir'].includes(view))r=await request({action:'verses',q:term,juz,page});
   else r=await request({action:'browse',key:view==='audit'?key:view,q:term,kind,page});
   if(!r)return;
-  if(!r.total){paper.append(heading(localized(["Tidak ada hasil", "No results", "لا توجد نتائج"])),p(localized(["Ubah kata kunci atau pilih filter lain.", "Try another search or filter.", "جرّب بحثًا آخر أو غيّر عامل التصفية."])),btn(localized(["Hapus filter", "Clear filters", "إزالة عوامل التصفية"]),()=>openView(view,'','',key)));return}
-  pages(r);display(r.rows[0],false)
+  if(!r.rows.length&&page>0){page=0;return populate()}
+  if(!r.total||!r.rows.length){paper.append(heading(localized(["Tidak ada hasil", "No results", "لا توجد نتائج"])),p(localized(["Ubah kata kunci atau pilih filter lain.", "Try another search or filter.", "جرّب بحثًا آخر أو غيّر عامل التصفية."])),btn(localized(["Hapus filter", "Clear filters", "إزالة عوامل التصفية"]),()=>openView(view,'','',key)));return}
+  rowIndex=saved?.row<r.rows.length?saved.row:0;
+  pages(r,rowIndex);return display(r.rows[rowIndex],false,saved)
 }
 function gotoRef(ref){openView(view==='tafsir'?'tafsir':'verses',ref)}
 function refBtn(ref){return btn(ref,()=>gotoRef(ref))}
-async function display(row,scroll){
+async function display(row,scroll,saved=null){
   controller?.abort();generation++;msg.replaceChildren('');paper.replaceChildren();
   if(view==='gloss'){paper.append(...glossaryCard(row))}
   else if(['words','verses','tafsir'].includes(view)){
     const ref=row.ref||row.id.split(':').slice(0,2).join(':');
     const data=await request({action:'ayah',ref});if(!data)return;
     selectedAyah=data;chosen=row.id||data.words[0].id;
-    showAyah(view==='tafsir'?'books':'analysis')
+    if(saved?.chosen&&data.words.some(w=>w.id===saved.chosen))chosen=saved.chosen;
+    showAyah(saved?.tab||(view==='tafsir'?'books':'analysis'))
   }else{
     const data=await request({action:'detail',key:view==='audit'?key:view,n:row.n});if(!data)return;
     if(view==='themes'){
@@ -351,6 +520,7 @@ function label(name){
   return term?btn(name,()=>showDialog(localized(["Glosarium", "Glossary", "المصطلحات"]),...glossaryCard(term)),'label'):sub(name)
 }
 function showAyah(tab){
+  activeTab=tab;
   generation++;controller?.abort();msg.replaceChildren('');const d=selectedAyah;
   const s=db.surahs[+d.ref.split(':')[0]-1];
   const head=box('between',box('',box('over',localized(["Juz {0}", "Juz {0}", "الجزء {0}"],d.juz),' · ',s[4]),heading(s[1]+' '+d.ref)),box('row',d.previous?refBtn(d.previous):null,d.next?refBtn(d.next):null));
