@@ -1,5 +1,6 @@
 'use strict';
-(() => {
+try{document.documentElement.classList.toggle('night',localStorage.getItem('glossa-site-theme')==='dark')}catch{}
+document.addEventListener('DOMContentLoaded', () => {
 const $=id=>document.getElementById(id), cfg=window.GLOSSA_WEB;
 const el=(tag,cls,...items)=>{let e=document.createElement(tag);if(cls)e.className=cls;e.append(...items.filter(x=>x!==null&&x!==undefined));return e};
 const box=(cls,...x)=>el('div',cls,...x), p=t=>el('p','',t), sm=t=>el('small','',t), heading=t=>el('h2','',t), sub=t=>el('h3','',t);
@@ -16,11 +17,9 @@ const decisions={source:'Pemetaan sumber',parallel:'Konteks paralel',adjacent:'R
 const statuses={reference_checked:'Diperiksa dengan rujukan',rule_checked:'Diperiksa dengan kaidah',qac_initials:'Huruf pembuka · QAC INL'};
 const paper=$('paper'),rail=$('rail'),msg=$('message');
 let token='',db,expires=0,timer,controller,generation=0,view,juz,kind,term,page,key,selectedBook=60,level='Basic',chosen,selectedAyah;
-try{document.documentElement.classList.toggle('night',localStorage.getItem('glossa-site-theme')==='dark')}catch{}
-$('mode').onclick=()=>{let isDark=document.documentElement.classList.toggle('night');try{localStorage.setItem('glossa-site-theme',isDark?'dark':'light')}catch{}};
 function clear(message=''){
   token='';db=null;selectedAyah=null;selectedBook=60;level='Basic';term='';chosen=null;expires=0;clearTimeout(timer);controller?.abort();generation++;
-  for(const id of ['nav','controls','message','rail','paper','user'])$(id).replaceChildren();
+  for(const id of ['collections','controls','message','rail','paper','user'])$(id).replaceChildren();
   document.querySelectorAll('dialog').forEach(x=>x.remove());
   $('desk').hidden=$('exit').hidden=true;$('gate').hidden=false;$('notice').textContent=message;
 }
@@ -66,7 +65,7 @@ function start(){
   document.head.append(script);
 }
 function renderNav(){
-  $('nav').replaceChildren(...Object.keys(names).map(k=>btn(names[k],()=>openView(k),'',k===view)));
+  $('collections').replaceChildren(...Object.keys(names).map(k=>btn(names[k],()=>openView(k),'',k===view)));
 }
 function openView(v,search='',filter='',section='f0_24'){
   view=v;term=search;page=0;juz=0;kind=filter;key=section;selectedAyah=null;
@@ -92,7 +91,7 @@ function controls(){
   if(view==='words')form.append(options('Status',[['','Semua kata'],['pending','Usulan tertunda'],['alt','Alternatif i‘rab'],['ini','Huruf pembuka'],['lex','Contoh leksikal']],kind,setKind));
   if(view==='questions')form.append(options('Bahasa',[['','Semua bahasa'],['id','Indonesia'],['en','English'],['ar','العربية']],kind,setKind));
   if(view==='themes')form.append(options('Tema',[['','Semua tema'],...db.topics.map(t=>[t[0],t[0]])],kind,setKind));
-  const submit=el('button','primary','Cari');submit.type='submit';
+  const submit=el('button','review-submit','Cari');submit.type='submit';
   form.append(field,submit,btn('Reset',()=>openView(view,'','',key)));
   form.onsubmit=event=>{event.preventDefault();refresh()};
   const stat=db.stats, stats=box('numbers');
@@ -114,7 +113,7 @@ function controls(){
 }
 function showDialog(title,...body){
   const d=el('dialog');const close=btn('Tutup',()=>d.close());
-  d.append(box('between',heading(title),close),...body);d.onclose=()=>d.remove();document.body.append(d);d.showModal()
+  d.append(box('between',heading(title),close),...body);d.onclose=()=>d.remove();$('desk').append(d);d.showModal()
 }
 function sources(){showDialog('Daftar rujukan',box('stack',...db.links.map(r=>link(r.title,r.url))),sm('Tautan sumber mengikuti izin Google Drive. Akses pemeriksa tidak mengubah izin berkas.'))}
 function pages(r){
@@ -192,7 +191,7 @@ function showAyah(tab){
   generation++;controller?.abort();msg.textContent='';const d=selectedAyah;
   const s=db.surahs[+d.ref.split(':')[0]-1];
   const head=box('between',box('',box('over','Juz '+d.juz+' · '+s[4]),heading(s[1]+' '+d.ref)),box('row',d.previous?refBtn(d.previous):null,d.next?refBtn(d.next):null));
-  const nav=box('modes');
+  const nav=box('review-modes');
   for(const [k,n] of [['analysis','Kata · '+d.words.length],['books','Tafsir · '+db.books.length],['themes','Tema · '+d.themes.length],['qa','Evaluasi · '+d.questions.length]]){
     nav.append(btn(n,()=>showAyah(k),'',tab===k))
   }
@@ -218,7 +217,7 @@ function wordCard(body,w){
   body.append(card);
   if(w.initials){card.append(sub(w.initials.name),p(w.evidence))}
   else{
-    card.append(box('modes',...['Basic','Skilled','Proficient'].map(l=>btn(l,()=>{level=l;showAyah('analysis')},'',level===l))),label(w.primary_label),p(w.primary_evidence));
+    card.append(box('review-modes',...['Basic','Skilled','Proficient'].map(l=>btn(l,()=>{level=l;showAyah('analysis')},'',level===l))),label(w.primary_label),p(w.primary_evidence));
     if(level!=='Basic'){
       const extra=w.skilled_labels.filter(l=>l!==w.primary_label);
       if(extra.length)card.append(box('row',...extra.map(label)));
@@ -262,4 +261,4 @@ async function tafsir(body,d){
   }
 }
 start();
-})();
+}, {once:true});
