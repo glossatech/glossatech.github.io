@@ -7,8 +7,6 @@
 .corpus .account{justify-content:flex-end;padding-top:12px}
 .corpus .welcome small svg{width:14px;height:16px}
 .corpus .review-modes,.corpus nav{gap:24px}
-.corpus summary::before{content:"▸ ";font-size:.8em}
-.corpus details[open]>summary::before{content:"▾ "}
 @media(max-width:820px){.corpus .review-modes,.corpus nav{gap:19px}}
 :where(.corpus) h1,:where(.corpus) h2,:where(.corpus) h3,:where(.corpus) p{margin:0}
 :where(.corpus) h1,:where(.corpus) h2{font:400 clamp(28px,3vw,40px)/1.16 var(--serif);letter-spacing:-.035em}
@@ -83,9 +81,6 @@
 :where(.corpus) .authors button{text-align:start}
 :where(.corpus) .authors small{font-size:12px;display:block}
 :where(.corpus) #desk .hint{font-size:14px;color:var(--muted);margin:0 0 15px}
-:where(.corpus) #desk .numbers{display:flex;flex-wrap:wrap;gap:5px 18px;margin:8px 0 14px}
-:where(.corpus) .numbers button{border:0;background:none;padding:2px;color:var(--muted)}
-:where(.corpus) .numbers strong{color:var(--red);padding-inline-end:4px}
 :where(.corpus) dialog{background:var(--panel);color:var(--ink);width:min(94vw,630px);border:1px solid var(--line);padding:26px;border-radius:15px;max-height:88vh}
 :where(.corpus) dialog::backdrop{background:#180f1077}
 :where(.corpus) dialog .between{margin-bottom:20px}
@@ -126,7 +121,6 @@
 :where(.corpus) .original{padding-top:13px;border-top:1px solid var(--line)}
 
 html[dir=rtl] .corpus :is(.over,small,h1,h2){letter-spacing:normal;text-transform:none}
-html[dir=rtl] .corpus .pages button{transform:scaleX(-1)}
 .corpus .welcome small{letter-spacing:normal;text-transform:none}
 .corpus .welcome small svg{flex-shrink:0}
 
@@ -147,8 +141,8 @@ html[dir=rtl] .corpus .pages button{transform:scaleX(-1)}
 .corpus .report-heading a{display:inline-flex;align-items:center;gap:4px}
 .corpus .report-heading svg{width:16px;height:16px}
 .corpus .study{display:grid;grid-template-columns:minmax(0,40%) minmax(0,60%);border-radius:20px;border:1px solid var(--line);background:var(--panel);overflow:hidden;box-shadow:0 8px 26px #44251608;--inset:clamp(24px,3vw,42px)}
-.corpus .scope{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#521c28,#812536);color:#fffaf1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:var(--inset)}
-.night .corpus .scope{background:linear-gradient(130deg,#391921,#62232e)}
+.corpus .scope{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(135deg,#21000866,transparent) #812536;color:#fffaf1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:var(--inset)}
+.night .corpus .scope{background-color:#62232e}
 .corpus .seal{position:absolute;z-index:-1;width:72%;height:auto;inset-inline-end:-29%;bottom:-45%;stroke-width:1.2;color:#f5ce9645}
 .corpus .scope .over{color:#f6d2ad;letter-spacing:.1em;font-size:11px}
 .corpus #evaluation h3{font:400 clamp(25px,2.2vw,32px)/1.2 var(--serif);letter-spacing:-.03em}
@@ -169,8 +163,6 @@ html[dir=rtl] .corpus .pages button{transform:scaleX(-1)}
 .corpus #measures small{display:block;font:13px/1.5 Arial,sans-serif;letter-spacing:normal;text-transform:none}
 .corpus #cases{position:relative;z-index:1;justify-self:end;align-self:start;grid-row:2;grid-column:2;margin:14px var(--inset);border-radius:26px;font-weight:600;padding:11px 20px;background:var(--red);color:var(--paper);border:none}
 .corpus #cases:hover{filter:brightness(1.09)}
-.corpus #cases::after{content:' →'}
-html[dir=rtl] .corpus #cases::after{content:' ←'}
 .corpus #evaluation .method{grid-column:1/-1;grid-row:2;padding:24px var(--inset);border-top:1px solid var(--line)}
 .corpus #evaluation .method summary{width:fit-content;max-width:60%}
 .corpus #evaluation .method p:first-of-type{margin-top:28px}
@@ -181,8 +173,6 @@ html[dir=rtl] .corpus #cases::after{content:' ←'}
 .corpus .reports details{border:none;padding:0}
 .corpus .figure{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;font-size:15px;margin-top:16px}
 .corpus .figure bdi{font:400 42px/1.15 var(--serif);letter-spacing:-.045em;color:var(--red)}
-.corpus #desk #controls .numbers{gap:10px 24px;margin:0 0 20px}
-.corpus #desk .numbers button{font-size:14px}
 .corpus #browser-panel{padding-top:4px}
 html[dir=rtl] .corpus #evaluation :is(h3,.over){letter-spacing:normal}
 @media(max-width:1000px){
@@ -217,3 +207,103 @@ html[dir=rtl] .corpus #evaluation :is(h3,.over){letter-spacing:normal}
 .corpus .baseline h3{margin-top:20px;font-size:16px}
 .corpus .baseline p{overflow-wrap:anywhere;line-height:1.7}
 .corpus .baseline details{margin-top:16px;padding-bottom:0}
+
+/* Collection index and reading surface */
+.corpus #desk small{font:400 14px/1.55 Arial,sans-serif;letter-spacing:normal;text-transform:none}
+.corpus #desk .item small{font-size:13px}
+.corpus #desk summary{list-style:none;cursor:pointer;text-decoration:underline;text-decoration-color:var(--divider);text-underline-offset:4px}
+.corpus #desk summary:hover,.corpus #desk details[open]>summary{text-decoration-color:currentColor}
+.corpus .coverage{margin-top:38px;padding-top:28px;border-top:1px solid var(--line)}
+.corpus .coverage h2{font-size:clamp(28px,2.7vw,38px)}
+.corpus .coverage h3{font:400 clamp(22px,2vw,28px)/1.3 var(--serif);letter-spacing:-.025em;margin-bottom:10px}
+.corpus button.quiet{color:var(--red);background:none;border:0;padding:8px 0;font-weight:600}
+.corpus button.quiet:hover{text-decoration:underline;text-underline-offset:4px}
+.corpus :is(.metrics,.juz-stats){display:grid;grid-template-columns:repeat(6,minmax(0,1fr));background:var(--line);gap:1px;border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-block:22px 30px}
+.corpus .metrics button{padding:0;text-align:start;border:none;border-radius:0}
+.corpus .metric{background:var(--panel);height:100%;padding:20px 16px;color:var(--muted);font-size:14px}
+.corpus .metrics button:is(:hover,:focus-visible) .metric{background:var(--highlight);color:var(--ink)}
+.corpus .metric strong{display:block;font:400 clamp(28px,2.6vw,38px)/1.15 var(--serif);letter-spacing:-.03em;margin-bottom:6px;color:var(--red)}
+.corpus .juz-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.corpus .directories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6%;margin:20px 0 28px}
+.corpus .record-link,.corpus .topic-chart button{display:block;width:100%;text-align:start;border:0;border-radius:0;border-bottom:1px solid var(--line);background:none;padding:12px 4px;font-size:15px}
+.corpus .record-link:hover,.corpus .topic-chart button:hover{background:var(--highlight)}
+.corpus .record-link bdi,.corpus .topic-bar bdi{color:var(--red);font-variant-numeric:tabular-nums;font-weight:600}
+.corpus .coverage details{padding-block:18px}
+.corpus .coverage summary{font-size:16px}
+.corpus .parts,.corpus .book-grid,.corpus .routes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.corpus .book-grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:20px}
+.corpus .routes{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 6%}
+.corpus .routes .between{border-bottom:1px solid var(--line);padding:10px 0;font-size:15px}
+.corpus .topic-bar{display:grid;grid-template-columns:30% 1fr 12%;align-items:center;gap:10px}
+.corpus .topic-bar .track{margin:0}
+.corpus .topic-bar bdi{text-align:end}
+.corpus #desk .mobile-collection{display:none}
+.corpus #controls form{padding:14px;background:var(--soft);border-radius:16px}
+.corpus #controls select,.corpus #controls input,.corpus .mobile-collection{background:var(--panel);font-size:15px;min-height:44px}
+.corpus #controls form button{min-height:44px;padding-inline:18px}
+.corpus #controls .info{margin-top:8px}
+.corpus #message:empty{display:none}
+.corpus #desk .pages{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:7px;padding:12px}
+.corpus #desk .pages small{grid-column:1/-1;grid-row:1;text-align:center;color:var(--ink);font-variant-numeric:tabular-nums}
+.corpus #desk .pages button{font-size:14px;min-height:38px;padding:6px}
+.corpus #paper p{line-height:1.7}
+.corpus #paper h2{font-size:clamp(25px,2.3vw,34px)}
+.corpus #paper .review-modes{gap:18px}
+.corpus #paper .review-modes button{font-size:15px}
+.corpus #paper .words button small{font-size:12px}
+.corpus #paper .authors button{font-weight:600;padding:12px 8px}
+.corpus #paper .authors small{font-size:13px}
+.corpus #paper .card .row{margin-bottom:12px}
+.corpus #paper .callout{border-radius:0 12px 12px 0}
+.corpus #paper dt,.corpus #paper dd{padding-inline:4px 10px}
+.corpus #paper dd{font-size:15px}
+.corpus #rail .item strong{font-size:16px}
+.corpus #rail .item.sel{box-shadow:none;border-inline-start:3px solid var(--red)}
+.corpus #rail .results{max-height:calc(100svh - 140px)}
+.corpus #desk .stack>a{padding:10px 0;border-bottom:1px solid var(--line)}
+.corpus #desk dialog{margin:auto}
+.corpus #layout:has(#rail:empty) #paper{grid-column:1/-1}
+@media(max-width:1050px){
+  .corpus .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .corpus #desk #collections{display:block;border:0;padding-top:12px;overflow:visible}
+  .corpus #desk #collections button{display:none}
+  .corpus #desk #collections .mobile-collection{display:block;width:100%;color:var(--red);font-weight:600;font-size:16px}
+}
+@media(max-width:820px){
+  .corpus #rail .results{max-height:220px}
+  .corpus #controls form select{flex:1 1 150px;max-width:100%}
+  .corpus #desk .pages{grid-template-columns:auto 1fr auto}
+  .corpus #desk .pages small{grid-column:2}
+  .corpus .parts{grid-template-columns:repeat(5,minmax(0,1fr))}
+}
+@media(max-width:620px){
+  .corpus .directories,.corpus .routes{grid-template-columns:1fr;gap:16px}
+  .corpus .routes{gap:0}
+  .corpus .metric{padding:14px 12px}
+  .corpus .metrics,.corpus .book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .corpus .parts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .corpus #controls form{padding:10px;gap:8px}
+  .corpus #controls form select,.corpus #controls form input{width:100%;min-width:100%;font-size:16px}
+  .corpus #controls form button{flex:1}
+  .corpus #paper .review-modes{gap:14px;flex-wrap:wrap;justify-content:start}
+  .corpus #paper .review-modes button{font-size:14px;padding-block:9px}
+  .corpus #paper .words button{font-size:23px}
+  .corpus .coverage .between{gap:4px 10px}
+  .corpus .topic-bar{grid-template-columns:42% 1fr 12%}
+}
+
+/* Match the site switch without animating layout or delaying inherited text. */
+@media screen and (prefers-reduced-motion:no-preference){
+  .corpus :where(#rail,#paper,.study,.scope,.track,.track span,.reports article,
+    #renew,.metrics,.juz-stats,.callout,.card,.pages,dialog,form,nav,.coverage,
+    .review-modes,details,.words,dl,dt,dd,.label,.between){
+    transition:background-color var(--theme-fade),border-color var(--theme-fade)
+  }
+  .corpus :where(button,select,input,a,summary,.metric,.metric strong,
+    .record-link bdi,.topic-bar bdi,.measure strong,.measure bdi,.figure bdi,
+    .score,.reports svg,.art svg,.over,em,.muted,.hint,#user,#notice,.warn h3,dt,.label){
+    transition:color var(--theme-fade),background-color var(--theme-fade),
+      border-color var(--theme-fade),box-shadow var(--theme-fade),text-decoration-color var(--theme-fade)
+  }
+  .corpus p:not(.welcome p,#evaluation p,.hint){transition:none}
+}

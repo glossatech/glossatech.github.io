@@ -87,9 +87,9 @@ const box=(cls,...x)=>el('div',cls,...x), p=t=>el('p','',t), sm=t=>el('small',''
 const num=n=>Number(n).toLocaleString(lang), fmt=x=>typeof x==='object'&&x?Object.entries(x).map(([k,v])=>k+' · '+v).join('   '):String(x??'—');
 const ar=(txt,cls='')=>{const e=el('div','ar '+cls,txt);e.lang='ar';e.dir='rtl';return e};
 const btn=(t,fn,cls='',selected)=>{const e=el('button',cls+(selected?' sel':''),t);e.type='button';e.onclick=fn;if(selected!==undefined)e.setAttribute('aria-pressed',String(selected));return e};
-const link=(name,u)=>{if(!/^https:\/\/(?:quranenc\.com|corpus\.quran\.com|tafsir\.app|tanzil\.net|docs\.google\.com|drive\.google\.com)\//.test(u||''))return sm(name);const a=el('a','',name,' ↗');a.href=u;a.target='_blank';a.rel='noreferrer noopener';return a};
+const link=(name,u)=>{if(!/^https:\/\/(?:quranenc\.com|corpus\.quran\.com|tafsir\.app|tanzil\.net|docs\.google\.com|drive\.google\.com)\//.test(u||''))return sm(name);const a=el('a','',name);a.href=u;a.target='_blank';a.rel='noreferrer noopener';return a};
 const details=(title,...info)=>el('details','',el('summary','',title),...info);
-const dataList=items=>{let dl=el('dl');for(const [k,v] of Array.isArray(items)?items:Object.entries(items)){if(v==null||v==='')continue;const dd=el('dd','',fmt(v));dd.dir='auto';dl.append(el('dt','',k),dd)}return dl};
+const dataList=items=>{let dl=el('dl');for(const [k,v] of Array.isArray(items)?items:Object.entries(items)){if(v==null||v==='')continue;const dd=el('dd','',fmt(v));dd.dir='auto';dl.append(el('dt','',typeof k==='string'?k.replaceAll('_',' ').replaceAll('↗','').trim():k),dd)}return dl};
 const options=(label,pairs,now,cb)=>{const s=el('select');attribute(s,'aria-label',label);let group=s;for(let [k,name] of pairs){if(k===null){group=el('optgroup');group.label=name;s.append(group)}else{const option=el('option','',name);option.value=k;group.append(option)}}s.value=String(now);s.onchange=()=>cb(s.value);return s};
 const norm=x=>String(x||'').normalize('NFD').toLowerCase().replace(/[\p{M}‘’'ʿـ]/gu,'').replace(/ٱ/g,'ا').replace(/ى/g,'ي');
 const names=()=>({verses:localized(["Ayat", "Verses", "الآيات"]),words:localized(["Gramatika", "Grammar", "القواعد"]),tafsir:localized(["Tafsir", "Tafsir", "التفسير"]),gloss:localized(["Glosarium", "Glossary", "المصطلحات"]),themes:localized(["Tema", "Themes", "الموضوعات"]),questions:localized(["Evaluasi", "Evaluation", "التقييم"]),audit:localized(["Audit & sumber", "Audit & sources", "التدقيق والمصادر"])});
@@ -130,6 +130,93 @@ const measures=[
   [['Memenuhi kriteria penilaian','Met the review criteria','استوفت معايير المراجعة'],168,51],
   [['Memenuhi kriteria dan mengutip tafsir','Met the criteria and cited tafsir','استوفت المعايير واستشهدت بالتفسير'],157,46]
 ];
+// All figures below come from the authenticated snapshot, never a public data bundle.
+const uiText=(id,en,ar)=>localized([id,en,ar]);
+const countText=n=>localized(['{0}','{0}','{0}'],()=>num(n));
+const groupNames={
+  'Knowledge Base':['Basis pengetahuan','Knowledge base','قاعدة المعرفة'],
+  'Evaluasi':['Evaluasi','Evaluation','التقييم'],
+  'Audit gramatika':['Audit gramatika','Grammar audit','تدقيق القواعد'],
+  'Registry · 27 Des':['Registri · 27 Des','Registry · 27 Dec','السجل · 27 ديسمبر'],
+  'Audit awal · 25 Des':['Audit awal · 25 Des','Initial audit · 25 Dec','التدقيق الأولي · 25 ديسمبر']
+};
+const groupTitle=g=>groupNames[g]?localized(groupNames[g]):document.createTextNode(g);
+const snapshotDate=()=>new Date(db.stats.date+'T00:00:00Z').toLocaleDateString(lang,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+function visit(...args){
+  openView(...args);
+  $('collections').scrollIntoView({block:'start'});
+  $('collections').querySelector('.sel')?.focus({preventScroll:true})
+}
+function coverage(){
+  const st=db.stats, books=db.books, topics=db.topics||[], sections=db.sections||[];
+  const area=el('section','coverage');
+  const audit=k=>visit('audit','','',k);
+  const jump=(name,n,fn)=>btn(box('metric',el('strong','',countText(n)),el('span','',name)),fn);
+  area.append(box('between',heading(uiText('Cakupan korpus','Corpus coverage','نطاق المدوّنة')),
+    btn(uiText('Sumber Google Drive','Google Drive sources','مصادر Google Drive'),sources,'quiet')),
+    sm(localized(['Salinan {0} · Hanya baca','Read-only snapshot · {0}','نسخة للقراءة فقط · {0}'],snapshotDate)));
+  const labels=names();
+  area.append(box('metrics',
+    jump(labels.verses,st.ayahs,()=>visit('verses')),
+    jump(uiText('Kata','Words','الكلمات'),st.words,()=>visit('words')),
+    jump(uiText('Kitab tafsir','Tafsir works','كتب التفسير'),books.length,()=>visit('tafsir')),
+    jump(uiText('Istilah','Glossary terms','المصطلحات'),st.terms,()=>visit('gloss')),
+    jump(uiText('Bacaan tematik','Thematic readings','القراءات الموضوعية'),st.readings,()=>visit('themes')),
+    jump(uiText('Skenario','Scenarios','السيناريوهات'),st.scenarios,()=>{
+      $('report-slot').querySelector('.sample button').click();visit('questions')
+    })));
+  const line=(text,n,fn)=>btn(box('between',el('span','',text),el('bdi','',countText(n))),fn,'record-link');
+  const grammar=box('directory',sub(uiText('Tinjauan gramatika','Grammar review','مراجعة القواعد')),
+    line(uiText('Kata dengan usulan tertunda','Words with pending proposals','كلمات ذات مقترحات معلقة'),st.flagged,()=>visit('words','','pending')),
+    line(uiText('Usulan tertunda','Pending proposals','مقترحات معلقة'),st.pending,()=>audit('g04')),
+    line(uiText('Alternatif i‘rab','Alternative analyses','أوجه إعراب أخرى'),st.alternatives,()=>visit('words','','alt')),
+    line(uiText('Contoh leksikal','Lexical examples','أمثلة لغوية'),st.lexical,()=>visit('words','','lex')),
+    line(uiText('Huruf pembuka','Initial letters','الحروف المقطعة'),st.initials,()=>visit('words','','ini')));
+  const directory=box('directory',sub(uiText('Tabel audit dan sumber','Audit and source tables','جداول التدقيق والمصادر')));
+  for(const group of new Set(sections.map(s=>s.group))){
+    const items=sections.filter(s=>s.group===group);
+    directory.append(line(groupTitle(group),items.length,()=>audit(items[0].key)))
+  }
+  area.append(box('directories',grammar,directory));
+  const parts=box('parts');
+  for(let i=1;i<=st.juz;i++){
+    parts.append(btn(localized(['Juz {0}','Juz {0}','الجزء {0}'],i),()=>visit('audit','','','g01',{page:Math.floor((i-1)/20),row:(i-1)%20})))
+  }
+  area.append(details(uiText('Cakupan per juz','Coverage by juz','التغطية حسب الجزء'),parts));
+  const list=box('book-grid');
+  for(const book of books)list.append(btn(book.title,()=>{selectedBook=book.id;visit('tafsir')}));
+  const routes=box('routes');
+  for(const [k,n] of Object.entries(db.dist||{}).sort((a,b)=>b[1]-a[1])){
+    routes.append(box('between',decisions()[k]||k,el('bdi','',countText(n))))
+  }
+  area.append(details(uiText('Tafsir dan pemetaan sumber','Tafsir and source mapping','التفسير وربط المصادر'),
+    list,sub(uiText('Pasangan ayat dan kitab','Verse and commentary pairs','أزواج الآيات والتفاسير')),routes,
+    btn(uiText('Kebijakan sumber','Source governance','ضوابط المصادر'),()=>audit('f0_24'),'quiet')));
+  const chart=box('topic-chart'),max=Math.max(1,...topics.map(t=>+t[3]));
+  for(const t of topics){
+    const meter=box('track',el('span'));meter.firstChild.style.width=(100*Number(t[3])/max)+'%';
+    chart.append(btn(box('topic-bar',el('span','',t[0]),meter,el('bdi','',countText(t[3]))),()=>visit('themes','',t[0])))
+  }
+  area.append(details(uiText('Bacaan per tema','Readings by theme','القراءات حسب الموضوع'),
+    sm(localized(['{0} penempatan pada {1} ayat unik','{0} placements across {1} distinct verses','{0} موضع ضمن {1} آية مختلفة'],()=>num(st.placements),()=>num(st.theme_verses))),chart));
+  $('report-slot').append(area)
+}
+function juzOverview(data){
+  const record=Object.fromEntries(data),j=Number(record.juz);
+  const button=(label,v,k='')=>btn(label,()=>visit(v,'',k,'f0_24',{juz:j}));
+  paper.append(heading(localized(['Juz {0}','Juz {0}','الجزء {0}'],j)),
+    box('juz-stats',...[
+      [record.words,uiText('Kata','Words','الكلمات')],
+      [record.active_labels,uiText('Label aktif','Active labels','التصنيفات المعتمدة')],
+      [record.pending_words,uiText('Kata tertunda','Words pending review','كلمات قيد المراجعة')],
+      [record.pending,uiText('Usulan tertunda','Pending proposals','مقترحات معلقة')]
+    ].map(([n,label])=>box('metric',el('strong','',countText(n)),label))),
+    box('row',button(names().verses,'verses'),button(names().words,'words'),button(names().tafsir,'tafsir'),
+      +record.pending_words?button(uiText('Periksa usulan','Review pending words','مراجعة الكلمات المعلقة'),'words','pending'):null),
+    p(uiText('Buka ayat untuk melihat tautan Google Docs dan JSONL juz ini.','Open a verse for this juz’s Google Docs and JSONL links.','افتح آية للوصول إلى روابط Google Docs وJSONL لهذا الجزء.')),
+    details(uiText('Data audit lengkap','Full audit record','سجل التدقيق الكامل'),dataList(data)))
+}
+
 function mountReport(){
   $('report-slot').replaceChildren($('report-template').content.cloneNode(true));
   for(const e of $('report-slot').querySelectorAll('[data-copy]'))e.append(localized(copy[e.dataset.copy]));
@@ -152,6 +239,7 @@ function mountReport(){
   }
   sampleButtons.forEach((b,i)=>b.onclick=()=>showMeasures(i));
   showMeasures(0);
+  coverage();
 
   $('cases').onclick=()=>{
     openView('questions');
@@ -390,6 +478,10 @@ function renderNav(){
     }else openView(k)
   },'',inCollection&&k===view)));
   const active=$('collections').querySelector('.sel');
+  const mobile=options(uiText('Koleksi','Collection','المجموعة'),[['overview',localized(copy.overview)],...Object.entries(names())],inCollection?view:'overview',
+    k=>k==='overview'?openOverview():openView(k));
+  mobile.className='mobile-collection';
+  $('collections').append(mobile);
   const bar=$('collections');
   if(active&&bar.scrollWidth>bar.clientWidth){
     const a=active.getBoundingClientRect(),b=bar.getBoundingClientRect();
@@ -411,7 +503,10 @@ function controls(){
     populate()};
   const setKind=x=>{kind=x;refresh()};
   if(view==='audit'){
-    let list=[],prev='';for(const s of db.sections){if(s.group!==prev){prev=s.group;list.push([null,s.group])}list.push([s.key,s.title+' ('+s.total+')'])}
+    const current=db.sections.find(s=>s.key===key);
+    const groups=[...new Set(db.sections.map(s=>s.group))];
+    form.append(options(uiText('Kelompok tabel','Table group','مجموعة الجداول'),groups.map(g=>[g,groupTitle(g)]),current.group,g=>openView('audit','','',db.sections.find(s=>s.group===g).key)));
+    const list=db.sections.filter(s=>s.group===current.group).map(s=>[s.key,s.title+' ('+s.total+')']);
     form.append(options(localized(["Pilih tabel", "Select table", "اختر الجدول"]),list,key,x=>openView('audit','','',x)));
   }
   if(['verses','words','tafsir'].includes(view)){
@@ -431,16 +526,14 @@ function controls(){
   const submit=el('button','review-submit',localized(["Cari", "Search", "بحث"]));submit.type='submit';
   form.append(field,submit,btn(localized(["Reset", "Reset", "إعادة ضبط"]),()=>openView(view,'','',key)));
   form.onsubmit=event=>{event.preventDefault();refresh()};
-  const stat=db.stats, stats=box('numbers');
+  const stat=db.stats;
   const date=()=>new Date(stat.date+'T00:00:00Z').toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-  for(const [k,n,t,filter]of [['verses',stat.ayahs,localized(["ayat", "verses", "آيات"])],['words',stat.words,localized(["kata", "words", "كلمات"])],['tafsir',db.books.length,localized(["tafsir", "tafsirs", "تفاسير"])],['gloss',stat.terms,localized(["istilah", "terms", "مصطلحات"])],['words',stat.flagged,localized(["kata tertunda", "words pending review", "كلمات قيد المراجعة"]),'pending'],['words',stat.alternatives,localized(["alternatif", "alternatives", "أوجه أخرى"]),'alt']]){
-    const b=btn('',()=>openView(k,'',filter));b.append(el('strong','',localized(['{0}','{0}','{0}'],()=>num(n))),t);stats.append(b)
-  }
   const info=box('between info',sm(localized(["Salinan {0} · Hanya baca", "Snapshot from {0} · Read only", "نسخة بتاريخ {0} · للقراءة فقط"],date)),btn(localized(["Daftar rujukan", "References", "المراجع"]),sources));
-  $('controls').replaceChildren(stats,form,info);
+  $('controls').replaceChildren(form,info);
   if(view==='audit'){
     let s=db.sections.find(r=>r.key===key);
-    const l=box('row',sm(s.group+' · '+s.title),s.url?link(localized(["Buka sumber", "Open source", "فتح المصدر"]),s.url):null);
+    const report=!s.url && /^g0[1-9]$/.test(s.key) && db.links.find(r=>r.title==='Audit linguistik');
+    const l=box('row',el('small','',groupTitle(s.group),' · ',s.title),report?link(uiText('Laporan audit','Audit report','تقرير التدقيق'),report.url):s.url?link(localized(["Buka sumber", "Open source", "فتح المصدر"]),s.url):null);
     l.style.marginTop='12px';$('controls').append(l);
     $('controls').append(sm(localized(["Dokumen historis mengikuti tanggal audit masing-masing. Gunakan Gramatika dan Glosarium untuk versi {0}.", "Historical documents reflect their audit dates. See Grammar and Glossary for the {0} version.", "تعكس الوثائق السابقة تواريخ تدقيقها. راجع القواعد والمصطلحات لنسخة {0}."],date)));
   }
@@ -459,7 +552,7 @@ function showDialog(title,...body){
 }
 function sources(){showDialog(localized(["Daftar rujukan", "References", "المراجع"]),box('stack',...db.links.map(r=>link(r.title,r.url))),sm(localized(["Tautan sumber mengikuti izin Google Drive. Akses pemeriksa tidak mengubah izin berkas.", "Source links use Google Drive permissions. Reviewer access does not change file permissions.", "تخضع روابط المصادر لأذونات Google Drive. لا تغيّر صلاحيات المراجع أذونات الملفات."])))}
 function pages(r,selected){
-  const start=page*r.size,next=btn('›',()=>{page++;populate()}),prev=btn('‹',()=>{page--;populate()});
+  const start=page*r.size,next=btn(uiText('Lanjut','Next','التالي'),()=>{page++;populate()}),prev=btn(uiText('Kembali','Previous','السابق'),()=>{page--;populate()});
   prev.disabled=!page;next.disabled=start+r.size>=r.total;
   attribute(prev,'aria-label',localized(["Hasil sebelumnya", "Previous results", "النتائج السابقة"]));attribute(next,'aria-label',localized(["Hasil berikutnya", "Next results", "النتائج التالية"]));
   const pager=box('pages',prev,sm(localized(["{0}–{1} dari {2}", "{0}–{1} of {2}", "{0}–{1} من {2}"],()=>num(start+1),()=>num(start+r.rows.length),()=>num(r.total))),next);
@@ -470,6 +563,10 @@ function pages(r,selected){
     if(view==='words')b.append(el('small','',localized(["{0} · Juz {1}", "{0} · Juz {1}", "{0} · الجزء {1}"],row.id,row.juz),row.pending?localized([" · Ditahan {0}", " · Withheld {0}", " · محجوب {0}"],row.pending):''),box('between',row.focus||'QAC INL',ar(row.word)));
     else if(view==='verses'||view==='tafsir')b.append(el('small','',row.ref+' · '+db.surahs[+row.ref.split(':')[0]-1][1]+' · ',localized(["Juz {0}", "Juz {0}", "الجزء {0}"],row.kind)),ar(row.summary,'clip'));
     else if(view==='gloss')b.append(sm(localized(["Istilah {0}", "Term {0}", "المصطلح {0}"],row.id)),row.term.split(' — ')[0]);
+    else if(view==='audit'&&key==='g01'){
+      const [j,n]=row.summary.split(' · ');
+      b.append(el('strong','',localized(['Juz {0}','Juz {0}','الجزء {0}'],j)),sm(localized(['{0} kata','{0} words','{0} كلمة'],()=>num(n))))
+    }
     else{b.append(sm([row.kind,row.ref,'#'+row.n].filter(Boolean).join(' · ')));const x=box('clip',row.summary);x.dir='auto';b.append(x)}
     list.append(b)
   });
@@ -489,7 +586,10 @@ async function populate(saved=null){
   if(!r.rows.length&&page>0){page=0;return populate()}
   if(!r.total||!r.rows.length){paper.append(heading(localized(["Tidak ada hasil", "No results", "لا توجد نتائج"])),p(localized(["Ubah kata kunci atau pilih filter lain.", "Try another search or filter.", "جرّب بحثًا آخر أو غيّر عامل التصفية."])),btn(localized(["Hapus filter", "Clear filters", "إزالة عوامل التصفية"]),()=>openView(view,'','',key)));return}
   rowIndex=saved?.row<r.rows.length?saved.row:0;
-  pages(r,rowIndex);return display(r.rows[rowIndex],false,saved)
+  pages(r,rowIndex);
+  const selected=rail.querySelector('.item.sel');
+  if(selected&&rowIndex)selected.parentElement.scrollTop=selected.offsetTop-selected.parentElement.offsetTop;
+  return display(r.rows[rowIndex],false,saved)
 }
 function gotoRef(ref){openView(view==='tafsir'?'tafsir':'verses',ref)}
 function refBtn(ref){return btn(ref,()=>gotoRef(ref))}
@@ -508,6 +608,7 @@ async function display(row,scroll,saved=null){
       const theme=db.topics.find(t=>t[0]===data.topic);
       paper.append(box('over',data.topic+' · '+data.sub),heading(data.passage),p(data.summary),box('row',...data.refs.map(refBtn)),box('card',sub(data.topic),p(theme[1]),sm(localized(["{0} bacaan · {1} penempatan ayat", "{0} readings · {1} verse placements", "{0} قراءة · {1} موضع للآيات"],theme[3],theme[4]))));
     }else if(view==='questions')questionCard(paper,data);
+    else if(key==='g01')juzOverview(data);
     else{
       paper.append(box('over',localized(["Catatan {0}", "Record {0}", "السجل {0}"],row.n)),heading(db.sections.find(x=>x.key===key).title));
       if(row.ref)paper.append(refBtn(row.ref));
@@ -653,7 +754,7 @@ async function tafsir(body,d){
     let b=btn(w.title,()=>{selectedBook=w.id;showAyah('books')},'',selectedBook===w.id);
     b.append(sm(decisions()[d.decisions[w.id]]));grid.append(b);
   }
-  const w=db.books.find(v=>v.id===selectedBook);
+  const w=db.books.find(v=>v.id===selectedBook)||db.books[0];
   body.append(grid,box('over',localized(["Pemeriksaan internal · {0}", "Internal review · {0}", "مراجعة داخلية · {0}"],w.decision)),heading(w.title),sm(w.edition),details(localized(["Edisi dan ketentuan penggunaan", "Edition and terms of use", "الطبعة وشروط الاستخدام"]),dataList(w.governance)));
   const result=await request({action:'tafsir',ref:d.ref,book:w.id});
   if(!result||!body.isConnected)return;
