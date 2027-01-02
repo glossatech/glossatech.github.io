@@ -68,7 +68,7 @@
 :where(.corpus) .words small{font:11px Arial;display:block;margin-bottom:6px}
 :where(.corpus) .card{border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin:14px 0}
 :where(.corpus) .card p:last-child{margin-bottom:0}
-:where(.corpus) .callout{border-left:3px solid var(--red);padding:16px 19px;background:var(--soft);margin:16px 0}
+:where(.corpus) .callout{border-inline-start:3px solid var(--red);padding:16px 19px;background:var(--soft);margin:16px 0}
 :where(.corpus) .warn{border-color:var(--warn)}
 :where(.corpus) .warn h3{color:var(--warn)}
 :where(.corpus) .label{font-size:15px;padding:5px 10px;color:var(--red);font-weight:bold}
@@ -80,12 +80,12 @@
 :where(.corpus) dt{font-size:14px;color:var(--muted)}
 :where(.corpus) .stack>*{display:block;margin:12px 0}
 :where(.corpus) .authors{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:20px 0}
-:where(.corpus) .authors button{text-align:left}
+:where(.corpus) .authors button{text-align:start}
 :where(.corpus) .authors small{font-size:12px;display:block}
 :where(.corpus) #desk .hint{font-size:14px;color:var(--muted);margin:0 0 15px}
 :where(.corpus) #desk .numbers{display:flex;flex-wrap:wrap;gap:5px 18px;margin:8px 0 14px}
 :where(.corpus) .numbers button{border:0;background:none;padding:2px;color:var(--muted)}
-:where(.corpus) .numbers strong{color:var(--red);padding-right:4px}
+:where(.corpus) .numbers strong{color:var(--red);padding-inline-end:4px}
 :where(.corpus) dialog{background:var(--panel);color:var(--ink);width:min(94vw,630px);border:1px solid var(--line);padding:26px;border-radius:15px;max-height:88vh}
 :where(.corpus) dialog::backdrop{background:#180f1077}
 :where(.corpus) dialog .between{margin-bottom:20px}
@@ -124,3 +124,8 @@
 :where(.corpus) .info,:where(.corpus) .original{margin-top:12px;font-size:14px}
 :where(.corpus) .info button{border:0;padding:3px 0;background:none;color:var(--red);text-decoration:underline;text-underline-offset:3px}
 :where(.corpus) .original{padding-top:13px;border-top:1px solid var(--line)}
+
+html[dir=rtl] .corpus :is(.over,small,h1,h2){letter-spacing:normal;text-transform:none}
+html[dir=rtl] .corpus .pages button{transform:scaleX(-1)}
+.corpus .welcome small{letter-spacing:normal;text-transform:none}
+.corpus .welcome small svg{flex-shrink:0}

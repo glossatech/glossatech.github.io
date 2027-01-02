@@ -2,70 +2,150 @@
 try{document.documentElement.classList.toggle('night',localStorage.getItem('glossa-site-theme')==='dark')}catch{}
 document.addEventListener('DOMContentLoaded', () => {
 const $=id=>document.getElementById(id), cfg=window.GLOSSA_WEB;
+// Bind only interface strings. Never translate or store source records.
+const localeKey='glossa-corpus-language', locales=['id','en','ar'];
+let lang='en';
+try { const saved=localStorage.getItem(localeKey); if(locales.includes(saved))lang=saved } catch {}
+const translations=new WeakMap();
+function localized(values,...args){
+  const node=document.createTextNode('');
+  const update=()=>{node.data=values[locales.indexOf(lang)].replace(/\{(\d+)\}/g,(_,i)=>typeof args[i]==='function'?args[i]():args[i])};
+  translations.set(node,update);update();return node
+}
+function attribute(element,name,node){
+  element.setAttribute(name,node.data);
+  translations.set(element.getAttributeNode(name),()=>{translations.get(node)();element.setAttribute(name,node.data)});
+}
+const picker=document.querySelector('.languages'), summary=picker.querySelector('summary');
+const choices=picker.querySelectorAll('a');
+const ui=[
+  [".skip", "Lewati ke korpus", "Skip to corpus", "انتقل إلى المدوّنة"],
+  ["#nav a:nth-child(1)", "Fitur", "Features", "المزايا"],
+  ["#nav a:nth-child(2)", "Jelajahi", "Explore", "استكشف"],
+  ["a[href=\"/#faq\"]", "Tanya jawab", "FAQ", "الأسئلة الشائعة"],
+  ["a[href=\"/whitepaper/\"]", "Whitepaper", "Whitepaper", "الورقة البيضاء"],
+  ["#nav a:nth-child(5)", "Privasi", "Privacy", "الخصوصية"],
+  [".mobileContact", "Kontak", "Contact", "اتصل بنا"],
+  [".contact", "Hubungi kami", "Contact us", "تواصل معنا"],
+  [".welcome .over", "Ruang pemeriksa", "Reviewer workspace", "مساحة المراجعة"],
+  [".welcome h1", "Korpus ", "Corpus ", "مدوّنة "],
+  [".welcome p:first-of-type", "Telusuri ayat, periksa analisis setiap kata, dan bandingkan rujukan tafsir dalam satu tampilan.", "Browse verses, review each word’s grammar and compare tafsir sources in one place.", "تصفّح الآيات وراجع التحليل النحوي لكل كلمة وقارن بين مصادر التفسير في مكان واحد."],
+  [".welcome small", "Hanya untuk akun Google yang terdaftar.", "Only registered Google accounts can sign in.", "الدخول متاح لحسابات Google المسجلة فقط."],
+  ["#exit", "Keluar", "Sign out", "تسجيل الخروج"],
+  ["footer p", "Aplikasi pribadi dari PT Glossa Teknologi Indonesia (Glossa Tech.) untuk membantu Anda membaca, memahami, dan merenungkan Al-Qur’an.", "A personal app from PT Glossa Teknologi Indonesia (Glossa Tech.) to help you read, understand and reflect on the Qur’an.", "تطبيق شخصي من PT Glossa Teknologi Indonesia (Glossa Tech.) يساعدك على قراءة القرآن وفهمه وتدبّره."],
+  [".footgrid div:nth-child(2) strong", "Dukungan", "Support", "الدعم"],
+  [".footgrid div:nth-child(3) strong", "Akun dan privasi", "Account and privacy", "الحساب والخصوصية"],
+  ["footer a[href=\"/privacy.html\"]", "Kebijakan privasi", "Privacy policy", "سياسة الخصوصية"],
+  ["footer a[href=\"/delete-account.html\"]", "Hapus akun", "Delete account", "حذف الحساب"],
+  ["footer a[href=\"/terms.html\"]", "Ketentuan penggunaan", "Terms of use", "شروط الاستخدام"]
+];
+for(const [selector,...values] of ui){
+  document.querySelectorAll(selector).forEach(element=>{
+    const text=[...element.childNodes].find(n=>n.nodeType===3&&n.data.trim());
+    text.replaceWith(localized(values))
+  })
+}
+attribute($('collections'),'aria-label',localized(['Koleksi','Collections','المجموعات']));
+attribute($('nav'),'aria-label',localized(['Menu utama','Main menu','القائمة الرئيسية']));
+attribute($('menu'),'aria-label',localized(['Menu','Menu','القائمة']));
+let googleReady=false;
+function renderLogin(){
+  $('signin').replaceChildren();
+  google.accounts.id.renderButton($('signin'),{type:'standard',theme:'outline',size:'large',locale:lang,text:'signin_with',shape:'pill',width:245})
+}
+function applyLanguage(){
+  const root=document.documentElement;
+  root.lang=lang;root.dir=lang==='ar'?'rtl':'ltr';
+  document.title=({id:'Korpus',en:'Corpus',ar:'المدوّنة'})[lang]+' · Glossa Qur’an';
+  const current=picker.querySelector('a[lang="'+lang+'"]');
+  summary.querySelector('span').textContent=current.textContent;
+  summary.setAttribute('aria-label',({id:'Bahasa',en:'Language',ar:'اللغة'})[lang]+' · '+current.textContent);
+  for(const a of choices){
+    if(a===current)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')
+  }
+  // Keep the same form, result selection, scroll containers and pending requests.
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT);
+  while(walker.nextNode()){
+    const n=walker.currentNode;
+    translations.get(n)?.();
+    if(n.attributes)for(const a of n.attributes)translations.get(a)?.()
+  }
+  if(typeof setSiteTheme==='function')setSiteTheme(root.classList.contains('night'));
+  if(googleReady)renderLogin()
+}
+for(const a of choices)a.addEventListener('click',event=>{
+  event.preventDefault();picker.open=false;summary.focus({preventScroll:true});
+  lang=a.lang;
+  try{localStorage.setItem(localeKey,lang)}catch{}
+  applyLanguage()
+});
+applyLanguage();
+
+const levelNames=['Basic','Skilled','Proficient'];
 const el=(tag,cls,...items)=>{let e=document.createElement(tag);if(cls)e.className=cls;e.append(...items.filter(x=>x!==null&&x!==undefined));return e};
 const box=(cls,...x)=>el('div',cls,...x), p=t=>el('p','',t), sm=t=>el('small','',t), heading=t=>el('h2','',t), sub=t=>el('h3','',t);
-const num=n=>Number(n).toLocaleString('id-ID'), fmt=x=>typeof x==='object'&&x?Object.entries(x).map(([k,v])=>k+' · '+v).join('   '):String(x??'—');
+const num=n=>Number(n).toLocaleString(lang), fmt=x=>typeof x==='object'&&x?Object.entries(x).map(([k,v])=>k+' · '+v).join('   '):String(x??'—');
 const ar=(txt,cls='')=>{const e=el('div','ar '+cls,txt);e.lang='ar';e.dir='rtl';return e};
 const btn=(t,fn,cls='',selected)=>{const e=el('button',cls+(selected?' sel':''),t);e.type='button';e.onclick=fn;if(selected!==undefined)e.setAttribute('aria-pressed',String(selected));return e};
-const link=(name,u)=>{if(!/^https:\/\/(?:quranenc\.com|corpus\.quran\.com|tafsir\.app|tanzil\.net|docs\.google\.com|drive\.google\.com)\//.test(u||''))return sm(name);const a=el('a','',name+' ↗');a.href=u;a.target='_blank';a.rel='noreferrer noopener';return a};
+const link=(name,u)=>{if(!/^https:\/\/(?:quranenc\.com|corpus\.quran\.com|tafsir\.app|tanzil\.net|docs\.google\.com|drive\.google\.com)\//.test(u||''))return sm(name);const a=el('a','',name,' ↗');a.href=u;a.target='_blank';a.rel='noreferrer noopener';return a};
 const details=(title,...info)=>el('details','',el('summary','',title),...info);
 const dataList=items=>{let dl=el('dl');for(const [k,v] of Array.isArray(items)?items:Object.entries(items)){if(v==null||v==='')continue;const dd=el('dd','',fmt(v));dd.dir='auto';dl.append(el('dt','',k),dd)}return dl};
-const options=(label,pairs,now,cb)=>{const s=el('select');s.setAttribute('aria-label',label);let group=s;for(let [k,name] of pairs){if(k===null){group=el('optgroup');group.label=name;s.append(group)}else group.append(new Option(name,k))}s.value=String(now);s.onchange=()=>cb(s.value);return s};
+const options=(label,pairs,now,cb)=>{const s=el('select');attribute(s,'aria-label',label);let group=s;for(let [k,name] of pairs){if(k===null){group=el('optgroup');group.label=name;s.append(group)}else{const option=el('option','',name);option.value=k;group.append(option)}}s.value=String(now);s.onchange=()=>cb(s.value);return s};
 const norm=x=>String(x||'').normalize('NFD').toLowerCase().replace(/[\p{M}‘’'ʿـ]/gu,'').replace(/ٱ/g,'ا').replace(/ى/g,'ي');
-const names={verses:'Ayat',words:'Gramatika',tafsir:'Tafsir',gloss:'Glosarium',themes:'Tema',questions:'Evaluasi',audit:'Audit & sumber'};
-const decisions={source:'Pemetaan sumber',parallel:'Konteks paralel',adjacent:'Rujukan berdekatan',continuation:'Lanjutan',retain:'Dipertahankan',lexical:'Leksikal saja',withhold:'Ditahan',split:'Dua bagian',single:'Satu bagian',paired:'Dua bagian',context_only:'Konteks saja'};
-const statuses={reference_checked:'Diperiksa dengan rujukan',rule_checked:'Diperiksa dengan kaidah',qac_initials:'Huruf pembuka · QAC INL'};
+const names=()=>({verses:localized(["Ayat", "Verses", "الآيات"]),words:localized(["Gramatika", "Grammar", "القواعد"]),tafsir:localized(["Tafsir", "Tafsir", "التفسير"]),gloss:localized(["Glosarium", "Glossary", "المصطلحات"]),themes:localized(["Tema", "Themes", "الموضوعات"]),questions:localized(["Evaluasi", "Evaluation", "التقييم"]),audit:localized(["Audit & sumber", "Audit & sources", "التدقيق والمصادر"])});
+const decisions=()=>({source:localized(["Pemetaan sumber", "Source mapping", "ربط المصادر"]),parallel:localized(["Konteks paralel", "Parallel context", "سياق موازٍ"]),adjacent:localized(["Rujukan berdekatan", "Nearby reference", "مرجع مجاور"]),continuation:localized(["Lanjutan", "Continuation", "تتمة"]),retain:localized(["Dipertahankan", "Retained", "معتمد"]),lexical:localized(["Leksikal saja", "Lexical only", "لغوي فقط"]),withhold:localized(["Ditahan", "Withheld", "محجوب"]),split:localized(["Dua bagian", "Two parts", "جزآن"]),single:localized(["Satu bagian", "One part", "جزء واحد"]),paired:localized(["Dua bagian", "Two parts", "جزآن"]),context_only:localized(["Konteks saja", "Context only", "للسياق فقط"])});
+const statuses=()=>({reference_checked:localized(["Diperiksa dengan rujukan", "Checked against references", "رُوجع وفق المراجع"]),rule_checked:localized(["Diperiksa dengan kaidah", "Checked against rules", "رُوجع وفق القواعد"]),qac_initials:localized(["Huruf pembuka · QAC INL", "Initial letters · QAC INL", "الحروف المقطعة · QAC INL"])});
 const paper=$('paper'),rail=$('rail'),msg=$('message');
-let token='',db,expires=0,timer,controller,generation=0,view,juz,kind,term,page,key,selectedBook=60,level='Basic',chosen,selectedAyah;
+let token='',db,expires=0,timer,controller,generation=0,view,juz,kind,term,page,key,selectedBook=60,level=levelNames[0],chosen,selectedAyah;
 function clear(message=''){
-  token='';db=null;selectedAyah=null;selectedBook=60;level='Basic';term='';chosen=null;expires=0;clearTimeout(timer);controller?.abort();generation++;
+  token='';db=null;selectedAyah=null;selectedBook=60;level=levelNames[0];term='';chosen=null;expires=0;clearTimeout(timer);controller?.abort();generation++;
   for(const id of ['collections','controls','message','rail','paper','user'])$(id).replaceChildren();
   document.querySelectorAll('dialog').forEach(x=>x.remove());
-  $('desk').hidden=$('exit').hidden=true;$('gate').hidden=false;$('notice').textContent=message;
+  $('desk').hidden=$('exit').hidden=true;$('gate').hidden=false;$('notice').replaceChildren(message);
 }
-function logout(){clear('Anda telah keluar.');window.google?.accounts.id.disableAutoSelect()}
+function logout(){clear(localized(["Anda telah keluar.", "You have signed out.", "تم تسجيل الخروج."]));window.google?.accounts.id.disableAutoSelect()}
 $('exit').onclick=logout;
 window.addEventListener('pagehide',()=>clear());
-document.addEventListener('visibilitychange',()=>{if(token&&Date.now()>=expires)clear('Sesi berakhir. Masuk kembali.')});
+document.addEventListener('visibilitychange',()=>{if(token&&Date.now()>=expires)clear(localized(["Sesi berakhir. Masuk kembali.", "Session expired. Sign in again.", "انتهت الجلسة. سجّل الدخول مجددًا."]))});
 async function request(args){
   if(!token)return;
-  if(expires&&Date.now()>=expires){clear('Sesi berakhir. Masuk kembali.');return}
+  if(expires&&Date.now()>=expires){clear(localized(["Sesi berakhir. Masuk kembali.", "Session expired. Sign in again.", "انتهت الجلسة. سجّل الدخول مجددًا."]));return}
   controller?.abort();controller=new AbortController();const run=++generation;
-  msg.textContent='Mengambil data…';
+  msg.replaceChildren(localized(["Mengambil data…", "Loading data…", "جارٍ تحميل البيانات…"]));
   try{
     const res=await fetch(cfg.service+'/v1/review',{method:'POST',mode:'cors',cache:'no-store',redirect:'error',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal,headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify(args)});
     if(run!==generation)return;
-    if(res.status===403){clear('Akun ini tidak terdaftar sebagai pemeriksa. Pilih akun lain.');return}
-    if(res.status===401){clear('Sesi tidak valid atau telah berakhir. Silakan masuk kembali.');return}
+    if(res.status===403){clear(localized(["Akun ini tidak terdaftar sebagai pemeriksa. Pilih akun lain.", "This account is not registered as a reviewer. Choose another account.", "هذا الحساب غير مسجل للمراجعة. اختر حسابًا آخر."]));return}
+    if(res.status===401){clear(localized(["Sesi tidak valid atau telah berakhir. Silakan masuk kembali.", "Session invalid or expired. Please sign in again.", "الجلسة غير صالحة أو منتهية. سجّل الدخول مجددًا."]));return}
     if(!res.ok)throw new Error(String(res.status));
     const data=await res.json();if(run!==generation)return;
-    msg.textContent='';return data;
+    msg.replaceChildren('');return data;
   }catch(err){
     if(run!==generation||err.name==='AbortError')return;
-    const message=err.message==='404'?'Rujukan tidak ditemukan. Periksa nomor surah, ayat, atau kata.':'Data belum dapat dimuat. Periksa koneksi, lalu coba lagi.';
-    if(!db)clear(message);else msg.textContent=message;
+    const message=err.message==='404'?localized(["Rujukan tidak ditemukan. Periksa nomor surah, ayat, atau kata.", "Reference not found. Check the surah, verse or word number.", "لم يُعثر على المرجع. تحقق من رقم السورة أو الآية أو الكلمة."]):localized(["Data belum dapat dimuat. Periksa koneksi, lalu coba lagi.", "Could not load data. Check your connection and try again.", "تعذر تحميل البيانات. تحقق من الاتصال وحاول مجددًا."]);
+    if(!db)clear(message);else msg.replaceChildren(message);
   }
 }
 async function login({credential}){
-  clear('Memeriksa izin akun…');token=credential;
+  clear(localized(["Memeriksa izin akun…", "Checking access…", "جارٍ التحقق من الصلاحيات…"]));token=credential;
   const result=await request({action:'open'});if(!result)return;
-  db=result;expires=db.exp*1000;timer=setTimeout(()=>clear('Sesi berakhir. Masuk kembali.'),Math.max(1,expires-Date.now()));
+  db=result;expires=db.exp*1000;timer=setTimeout(()=>clear(localized(["Sesi berakhir. Masuk kembali.", "Session expired. Sign in again.", "انتهت الجلسة. سجّل الدخول مجددًا."])),Math.max(1,expires-Date.now()));
   $('user').textContent=db.email;$('desk').hidden=$('exit').hidden=false;$('gate').hidden=true;
   renderNav();openView('verses');
 }
 function start(){
-  if(window.self!==window.top){$('notice').textContent='Buka portal langsung di situs Glossa.';return}
+  if(window.self!==window.top){$('notice').replaceChildren(localized(["Buka portal langsung di situs Glossa.", "Open the portal directly on the Glossa website.", "افتح البوابة مباشرةً على موقع Glossa."]));return}
   if(!cfg||!/^\d+-[\w-]+\.apps\.googleusercontent\.com$/.test(cfg.client)||!/^https:\/\/[a-z0-9.-]+\.run\.app$/.test(cfg.service)){
-    $('notice').textContent='Login pemeriksa belum dikonfigurasi.';return;
+    $('notice').replaceChildren(localized(["Login pemeriksa belum dikonfigurasi.", "Reviewer sign-in is not configured.", "لم يتم إعداد تسجيل دخول المراجعين."]));return;
   }
   const script=el('script');script.src='https://accounts.google.com/gsi/client';script.async=true;
   script.onload=()=>{google.accounts.id.initialize({client_id:cfg.client,callback:login,auto_select:false,ux_mode:'popup'});
-    google.accounts.id.renderButton($('signin'),{type:'standard',theme:'outline',size:'large',locale:'id',text:'signin_with',shape:'pill',width:245})};
-  script.onerror=()=>{$('notice').textContent='Login Google belum dapat dimuat. Periksa koneksi dan muat ulang halaman.'};
+    googleReady=true;renderLogin()};
+  script.onerror=()=>{$('notice').replaceChildren(localized(["Login Google belum dapat dimuat. Periksa koneksi dan muat ulang halaman.", "Google sign-in could not load. Check your connection and reload the page.", "تعذر تحميل تسجيل الدخول عبر Google. تحقق من الاتصال وأعد تحميل الصفحة."]))};
   document.head.append(script);
 }
 function renderNav(){
-  $('collections').replaceChildren(...Object.keys(names).map(k=>btn(names[k],()=>openView(k),'',k===view)));
+  $('collections').replaceChildren(...Object.keys(names()).map(k=>btn(names()[k],()=>openView(k),'',k===view)));
 }
 function openView(v,search='',filter='',section='f0_24'){
   view=v;term=search;page=0;juz=0;kind=filter;key=section;selectedAyah=null;
@@ -73,67 +153,67 @@ function openView(v,search='',filter='',section='f0_24'){
 }
 function controls(){
   const form=el('form');const field=el('input');field.type='search';field.dir='auto';field.value=term;field.maxLength=90;
-  field.placeholder=({words:'Kata Arab, akar, label, atau 2:168:2',verses:'Cari ayat, nama surah, atau 2:168',tafsir:'Masukkan ayat, misalnya 2:168',themes:'Tema, subtema, atau ayat',questions:'Pertanyaan, ID, atau ayat',gloss:'Istilah Arab, nama label, atau definisi',audit:'Cari dalam tabel ini'})[view];
-  field.setAttribute('aria-label',field.placeholder);
+  const placeholder=({words:localized(["Kata Arab, akar, label, atau 2:168:2", "Arabic word, root, label or 2:168:2", "كلمة عربية أو جذر أو تصنيف أو 2:168:2"]),verses:localized(["Cari ayat, nama surah, atau 2:168", "Search verses, surah names or 2:168", "ابحث عن آية أو اسم سورة أو 2:168"]),tafsir:localized(["Masukkan ayat, misalnya 2:168", "Enter a verse, e.g. 2:168", "أدخل رقم الآية، مثل 2:168"]),themes:localized(["Tema, subtema, atau ayat", "Theme, subtheme or verse", "موضوع أو موضوع فرعي أو آية"]),questions:localized(["Pertanyaan, ID, atau ayat", "Question, ID or verse", "سؤال أو معرّف أو آية"]),gloss:localized(["Istilah Arab, nama label, atau definisi", "Arabic term, label or definition", "مصطلح عربي أو تصنيف أو تعريف"]),audit:localized(["Cari dalam tabel ini", "Search this table", "ابحث في هذا الجدول"])})[view];
+  attribute(field,'placeholder',placeholder);attribute(field,'aria-label',placeholder);
   const refresh=()=>{page=0;term=field.value.trim();
-    const surah=form.querySelector('select[aria-label="Pilih surah"]');
+    const surah=form.querySelector('[data-surah]');
     if(surah)surah.value=db.surahs.some(r=>r[0]===term.split(':')[0])?term.split(':')[0]:'';
     populate()};
   const setKind=x=>{kind=x;refresh()};
   if(view==='audit'){
-    let list=[],prev='';for(const s of db.sections){if(s.group!==prev){prev=s.group;list.push([null,s.group])}list.push([s.key,s.title+' ('+num(s.total)+')'])}
-    form.append(options('Pilih tabel',list,key,x=>openView('audit','','',x)));
+    let list=[],prev='';for(const s of db.sections){if(s.group!==prev){prev=s.group;list.push([null,s.group])}list.push([s.key,s.title+' ('+s.total+')'])}
+    form.append(options(localized(["Pilih tabel", "Select table", "اختر الجدول"]),list,key,x=>openView('audit','','',x)));
   }
   if(['verses','words','tafsir'].includes(view)){
-    form.append(options('Juz',[[0,'Semua juz'],...Array.from({length:30},(_,i)=>[i+1,'Juz '+(i+1)])],juz,x=>{juz=+x;refresh()}));
-    if(view!=='words')form.append(options('Pilih surah',[['','Semua surah'],...db.surahs.map(r=>[r[0],r[0]+' · '+r[1]])],term.split(':')[0].match(/^\d+$/)?term.split(':')[0]:'',x=>{field.value=x;refresh()}));
+    form.append(options(localized(["Juz", "Juz", "الجزء"]),[[0,localized(["Semua juz", "All juz", "كل الأجزاء"])],...Array.from({length:30},(_,i)=>[i+1,localized(["Juz {0}", "Juz {0}", "الجزء {0}"],i+1)])],juz,x=>{juz=+x;refresh()}));
+    if(view!=='words'){const surah=options(localized(["Pilih surah", "Select surah", "اختر السورة"]),[['',localized(["Semua surah", "All surahs", "كل السور"])],...db.surahs.map(r=>[r[0],r[0]+' · '+r[1]])],term.split(':')[0].match(/^\d+$/)?term.split(':')[0]:'',x=>{field.value=x;refresh()});surah.dataset.surah='';form.append(surah)}
   }
-  if(view==='words')form.append(options('Status',[['','Semua kata'],['pending','Usulan tertunda'],['alt','Alternatif i‘rab'],['ini','Huruf pembuka'],['lex','Contoh leksikal']],kind,setKind));
-  if(view==='questions')form.append(options('Bahasa',[['','Semua bahasa'],['id','Indonesia'],['en','English'],['ar','العربية']],kind,setKind));
-  if(view==='themes')form.append(options('Tema',[['','Semua tema'],...db.topics.map(t=>[t[0],t[0]])],kind,setKind));
-  const submit=el('button','review-submit','Cari');submit.type='submit';
-  form.append(field,submit,btn('Reset',()=>openView(view,'','',key)));
+  if(view==='words')form.append(options(localized(["Status", "Status", "الحالة"]),[['',localized(["Semua kata", "All words", "كل الكلمات"])],['pending',localized(["Usulan tertunda", "Pending proposals", "مقترحات معلقة"])],['alt',localized(["Alternatif i‘rab", "Alternative i‘rab", "أوجه إعراب أخرى"])],['ini',localized(["Huruf pembuka", "Initial letters", "الحروف المقطعة"])],['lex',localized(["Contoh leksikal", "Lexical examples", "أمثلة لغوية"])]],kind,setKind));
+  if(view==='questions')form.append(options(localized(["Bahasa", "Language", "اللغة"]),[['',localized(["Semua bahasa", "All languages", "كل اللغات"])],['id','Indonesia'],['en','English'],['ar','العربية']],kind,setKind));
+  if(view==='themes')form.append(options(localized(["Tema", "Themes", "الموضوعات"]),[['',localized(["Semua tema", "All themes", "كل الموضوعات"])],...db.topics.map(t=>[t[0],t[0]])],kind,setKind));
+  const submit=el('button','review-submit',localized(["Cari", "Search", "بحث"]));submit.type='submit';
+  form.append(field,submit,btn(localized(["Reset", "Reset", "إعادة ضبط"]),()=>openView(view,'','',key)));
   form.onsubmit=event=>{event.preventDefault();refresh()};
   const stat=db.stats, stats=box('numbers');
-  const date=new Date(stat.date+'T00:00:00Z').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
-  for(const [k,n,t,filter]of [['verses',stat.ayahs,'ayat'],['words',stat.words,'kata'],['tafsir',db.books.length,'tafsir'],['gloss',stat.terms,'istilah'],['words',stat.flagged,'kata tertunda','pending'],['words',stat.alternatives,'alternatif','alt']]){
-    const b=btn('',()=>openView(k,'',filter));b.append(el('strong','',num(n)),t);stats.append(b)
+  const date=()=>new Date(stat.date+'T00:00:00Z').toLocaleDateString(lang,{day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+  for(const [k,n,t,filter]of [['verses',stat.ayahs,localized(["ayat", "verses", "آيات"])],['words',stat.words,localized(["kata", "words", "كلمات"])],['tafsir',db.books.length,localized(["tafsir", "tafsirs", "تفاسير"])],['gloss',stat.terms,localized(["istilah", "terms", "مصطلحات"])],['words',stat.flagged,localized(["kata tertunda", "words pending review", "كلمات قيد المراجعة"]),'pending'],['words',stat.alternatives,localized(["alternatif", "alternatives", "أوجه أخرى"]),'alt']]){
+    const b=btn('',()=>openView(k,'',filter));b.append(el('strong','',localized(['{0}','{0}','{0}'],()=>num(n))),t);stats.append(b)
   }
-  const info=box('between info',sm('Salinan '+date+' · Hanya baca'),btn('Daftar rujukan',sources));
+  const info=box('between info',sm(localized(["Salinan {0} · Hanya baca", "Snapshot from {0} · Read only", "نسخة بتاريخ {0} · للقراءة فقط"],date)),btn(localized(["Daftar rujukan", "References", "المراجع"]),sources));
   $('controls').replaceChildren(stats,form,info);
   if(view==='audit'){
     let s=db.sections.find(r=>r.key===key);
-    const l=box('row',sm(s.group+' · '+s.title),s.url?link('Buka sumber',s.url):null);
+    const l=box('row',sm(s.group+' · '+s.title),s.url?link(localized(["Buka sumber", "Open source", "فتح المصدر"]),s.url):null);
     l.style.marginTop='12px';$('controls').append(l);
-    $('controls').append(sm('Dokumen historis mengikuti tanggal audit masing-masing. Gunakan Gramatika dan Glosarium untuk versi '+date+'.'));
+    $('controls').append(sm(localized(["Dokumen historis mengikuti tanggal audit masing-masing. Gunakan Gramatika dan Glosarium untuk versi {0}.", "Historical documents reflect their audit dates. See Grammar and Glossary for the {0} version.", "تعكس الوثائق السابقة تواريخ تدقيقها. راجع القواعد والمصطلحات لنسخة {0}."],date)));
   }
-  if(view==='questions')$('controls').append(sm(num(stat.scenarios)+' skenario · '+num(stat.questions)+' pertanyaan · '+num(stat.received)+' respons tercatat pada Tahap 8. Penilaian ahli masih diperlukan.'));
-  if(view==='themes')$('controls').append(sm(num(db.topics.length)+' tema Ayah of the Day · '+num(stat.readings)+' bacaan · '+num(stat.placements)+' penempatan pada '+num(stat.theme_verses)+' ayat unik.'));
-  if(view==='words')$('controls').append(sm('Usulan yang belum terbukti ditampilkan terpisah. Label aktif lain pada kata yang sama tetap berlaku.'));
+  if(view==='questions')$('controls').append(sm(localized(["{0} skenario · {1} pertanyaan · {2} respons tercatat pada Tahap 8. Penilaian ahli masih diperlukan.", "{0} scenarios · {1} questions · {2} responses recorded in Stage 8. Expert review is still required.", "{0} سيناريو · {1} سؤال · {2} إجابة مسجلة في المرحلة 8. ما زالت مراجعة الخبراء مطلوبة."],()=>num(stat.scenarios),()=>num(stat.questions),()=>num(stat.received))));
+  if(view==='themes')$('controls').append(sm(localized(["{0} tema Ayah of the Day · {1} bacaan · {2} penempatan pada {3} ayat unik.", "{0} Verse of the Day themes · {1} readings · {2} placements across {3} distinct verses.", "{0} موضوع لآية اليوم · {1} قراءة · {2} موضع ضمن {3} آية مختلفة."],()=>num(db.topics.length),()=>num(stat.readings),()=>num(stat.placements),()=>num(stat.theme_verses))));
+  if(view==='words')$('controls').append(sm(localized(["Usulan yang belum terbukti ditampilkan terpisah. Label aktif lain pada kata yang sama tetap berlaku.", "Unverified proposals appear separately. Other active labels for the same word still apply.", "تُعرض المقترحات غير المثبتة منفصلةً. تبقى التصنيفات الأخرى المعتمدة للكلمة نفسها سارية."])));
 }
 function showDialog(title,...body){
-  const d=el('dialog');const close=btn('Tutup',()=>d.close());
+  const d=el('dialog');const close=btn(localized(["Tutup", "Close", "إغلاق"]),()=>d.close());
   d.append(box('between',heading(title),close),...body);d.onclose=()=>d.remove();$('desk').append(d);d.showModal()
 }
-function sources(){showDialog('Daftar rujukan',box('stack',...db.links.map(r=>link(r.title,r.url))),sm('Tautan sumber mengikuti izin Google Drive. Akses pemeriksa tidak mengubah izin berkas.'))}
+function sources(){showDialog(localized(["Daftar rujukan", "References", "المراجع"]),box('stack',...db.links.map(r=>link(r.title,r.url))),sm(localized(["Tautan sumber mengikuti izin Google Drive. Akses pemeriksa tidak mengubah izin berkas.", "Source links use Google Drive permissions. Reviewer access does not change file permissions.", "تخضع روابط المصادر لأذونات Google Drive. لا تغيّر صلاحيات المراجع أذونات الملفات."])))}
 function pages(r){
   const start=page*r.size,next=btn('›',()=>{page++;populate()}),prev=btn('‹',()=>{page--;populate()});
   prev.disabled=!page;next.disabled=start+r.size>=r.total;
-  prev.setAttribute('aria-label','Hasil sebelumnya');next.setAttribute('aria-label','Hasil berikutnya');
-  const pager=box('pages',prev,sm(num(start+1)+'–'+num(start+r.rows.length)+' dari '+num(r.total)),next);
+  attribute(prev,'aria-label',localized(["Hasil sebelumnya", "Previous results", "النتائج السابقة"]));attribute(next,'aria-label',localized(["Hasil berikutnya", "Next results", "النتائج التالية"]));
+  const pager=box('pages',prev,sm(localized(["{0}–{1} dari {2}", "{0}–{1} of {2}", "{0}–{1} من {2}"],()=>num(start+1),()=>num(start+r.rows.length),()=>num(r.total))),next);
   const list=box('results');rail.replaceChildren(pager,list);
   function select(b){for(const e of list.children){e.classList.toggle('sel',e===b);e.setAttribute('aria-pressed',String(e===b))}}
   r.rows.forEach((row,index)=>{
     const b=btn('',()=>{select(b);display(row,true)},'item',index===0);
-    if(view==='words')b.append(sm(row.id+' · Juz '+row.juz+(row.pending?' · Ditahan '+row.pending:'')),box('between',row.focus||'QAC INL',ar(row.word)));
-    else if(view==='verses'||view==='tafsir')b.append(sm(row.ref+' · '+db.surahs[+row.ref.split(':')[0]-1][1]+' · Juz '+row.kind),ar(row.summary,'clip'));
-    else if(view==='gloss')b.append(sm('Istilah '+row.id),row.term.split(' — ')[0]);
+    if(view==='words')b.append(el('small','',localized(["{0} · Juz {1}", "{0} · Juz {1}", "{0} · الجزء {1}"],row.id,row.juz),row.pending?localized([" · Ditahan {0}", " · Withheld {0}", " · محجوب {0}"],row.pending):''),box('between',row.focus||'QAC INL',ar(row.word)));
+    else if(view==='verses'||view==='tafsir')b.append(el('small','',row.ref+' · '+db.surahs[+row.ref.split(':')[0]-1][1]+' · ',localized(["Juz {0}", "Juz {0}", "الجزء {0}"],row.kind)),ar(row.summary,'clip'));
+    else if(view==='gloss')b.append(sm(localized(["Istilah {0}", "Term {0}", "المصطلح {0}"],row.id)),row.term.split(' — ')[0]);
     else{b.append(sm([row.kind,row.ref,'#'+row.n].filter(Boolean).join(' · ')));const x=box('clip',row.summary);x.dir='auto';b.append(x)}
     list.append(b)
   });
 }
 async function populate(){
-  controller?.abort();generation++;msg.textContent='';rail.replaceChildren();paper.replaceChildren();
+  controller?.abort();generation++;msg.replaceChildren('');rail.replaceChildren();paper.replaceChildren();
   let r;
   if(view==='gloss'){
     const rows=db.glossary.filter(x=>norm(Object.values(x).join(' ')).includes(norm(term)));
@@ -142,13 +222,13 @@ async function populate(){
   else if(['verses','tafsir'].includes(view))r=await request({action:'verses',q:term,juz,page});
   else r=await request({action:'browse',key:view==='audit'?key:view,q:term,kind,page});
   if(!r)return;
-  if(!r.total){paper.append(heading('Tidak ada hasil'),p('Ubah kata kunci atau pilih filter lain.'),btn('Hapus filter',()=>openView(view,'','',key)));return}
+  if(!r.total){paper.append(heading(localized(["Tidak ada hasil", "No results", "لا توجد نتائج"])),p(localized(["Ubah kata kunci atau pilih filter lain.", "Try another search or filter.", "جرّب بحثًا آخر أو غيّر عامل التصفية."])),btn(localized(["Hapus filter", "Clear filters", "إزالة عوامل التصفية"]),()=>openView(view,'','',key)));return}
   pages(r);display(r.rows[0],false)
 }
 function gotoRef(ref){openView(view==='tafsir'?'tafsir':'verses',ref)}
 function refBtn(ref){return btn(ref,()=>gotoRef(ref))}
 async function display(row,scroll){
-  controller?.abort();generation++;msg.textContent='';paper.replaceChildren();
+  controller?.abort();generation++;msg.replaceChildren('');paper.replaceChildren();
   if(view==='gloss'){paper.append(...glossaryCard(row))}
   else if(['words','verses','tafsir'].includes(view)){
     const ref=row.ref||row.id.split(':').slice(0,2).join(':');
@@ -159,13 +239,13 @@ async function display(row,scroll){
     const data=await request({action:'detail',key:view==='audit'?key:view,n:row.n});if(!data)return;
     if(view==='themes'){
       const theme=db.topics.find(t=>t[0]===data.topic);
-      paper.append(box('over',data.topic+' · '+data.sub),heading(data.passage),p(data.summary),box('row',...data.refs.map(refBtn)),box('card',sub(data.topic),p(theme[1]),sm(theme[3]+' bacaan · '+theme[4]+' penempatan ayat')));
+      paper.append(box('over',data.topic+' · '+data.sub),heading(data.passage),p(data.summary),box('row',...data.refs.map(refBtn)),box('card',sub(data.topic),p(theme[1]),sm(localized(["{0} bacaan · {1} penempatan ayat", "{0} readings · {1} verse placements", "{0} قراءة · {1} موضع للآيات"],theme[3],theme[4]))));
     }else if(view==='questions')questionCard(paper,data);
     else{
-      paper.append(box('over','Catatan '+row.n),heading(db.sections.find(x=>x.key===key).title));
+      paper.append(box('over',localized(["Catatan {0}", "Record {0}", "السجل {0}"],row.n)),heading(db.sections.find(x=>x.key===key).title));
       if(row.ref)paper.append(refBtn(row.ref));
       const w=data.find(([k,v])=>/^(word_id|id|word id|word key)$/i.test(k)&&/^\d+:\d+:\d+$/.test(v));
-      if(w)paper.append(btn('Periksa kata '+w[1],()=>openView('words',w[1])));
+      if(w)paper.append(btn(localized(["Periksa kata {0}", "Review word {0}", "مراجعة الكلمة {0}"],w[1]),()=>openView('words',w[1])));
       paper.append(dataList(data))
     }
   }
@@ -173,26 +253,26 @@ async function display(row,scroll){
 }
 function questionCard(where,data){
   const r=data.regression,ref=data.question['Ayah ID'];
-  where.append(box('between',box('over',data.id),refBtn(ref)),sub(data.question.Question),details('Acuan penilaian',dataList(data.question)),
-  box('card',sub('Regresi · Tahap 8'),sm(r['Live status']||'Status belum tersedia'),p(r['Stage 8 answer']||'Belum ada jawaban untuk dinilai.'),details('Skor dan bukti',dataList(r))),
-  details('Jawaban pembanding · Tahap 6',dataList(data.baseline)),btn('Semua bahasa · '+data.scenario,()=>openView('questions',data.scenario)));
+  where.append(box('between',box('over',data.id),refBtn(ref)),sub(data.question.Question),details(localized(["Acuan penilaian", "Evaluation criteria", "معايير التقييم"]),dataList(data.question)),
+  box('card',sub(localized(["Regresi · Tahap 8", "Regression · Stage 8", "اختبار الانحدار · المرحلة 8"])),sm(r['Live status']||localized(["Status belum tersedia", "Status unavailable", "الحالة غير متاحة"])),p(r['Stage 8 answer']||localized(["Belum ada jawaban untuk dinilai.", "No answer to evaluate yet.", "لا توجد إجابة للتقييم بعد."])),details(localized(["Skor dan bukti", "Scores and evidence", "الدرجات والأدلة"]),dataList(r))),
+  details(localized(["Jawaban pembanding · Tahap 6", "Baseline answer · Stage 6", "الإجابة المرجعية · المرحلة 6"]),dataList(data.baseline)),btn(localized(["Semua bahasa · {0}", "All languages · {0}", "كل اللغات · {0}"],data.scenario),()=>openView('questions',data.scenario)));
 }
 function glossaryCard(t){
   const [label,...definition]=t.term.split(' — ');
-  return [box('over','Istilah '+t.id+' / '+db.glossary.length),heading(label),p(definition.join(' — ')),box('callout',p(t.rule)),
-    sub('Contoh'),...t.examples.map(x=>p(x)),box('card',sub('Dalam kalimat'),p(t.sentence),p(t.evidence))]
+  return [box('over',localized(["Istilah {0}", "Term {0}", "المصطلح {0}"],t.id+' / '+db.glossary.length)),heading(label),p(definition.join(' — ')),box('callout',p(t.rule)),
+    sub(localized(["Contoh", "Examples", "أمثلة"])),...t.examples.map(x=>p(x)),box('card',sub(localized(["Dalam kalimat", "In a sentence", "في جملة"])),p(t.sentence),p(t.evidence))]
 }
 function label(name){
   const n=name==='Majrur'?'Majrur / Isim Majrur':name;
   const term=db.glossary.find(t=>t.term.split(' (')[0]===n);
-  return term?btn(name,()=>showDialog('Glosarium',...glossaryCard(term)),'label'):sub(name)
+  return term?btn(name,()=>showDialog(localized(["Glosarium", "Glossary", "المصطلحات"]),...glossaryCard(term)),'label'):sub(name)
 }
 function showAyah(tab){
-  generation++;controller?.abort();msg.textContent='';const d=selectedAyah;
+  generation++;controller?.abort();msg.replaceChildren('');const d=selectedAyah;
   const s=db.surahs[+d.ref.split(':')[0]-1];
-  const head=box('between',box('',box('over','Juz '+d.juz+' · '+s[4]),heading(s[1]+' '+d.ref)),box('row',d.previous?refBtn(d.previous):null,d.next?refBtn(d.next):null));
+  const head=box('between',box('',box('over',localized(["Juz {0}", "Juz {0}", "الجزء {0}"],d.juz),' · ',s[4]),heading(s[1]+' '+d.ref)),box('row',d.previous?refBtn(d.previous):null,d.next?refBtn(d.next):null));
   const nav=box('review-modes');
-  for(const [k,n] of [['analysis','Kata · '+d.words.length],['books','Tafsir · '+db.books.length],['themes','Tema · '+d.themes.length],['qa','Evaluasi · '+d.questions.length]]){
+  for(const [k,n] of [['analysis',localized(["Kata · {0}", "Words · {0}", "الكلمات · {0}"],d.words.length)],['books',localized(["Tafsir · {0}", "Tafsir · {0}", "التفسير · {0}"],db.books.length)],['themes',localized(["Tema · {0}", "Themes · {0}", "الموضوعات · {0}"],d.themes.length)],['qa',localized(["Evaluasi · {0}", "Evaluation · {0}", "التقييم · {0}"],d.questions.length)]]){
     nav.append(btn(n,()=>showAyah(k),'',tab===k))
   }
   const body=box('');paper.replaceChildren(head,ar(d.arabic,'ayah'),nav,body);
@@ -202,30 +282,30 @@ function showAyah(tab){
     body.append(strip);wordCard(body,d.words.find(x=>x.id===chosen));
   }else if(tab==='books')tafsir(body,d);
   else if(tab==='themes'){
-    if(!d.themes.length)body.append(p('Ayat ini tidak tercantum dalam indeks tematik.'));
+    if(!d.themes.length)body.append(p(localized(["Ayat ini tidak tercantum dalam indeks tematik.", "This verse is not in the thematic index.", "هذه الآية غير مدرجة في الفهرس الموضوعي."])));
     for(const v of d.themes)body.append(box('card',box('over',v.topic),sub(v.sub),p(v.summary),p(v.translation),sm('Saheeh International · Tanzil'),p(v.passage),box('row',...v.refs.map(refBtn))));
   }else{
-    if(!d.questions.length)body.append(p('Tidak ada skenario evaluasi untuk ayat ini.'));
+    if(!d.questions.length)body.append(p(localized(["Tidak ada skenario evaluasi untuk ayat ini.", "No evaluation scenarios for this verse.", "لا توجد سيناريوهات تقييم لهذه الآية."])));
     for(const q of d.questions)body.append(btn(box('',sm(q.id+' · '+q.lang),p(q.question)),()=>openView('questions',q.id),'item'));
   }
-  const source=btn('Kredit dan sumber',async()=>{const x=await request({action:'credits',juz:d.juz});if(x)showDialog('Kredit · Juz '+d.juz,...x.map(v=>p(v)))});
+  const source=btn(localized(["Kredit dan sumber", "Credits and sources", "الإسناد والمصادر"]),async()=>{const x=await request({action:'credits',juz:d.juz});if(x)showDialog(localized(["Kredit · Juz {0}", "Credits · Juz {0}", "الإسناد · الجزء {0}"],d.juz),...x.map(v=>p(v)))});
   paper.append(box('between',link('Tanzil · Uthmani','https://tanzil.net/'),source));
-  if(d.files)paper.append(box('row original',sm('Juz '+d.juz+' · Sumber aktif'),link('Google Docs',d.files.docs),link('JSONL',d.files['jsonl'])));
+  if(d.files)paper.append(box('row original',sm(localized(["Juz {0} · Sumber aktif", "Juz {0} · Active sources", "الجزء {0} · المصادر المعتمدة"],d.juz)),link('Google Docs',d.files.docs),link('JSONL',d.files['jsonl'])));
 }
 function wordCard(body,w){
-  const card=box('card',box('between',box('',sm(w.id+' · '+statuses[w.validation_status]),sub(w.gloss||'')),ar(w.word,'wordtitle')));
+  const card=box('card',box('between',box('',el('small','',w.id,' · ',statuses()[w.validation_status]||w.validation_status),sub(w.gloss||'')),ar(w.word,'wordtitle')));
   body.append(card);
   if(w.initials){card.append(sub(w.initials.name),p(w.evidence))}
   else{
-    card.append(box('review-modes',...['Basic','Skilled','Proficient'].map(l=>btn(l,()=>{level=l;showAyah('analysis')},'',level===l))),label(w.primary_label),p(w.primary_evidence));
-    if(level!=='Basic'){
+    card.append(box('review-modes',...levelNames.map(l=>btn(({Basic:localized(["Basic", "Basic", "مبتدئ"]),Skilled:localized(["Skilled", "Skilled", "متمرس"]),Proficient:localized(["Proficient", "Proficient", "متقن"])})[l],()=>{level=l;showAyah('analysis')},'',level===l))),label(w.primary_label),p(w.primary_evidence));
+    if(level!==levelNames[0]){
       const extra=w.skilled_labels.filter(l=>l!==w.primary_label);
       if(extra.length)card.append(box('row',...extra.map(label)));
       if(w.skilled_evidence&&w.skilled_evidence!==w.primary_evidence)card.append(p(w.skilled_evidence));
     }
-    if(level==='Proficient'){
-      card.append(dataList({'Akar':w.root,'Lema':w.lemma,'Pola':w.pattern,'Relasi':w.syntactic_relation,'Penanda':w.inflection_marker}));
-      if(w.syntactic_head)card.append(btn('Induk · '+w.syntactic_head,()=>openView('words',w.syntactic_head)));
+    if(level===levelNames[2]){
+      card.append(dataList([[localized(["Akar", "Root", "الجذر"]),w.root],[localized(["Lema", "Lemma", "المدخل المعجمي"]),w.lemma],[localized(["Pola", "Pattern", "الوزن"]),w.pattern],[localized(["Relasi", "Relation", "العلاقة"]),w.syntactic_relation],[localized(["Penanda", "Marker", "العلامة"]),w.inflection_marker]]));
+      if(w.syntactic_head)card.append(btn(localized(["Induk · {0}", "Syntactic head · {0}", "الرأس النحوي · {0}"],w.syntactic_head),()=>openView('words',w.syntactic_head)));
       if(w.evidence&&![w.primary_evidence,w.skilled_evidence].includes(w.evidence))card.append(p(w.evidence));
       w.segments.forEach((s,i)=>{
         let rows=box('');s.labels.forEach((l,j)=>rows.append(label(l),p(w.label_evidence[i][j])));
@@ -233,31 +313,31 @@ function wordCard(body,w){
       });
     }
   }
-  if(w.review)body.append(box('callout warn',sub('Usulan tertunda · di luar label aktif'),...w.review.map(x=>box('',sm('Segmen '+x.segment+' · '+x.label),p(x.reason)))));
-  if(w.alternative_analysis)body.append(box('callout',sub('Alternatif i‘rab'),p(w.alternative_analysis.analysis),sm(w.alternative_analysis.source)));
-  if(w.lexical_example)body.append(details('Contoh leksikal dari ayat lain',p(w.lexical_example.evidence),btn(w.lexical_example.reference,()=>openView('words',w.lexical_example.reference))));
-  if(w.source_divergence)body.append(details('Perbedaan rujukan',dataList(w.source_divergence)));
+  if(w.review)body.append(box('callout warn',sub(localized(["Usulan tertunda · di luar label aktif", "Pending proposals · excluded from active labels", "مقترحات معلقة · خارج التصنيفات المعتمدة"])),...w.review.map(x=>box('',sm(localized(["Segmen {0} · {1}", "Segment {0} · {1}", "المقطع {0} · {1}"],x.segment,x.label)),p(x.reason)))));
+  if(w.alternative_analysis)body.append(box('callout',sub(localized(["Alternatif i‘rab", "Alternative i‘rab", "أوجه إعراب أخرى"])),p(w.alternative_analysis.analysis),sm(w.alternative_analysis.source)));
+  if(w.lexical_example)body.append(details(localized(["Contoh leksikal dari ayat lain", "Lexical example from another verse", "مثال لغوي من آية أخرى"]),p(w.lexical_example.evidence),btn(w.lexical_example.reference,()=>openView('words',w.lexical_example.reference))));
+  if(w.source_divergence)body.append(details(localized(["Perbedaan rujukan", "Differences between sources", "اختلاف المراجع"]),dataList(w.source_divergence)));
   const [s,a]=w.id.split(':');
-  body.append(details('Dasar analisis',dataList({...w.sources,'Pilihan bacaan':w.reading}),box('row',link('Quranic Arabic Corpus','https://corpus.quran.com/wordmorphology.jsp?location=('+w.id+')'),link('Al-Darwish','https://tafsir.app/iraab-aldarweesh/'+s+'/'+a))));
+  body.append(details(localized(["Dasar analisis", "Basis for analysis", "أساس التحليل"]),dataList([...Object.entries(w.sources||{}),[localized(["Pilihan bacaan", "Reading", "القراءة"]),w.reading]]),box('row',link('Quranic Arabic Corpus','https://corpus.quran.com/wordmorphology.jsp?location=('+w.id+')'),link('Al-Darwish','https://tafsir.app/iraab-aldarweesh/'+s+'/'+a))));
 }
 async function tafsir(body,d){
   const grid=box('authors');
   for(const w of db.books){
     let b=btn(w.title,()=>{selectedBook=w.id;showAyah('books')},'',selectedBook===w.id);
-    b.append(sm(decisions[d.decisions[w.id]]));grid.append(b);
+    b.append(sm(decisions()[d.decisions[w.id]]));grid.append(b);
   }
   const w=db.books.find(v=>v.id===selectedBook);
-  body.append(grid,box('over','Pemeriksaan internal · '+w.decision),heading(w.title),sm(w.edition),details('Edisi dan ketentuan penggunaan',dataList(w.governance)));
+  body.append(grid,box('over',localized(["Pemeriksaan internal · {0}", "Internal review · {0}", "مراجعة داخلية · {0}"],w.decision)),heading(w.title),sm(w.edition),details(localized(["Edisi dan ketentuan penggunaan", "Edition and terms of use", "الطبعة وشروط الاستخدام"]),dataList(w.governance)));
   const result=await request({action:'tafsir',ref:d.ref,book:w.id});
   if(!result||!body.isConnected)return;
-  body.append(box('callout',sub(decisions[result.decision]),sm('Ayat '+d.ref+' · Rujukan asal '+result.source),result.note?p(result.note):null));
-  if(result.policy)body.append(p(result.policy.author+' · QuranEnc '+result.policy.version),link('Tafsir lengkap · akses gratis',result.url));
-  if(result.decision==='withhold')body.append(p('Teks ditahan untuk ayat ini. Gunakan catatan pemeriksaan di atas.'));
-  if(result.decision==='context_only')body.append(p('Hanya konteks bacaan. Tidak tersedia kutipan langsung.'),...(result.links||[]).map(u=>link('Baca konteks',u)));
-  if(result.decision==='parallel')body.append(p('Bagian ini membahas ayat lain yang berkaitan. Jangan mengutipnya sebagai tafsir langsung ayat yang dipilih.'));
+  body.append(box('callout',sub(decisions()[result.decision]),sm(localized(["Ayat {0} · Rujukan asal {1}", "Verse {0} · Original reference {1}", "الآية {0} · المرجع الأصلي {1}"],d.ref,result.source)),result.note?p(result.note):null));
+  if(result.policy)body.append(p(result.policy.author+' · QuranEnc '+result.policy.version),link(localized(["Tafsir lengkap · akses gratis", "Full tafsir · free access", "التفسير الكامل · وصول مجاني"]),result.url));
+  if(result.decision==='withhold')body.append(p(localized(["Teks ditahan untuk ayat ini. Gunakan catatan pemeriksaan di atas.", "Text withheld for this verse. See the review notes above.", "حُجب النص لهذه الآية. راجع ملاحظات المراجعة أعلاه."])));
+  if(result.decision==='context_only')body.append(p(localized(["Hanya konteks bacaan. Tidak tersedia kutipan langsung.", "Context only. No direct quotation is available.", "للسياق فقط. لا يتوفر اقتباس مباشر."])),...(result.links||[]).map(u=>link(localized(["Baca konteks", "Read context", "قراءة السياق"]),u)));
+  if(result.decision==='parallel')body.append(p(localized(["Bagian ini membahas ayat lain yang berkaitan. Jangan mengutipnya sebagai tafsir langsung ayat yang dipilih.", "This passage discusses a related verse. Do not cite it as a direct commentary on the selected verse.", "يتناول هذا النص آية أخرى ذات صلة. لا تستشهد به كتفسير مباشر للآية المحددة."])));
   for(const passage of result.passages){
     const title=passage.label||([passage.first,passage.last].filter((v,i,a)=>v&&a.indexOf(v)===i).join('–')+' · '+passage.anchor);
-    body.append(box('card',sub(title),ar(passage.text,'arabicText'),passage.url?link('Sumber lengkap',passage.url):null))
+    body.append(box('card',sub(title),ar(passage.text,'arabicText'),passage.url?link(localized(["Sumber lengkap", "Full source", "المصدر الكامل"]),passage.url):null))
   }
 }
 start();
