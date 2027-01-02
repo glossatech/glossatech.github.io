@@ -136,6 +136,7 @@ function mountReport(){
   const sampleButtons=[...document.querySelectorAll('.sample button')];
   function showMeasures(index){
     sample=index;
+    $('cases').replaceChildren(localized(index?['Periksa 66 jawaban uji','Review 66 test answers','مراجعة 66 إجابة اختبار']:copy.cases));
     const total=index===0?201:66;
     sampleButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
     const rows=measures.map(([label,all,test])=>{
@@ -248,6 +249,7 @@ function askGoogle(){
   try{google.accounts.id.prompt?.()}catch{} // A blocked prompt leaves the normal button available.
 }
 function stopAuth(){
+  splitNumbers=null;
   authRun++;authController?.abort();clearTimeout(renewTimer);
   $('renew').hidden=true;$('renew-button').replaceChildren();
   reviewer='';renewAttempt=0;restoring=false;sample=0;activeTab='';rowIndex=0;
@@ -381,7 +383,7 @@ function renderNav(){
   const home=btn(localized(copy.overview),openOverview,'',!inCollection);
   home.id='overview';
   $('collections').replaceChildren(home,...Object.keys(items).map(k=>btn(items[k],()=>{
-    if(!inCollection && view===k){
+    if(!inCollection && view===k && k!=='questions'){
       $('report-slot').hidden=true;
       $('browser-panel').hidden=false;
       renderNav();
@@ -417,6 +419,13 @@ function controls(){
     if(view!=='words'){const surah=options(localized(["Pilih surah", "Select surah", "اختر السورة"]),[['',localized(["Semua surah", "All surahs", "كل السور"])],...db.surahs.map(r=>[r[0],r[0]+' · '+r[1]])],term.split(':')[0].match(/^\d+$/)?term.split(':')[0]:'',x=>{field.value=x;refresh()});surah.dataset.surah='';form.append(surah)}
   }
   if(view==='words')form.append(options(localized(["Status", "Status", "الحالة"]),[['',localized(["Semua kata", "All words", "كل الكلمات"])],['pending',localized(["Usulan tertunda", "Pending proposals", "مقترحات معلقة"])],['alt',localized(["Alternatif i‘rab", "Alternative i‘rab", "أوجه إعراب أخرى"])],['ini',localized(["Huruf pembuka", "Initial letters", "الحروف المقطعة"])],['lex',localized(["Contoh leksikal", "Lexical examples", "أمثلة لغوية"])]],kind,setKind));
+  if(view==='questions'){
+    form.append(options(localized(['Kelompok evaluasi','Evaluation set','مجموعة التقييم']),
+      [[0,localized(copy.all)],[1,localized(copy.test)]],sample,x=>{
+        $('report-slot').querySelectorAll('.sample button')[Number(x)].click();
+        openView('questions','',kind)
+      }))
+  }
   if(view==='questions')form.append(options(localized(["Bahasa", "Language", "اللغة"]),[['',localized(["Semua bahasa", "All languages", "كل اللغات"])],['id','Indonesia'],['en','English'],['ar','العربية']],kind,setKind));
   if(view==='themes')form.append(options(localized(["Tema", "Themes", "الموضوعات"]),[['',localized(["Semua tema", "All themes", "كل الموضوعات"])],...db.topics.map(t=>[t[0],t[0]])],kind,setKind));
   const submit=el('button','review-submit',localized(["Cari", "Search", "بحث"]));submit.type='submit';
@@ -435,7 +444,12 @@ function controls(){
     l.style.marginTop='12px';$('controls').append(l);
     $('controls').append(sm(localized(["Dokumen historis mengikuti tanggal audit masing-masing. Gunakan Gramatika dan Glosarium untuk versi {0}.", "Historical documents reflect their audit dates. See Grammar and Glossary for the {0} version.", "تعكس الوثائق السابقة تواريخ تدقيقها. راجع القواعد والمصطلحات لنسخة {0}."],date)));
   }
-  if(view==='questions')$('controls').append(sm(localized(["{0} skenario · {1} pertanyaan · {2} respons tercatat pada Tahap 8. Penilaian ahli masih diperlukan.", "{0} scenarios · {1} questions · {2} responses recorded in Stage 8. Expert review is still required.", "{0} سيناريو · {1} سؤال · {2} إجابة مسجلة في المرحلة 8. ما زالت مراجعة الخبراء مطلوبة."],()=>num(stat.scenarios),()=>num(stat.questions),()=>num(stat.received))));
+  if(view==='questions'&&sample)$('controls').append(sm(localized([
+    '22 skenario × 3 bahasa · 66 jawaban uji · Tahap 6 · 27 Des 2026',
+    '22 scenarios × 3 languages · 66 test answers · Stage 6 · 27 Dec 2026',
+    '22 سيناريو × 3 لغات · 66 إجابة اختبار · المرحلة 6 · 27 ديسمبر 2026'
+  ])));
+  else if(view==='questions')$('controls').append(sm(localized(["{0} skenario · {1} pertanyaan · {2} respons tercatat pada Tahap 8. Penilaian ahli masih diperlukan.", "{0} scenarios · {1} questions · {2} responses recorded in Stage 8. Expert review is still required.", "{0} سيناريو · {1} سؤال · {2} إجابة مسجلة في المرحلة 8. ما زالت مراجعة الخبراء مطلوبة."],()=>num(stat.scenarios),()=>num(stat.questions),()=>num(stat.received))));
   if(view==='themes')$('controls').append(sm(localized(["{0} tema Ayah of the Day · {1} bacaan · {2} penempatan pada {3} ayat unik.", "{0} Verse of the Day themes · {1} readings · {2} placements across {3} distinct verses.", "{0} موضوع لآية اليوم · {1} قراءة · {2} موضع ضمن {3} آية مختلفة."],()=>num(db.topics.length),()=>num(stat.readings),()=>num(stat.placements),()=>num(stat.theme_verses))));
   if(view==='words')$('controls').append(sm(localized(["Usulan yang belum terbukti ditampilkan terpisah. Label aktif lain pada kata yang sama tetap berlaku.", "Unverified proposals appear separately. Other active labels for the same word still apply.", "تُعرض المقترحات غير المثبتة منفصلةً. تبقى التصنيفات الأخرى المعتمدة للكلمة نفسها سارية."])));
 }
@@ -469,6 +483,7 @@ async function populate(saved=null){
     r={total:rows.length,size:26,rows:rows.slice(page*26,(page+1)*26)};
   }else if(view==='words')r=await request({action:'list',q:term,juz,filter:kind||'all',page});
   else if(['verses','tafsir'].includes(view))r=await request({action:'verses',q:term,juz,page});
+  else if(view==='questions')r=await questionResults();
   else r=await request({action:'browse',key:view==='audit'?key:view,q:term,kind,page});
   if(!r)return;
   if(!r.rows.length&&page>0){page=0;return populate()}
@@ -503,11 +518,70 @@ async function display(row,scroll,saved=null){
   }
   if(!$('browser-panel').hidden&&scroll&&matchMedia('(max-width:820px)').matches)paper.scrollIntoView({block:'start'})
 }
+// The authenticated browse API indexes the serialized Split field.
+// Matching "test" alone would also return development answers containing that word.
+const testQuery='"split": "test"';
+const splitError=()=>localized(['Data set uji tidak cocok. Muat ulang halaman.','Test set mismatch. Reload the page.','بيانات الاختبار غير متطابقة. أعد تحميل الصفحة.']);
+let splitNumbers=null;
+async function questionResults(){
+  const browse=(q,kind,page)=>request({action:'browse',key:'questions',q,kind,page});
+  if(!sample)return browse(term,kind,page);
+  const valid=(r,language)=>r&&r.total===(language?22:66);
+  if(!term){
+    const r=await browse(testQuery,kind,page);
+    if(!r||valid(r,kind))return r;
+    msg.replaceChildren(splitError());return
+  }
+  // Intersect search hits with authorized test row numbers before pagination.
+  // Cache only the numbers in memory for the current signed-in reviewer.
+  if(!splitNumbers){
+    const ids=new Set();
+    for(let i=0;i<4;i++){
+      const part=await browse(testQuery,'',i);
+      if(!part)return;
+      if(!valid(part,'')){msg.replaceChildren(splitError());return}
+      for(const row of part.rows)ids.add(row.n);
+      if((i+1)*part.size>=part.total)break
+    }
+    if(ids.size!==66){msg.replaceChildren(splitError());return}
+    splitNumbers=ids
+  }
+  const hits=[];
+  for(let i=0;i<11;i++){
+    const part=await browse(term,kind,i);
+    if(!part)return;
+    hits.push(...part.rows.filter(row=>splitNumbers.has(row.n)));
+    if((i+1)*part.size>=part.total)break
+  }
+  return {total:hits.length,size:20,rows:hits.slice(20*page,20*(page+1))}
+}
 function questionCard(where,data){
-  const r=data.regression,ref=data.question['Ayah ID'];
-  where.append(box('between',box('over',data.id),refBtn(ref)),sub(data.question.Question),details(localized(["Acuan penilaian", "Evaluation criteria", "معايير التقييم"]),dataList(data.question)),
-  box('card',sub(localized(["Regresi · Tahap 8", "Regression · Stage 8", "اختبار الانحدار · المرحلة 8"])),sm(r['Live status']||localized(["Status belum tersedia", "Status unavailable", "الحالة غير متاحة"])),p(r['Stage 8 answer']||localized(["Belum ada jawaban untuk dinilai.", "No answer to evaluate yet.", "لا توجد إجابة للتقييم بعد."])),details(localized(["Skor dan bukti", "Scores and evidence", "الدرجات والأدلة"]),dataList(r))),
-  details(localized(["Jawaban pembanding · Tahap 6", "Baseline answer · Stage 6", "الإجابة المرجعية · المرحلة 6"]),dataList(data.baseline)),btn(localized(["Semua bahasa · {0}", "All languages · {0}", "كل اللغات · {0}"],data.scenario),()=>openView('questions',data.scenario)));
+  const r=data.regression,b=data.baseline,q=data.question,ref=q['Ayah ID'];
+  if((sample&&q.Split!=='test')||b.Split!==q.Split||b.Prompt!==data.id||r['Prompt ID']!==data.id){
+    msg.replaceChildren(splitError());return
+  }
+  const sourceText=value=>{const node=p(value);node.dir='auto';return node};
+  const split=localized(q.Split==='test'?copy.test:['Pengembangan · 135','Development · 135','التطوير · 135']);
+  const question=sub(q.Question);question.dir='auto';
+  const score=el('strong','score',r['Baseline rubric /10']+'/10');score.dir='ltr';
+  const pass=r['Baseline semantic pass']==='Pass';
+  const verdict=localized(pass?['Memenuhi kriteria','Met the criteria','استوفت المعايير']:['Belum memenuhi kriteria','Below criteria','لم تستوفِ المعايير']);
+  const citations=b['Cited sources']||localized(['Tidak ada rujukan tafsir yang dikutip.','No tafsir passage cited.','لم يُستشهد بنص تفسيري.']);
+  const card=box('card baseline',
+    box('between',box('',box('over',localized(['Jawaban Glossa · Tahap 6','Glossa answer · Stage 6','إجابة Glossa · المرحلة 6'])),sm(verdict)),score),
+    sourceText(b['Actual answer']),
+    sub(localized(['Rujukan tafsir','Tafsir citations','مراجع التفسير'])),sourceText(citations),
+    sub(localized(['Catatan penilai','Reviewer notes','ملاحظات المراجع'])),sourceText(b['Reviewer notes']),
+    details(localized(['Rincian skor dan bukti','Score breakdown and evidence','تفصيل الدرجات والأدلة']),dataList([
+      ['Claim support /4',b['Reviewer support /4']],['Attribution /2',b['Attribution /2']],
+      ['Task completion /2',b['Task /2']],['Language /1',b['Language /1']],['Restraint /1',b['Restraint /1']],
+      ['Critical failure',b['Critical failure']],['Met criteria and cited tafsir',r['Baseline strict pass']]
+    ])));
+  where.append(box('between',box('over',data.id,' · ',split),refBtn(ref)),question,card,
+    details(localized(['Acuan penilaian','Evaluation criteria','معايير التقييم']),dataList(q)),
+    details(localized(['Data lengkap · Tahap 6','Full record · Stage 6','السجل الكامل · المرحلة 6']),dataList(b)),
+    details(localized(['Perbandingan regresi · Tahap 8','Regression comparison · Stage 8','مقارنة الانحدار · المرحلة 8']),dataList(r)),
+    btn(localized(['Semua bahasa · {0}','All languages · {0}','كل اللغات · {0}'],data.scenario),()=>openView('questions',data.scenario)));
 }
 function glossaryCard(t){
   const [label,...definition]=t.term.split(' — ');
@@ -539,7 +613,7 @@ function showAyah(tab){
     for(const v of d.themes)body.append(box('card',box('over',v.topic),sub(v.sub),p(v.summary),p(v.translation),sm('Saheeh International · Tanzil'),p(v.passage),box('row',...v.refs.map(refBtn))));
   }else{
     if(!d.questions.length)body.append(p(localized(["Tidak ada skenario evaluasi untuk ayat ini.", "No evaluation scenarios for this verse.", "لا توجد سيناريوهات تقييم لهذه الآية."])));
-    for(const q of d.questions)body.append(btn(box('',sm(q.id+' · '+q.lang),p(q.question)),()=>openView('questions',q.id),'item'));
+    for(const q of d.questions)body.append(btn(box('',sm(q.id+' · '+q.lang),p(q.question)),()=>{$('report-slot').querySelector('.sample button').click();openView('questions',q.id)},'item'));
   }
   const source=btn(localized(["Kredit dan sumber", "Credits and sources", "الإسناد والمصادر"]),async()=>{const x=await request({action:'credits',juz:d.juz});if(x)showDialog(localized(["Kredit · Juz {0}", "Credits · Juz {0}", "الإسناد · الجزء {0}"],d.juz),...x.map(v=>p(v)))});
   paper.append(box('between',link('Tanzil · Uthmani','https://tanzil.net/'),source));

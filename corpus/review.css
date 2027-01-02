@@ -212,3 +212,8 @@ html[dir=rtl] .corpus #evaluation :is(h3,.over){letter-spacing:normal}
 
 .corpus #renew{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 16px;margin:10px 0;background:var(--highlight);border:1px solid var(--line);border-radius:14px;font-size:14px}
 .corpus #renew-button{max-width:100%;overflow:auto}
+
+.corpus .baseline .score{font:400 32px/1 var(--serif);color:var(--red)}
+.corpus .baseline h3{margin-top:20px;font-size:16px}
+.corpus .baseline p{overflow-wrap:anywhere;line-height:1.7}
+.corpus .baseline details{margin-top:16px;padding-bottom:0}
