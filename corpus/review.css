@@ -5,7 +5,7 @@
 :where(.corpus) :is(.account,nav,form,.row,.review-modes,.between,.pages){display:flex;align-items:center;gap:10px}
 .corpus .between,.corpus .pages{justify-content:space-between}
 .corpus .account{justify-content:flex-end;padding-top:12px}
-.corpus .welcome small svg{width:14px;height:16px}
+.corpus .entry small svg{width:14px;height:16px}
 .corpus .review-modes,.corpus nav{gap:24px}
 .corpus summary::before{content:"▸ ";font-size:.8em}
 .corpus details[open]>summary::before{content:"▾ "}
@@ -26,15 +26,9 @@
 :where(.corpus) a:hover{text-decoration-thickness:2px}
 :where(.corpus) :focus-visible{outline:3px solid var(--shade);outline-offset:3px}
 :where(.corpus) small,:where(.corpus) .muted,:where(.corpus) #user,:where(.corpus) #notice{color:var(--muted);font-size:14px}
-:where(.corpus) #gate{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;min-height:calc(100vh - 87px);padding:48px 5%;gap:5%}
-:where(.corpus) .welcome h1{font-size:clamp(48px,6vw,86px);letter-spacing:-.06em;margin:12px 0 22px}
 :where(.corpus) .welcome em{color:var(--red);font-weight:400}
-:where(.corpus) .welcome p{font-size:19px;color:var(--muted);max-width:440px;line-height:1.6}
-:where(.corpus) .welcome small{display:flex;gap:6px;align-items:center;margin-top:16px}
-:where(.corpus) #signin{margin:33px 0 4px;min-height:42px}
 :where(.corpus) #notice{color:var(--red);max-width:400px}
 :where(.corpus) #notice:empty,:where(.corpus) #message:empty{display:none}
-:where(.corpus) .art svg{width:100%;height:auto;stroke:currentColor;display:block;max-width:486px;margin:auto;color:var(--shade);stroke-width:.95}
 :where(.corpus) .over{text-transform:uppercase;font-size:11.5px;font-weight:bold;letter-spacing:.14em;color:var(--red)}
 :where(.corpus) nav,:where(.corpus) .review-modes{overflow:auto;border-bottom:1px solid var(--line);gap:24px;margin-bottom:20px}
 :where(.corpus) nav button,:where(.corpus) .review-modes button{color:var(--muted);border:none;background:none;white-space:nowrap;font-weight:600;font-size:15px;border-radius:0;border-bottom:3px solid transparent;padding:17px 0 13px}
@@ -94,14 +88,6 @@
 :where(.corpus) #rail{position:static}
 :where(.corpus) .results{max-height:205px}
 :where(.corpus) #user{display:none}
-:where(.corpus) #gate{grid-template-columns:1fr;min-height:calc(100svh - 73px);gap:18px;padding:40px 0}
-:where(.corpus) .art{grid-row:1}
-:where(.corpus) .art svg{max-width:210px}
-:where(.corpus) .welcome{text-align:center}
-:where(.corpus) .welcome small,:where(.corpus) #signin{justify-content:center;display:flex}
-:where(.corpus) .welcome p{margin:auto;font-size:17px}
-:where(.corpus) .welcome #notice{font-size:14px}
-:where(.corpus) .welcome h1{margin:4px 0 15px}
 :where(.corpus) .authors{grid-template-columns:repeat(2,1fr)}
 :where(.corpus) .review-modes,:where(.corpus) nav{gap:19px}
 :where(.corpus) .between h2{font-size:26px}}
@@ -116,10 +102,7 @@
 :where(.corpus) dl{display:block}
 :where(.corpus) dt{border:0;padding-bottom:1px}
 :where(.corpus) dd{padding-top:1px}
-:where(.corpus) .art svg{max-width:165px}
-:where(.corpus) .welcome h1{font-size:46px}
 :where(.corpus) .words button{font-size:23px}
-:where(.corpus) .welcome small{font-size:12px}
 :where(.corpus) .pages{padding:9px 12px}}
 :where(.corpus) .info,:where(.corpus) .original{margin-top:12px;font-size:14px}
 :where(.corpus) .info button{border:0;padding:3px 0;background:none;color:var(--red);text-decoration:underline;text-underline-offset:3px}
@@ -127,5 +110,70 @@
 
 html[dir=rtl] .corpus :is(.over,small,h1,h2){letter-spacing:normal;text-transform:none}
 html[dir=rtl] .corpus .pages button{transform:scaleX(-1)}
-.corpus .welcome small{letter-spacing:normal;text-transform:none}
-.corpus .welcome small svg{flex-shrink:0}
+.corpus .entry small svg{flex-shrink:0}
+
+/* Public evaluation and reviewer access */
+.corpus #gate{display:grid;grid-template-columns:clamp(110px,13vw,182px) 1fr auto;align-items:center;gap:3%;padding:clamp(32px,4vw,64px) 0;border-bottom:1px solid var(--line)}
+.corpus .art{grid-area:1/1}
+.corpus .art svg{display:block;color:var(--shade);width:100%;height:auto;stroke-width:1.2}
+.corpus .welcome h1{font-size:clamp(44px,5vw,76px);letter-spacing:-.06em;margin:7px 0 12px}
+.corpus .welcome p{max-width:46ch;font-size:17px;margin:0;color:var(--muted)}
+.corpus .entry{display:grid;justify-items:center;gap:12px;max-width:300px;text-align:center}
+.corpus #signin{min-height:44px}
+.corpus .entry small{display:flex;align-items:center;gap:6px;font:13px/1.5 Arial,sans-serif;letter-spacing:normal;text-transform:none}
+.corpus #evaluation{padding:36px 0 60px}
+.corpus .report-heading{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:23px}
+.corpus .report-heading h2{font-size:clamp(33px,3.1vw,47px)}
+.corpus #evaluation a,.corpus #evaluation summary{font-size:14px;color:var(--red);text-decoration:none;font-weight:600}
+.corpus #evaluation a:hover,.corpus #evaluation summary:hover{text-decoration:underline;text-underline-offset:4px}
+.corpus .study{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:28px 6%;align-items:center;padding:clamp(22px,3vw,44px) clamp(20px,3vw,46px) 0;border-radius:20px;border:1px solid var(--line);background:linear-gradient(115deg,var(--highlight),var(--panel) 56%)}
+.corpus #evaluation h3{font:400 clamp(26px,2.3vw,36px)/1.2 var(--serif);letter-spacing:-.03em}
+.corpus .scope h3{margin-top:12px}
+.corpus #evaluation p{font-size:15px;color:var(--muted);line-height:1.6;margin:12px 0}
+.corpus .sample{display:flex;gap:3px;margin-top:22px;background:var(--panel);padding:4px;border:1px solid var(--line);border-radius:24px;width:fit-content;max-width:100%}
+.corpus .sample button{border:none;background:none;border-radius:22px;padding:10px 14px;font-size:14px;line-height:1.25}
+.corpus .sample button:hover{background:var(--highlight)}
+.corpus .sample button[aria-pressed=true],.corpus #cases{background:var(--red);color:var(--paper)}
+.corpus .measure{margin-bottom:15px}
+.corpus .measure .between{font-size:15px;gap:2px 8px;align-items:baseline}
+.corpus .measure bdi{font-variant-numeric:tabular-nums;font-size:13px;color:var(--muted);margin-inline-start:auto}
+.corpus .measure strong{display:inline-block;color:var(--ink);font:400 25px/1.25 var(--serif);letter-spacing:-.035em;text-align:end;min-width:78px}
+.corpus .track{height:7px;border-radius:6px;background:var(--line);margin-top:7px}
+.corpus .track span{display:block;height:100%;border-radius:inherit;background:var(--red)}
+.corpus #measures small{display:block;font:13px/1.5 Arial,sans-serif;letter-spacing:normal;text-transform:none}
+.corpus .method{grid-column:1/-1;padding:17px 0}
+.corpus .reports{display:grid;grid-template-columns:1fr 1fr;margin-top:38px}
+.corpus .reports article:first-child{border-inline-end:1px solid var(--line);padding-inline-end:9%}
+.corpus .reports article+article{padding-inline-start:9%}
+.corpus .reports details{border:none;padding:0}
+.corpus .figure{display:flex;gap:4px 12px;align-items:baseline;flex-wrap:wrap;font-size:15px;margin-top:12px}
+.corpus .figure bdi{font:400 40px/1.2 var(--serif);letter-spacing:-.045em;color:var(--red)}
+.corpus #overview{float:inline-start;margin-top:12px}
+.corpus #cases{margin-top:26px;padding:10px 18px}
+.corpus #collections{clear:both}
+.corpus #desk{padding-bottom:22px}
+html[dir=rtl] .corpus #evaluation h3{letter-spacing:normal}
+@media(max-width:1000px){
+  .corpus #gate{grid-template-columns:1fr auto;gap:24px}
+  .corpus .art{display:none}
+  .corpus .study{grid-template-columns:1fr;gap:24px}
+  .corpus .scope p{max-width:65ch}
+  .corpus .sample{margin-top:14px}
+}
+@media(max-width:700px){
+  .corpus #gate{grid-template-columns:1fr;justify-items:center;text-align:center;padding:30px 0 24px;gap:20px}
+  .corpus .welcome h1{font-size:48px;margin:4px 0 10px}
+  .corpus .welcome p{font-size:16px}
+  .corpus #evaluation{padding:24px 0 45px}
+  .corpus .report-heading{margin-bottom:17px}
+  .corpus .report-heading h2{font-size:29px}
+  .corpus .reports{grid-template-columns:1fr;margin-top:28px}
+  .corpus .reports article:first-child{border:none;padding:0 0 24px}
+  .corpus .reports article+article{padding:22px 0 0;border-top:1px solid var(--line)}
+  .corpus .measure .between{font-size:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center}
+  .corpus .measure bdi{display:flex;flex-direction:column-reverse;align-items:flex-end}
+  .corpus .measure strong{min-width:0;font-size:23px}
+  .corpus .sample button{font-size:13px;padding:10px}
+  .corpus .study{padding:20px 16px 0;gap:19px}
+  .corpus .study .over{letter-spacing:.07em}
+}

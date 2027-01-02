@@ -30,7 +30,7 @@ const ui=[
   [".welcome .over", "Ruang pemeriksa", "Reviewer workspace", "مساحة المراجعة"],
   [".welcome h1", "Korpus ", "Corpus ", "مدوّنة "],
   [".welcome p:first-of-type", "Telusuri ayat, periksa analisis setiap kata, dan bandingkan rujukan tafsir dalam satu tampilan.", "Browse verses, review each word’s grammar and compare tafsir sources in one place.", "تصفّح الآيات وراجع التحليل النحوي لكل كلمة وقارن بين مصادر التفسير في مكان واحد."],
-  [".welcome small", "Hanya untuk akun Google yang terdaftar.", "Only registered Google accounts can sign in.", "الدخول متاح لحسابات Google المسجلة فقط."],
+  [".entry small", "Hanya untuk akun Google yang terdaftar.", "Only registered Google accounts can sign in.", "الدخول متاح لحسابات Google المسجلة فقط."],
   ["#exit", "Keluar", "Sign out", "تسجيل الخروج"],
   ["footer p", "Aplikasi pribadi dari PT Glossa Teknologi Indonesia (Glossa Tech.) untuk membantu Anda membaca, memahami, dan merenungkan Al-Qur’an.", "A personal app from PT Glossa Teknologi Indonesia (Glossa Tech.) to help you read, understand and reflect on the Qur’an.", "تطبيق شخصي من PT Glossa Teknologi Indonesia (Glossa Tech.) يساعدك على قراءة القرآن وفهمه وتدبّره."],
   [".footgrid div:nth-child(2) strong", "Dukungan", "Support", "الدعم"],
@@ -97,7 +97,71 @@ const decisions=()=>({source:localized(["Pemetaan sumber", "Source mapping", "ر
 const statuses=()=>({reference_checked:localized(["Diperiksa dengan rujukan", "Checked against references", "رُوجع وفق المراجع"]),rule_checked:localized(["Diperiksa dengan kaidah", "Checked against rules", "رُوجع وفق القواعد"]),qac_initials:localized(["Huruf pembuka · QAC INL", "Initial letters · QAC INL", "الحروف المقطعة · QAC INL"])});
 const paper=$('paper'),rail=$('rail'),msg=$('message');
 let token='',db,expires=0,timer,controller,generation=0,view,juz,kind,term,page,key,selectedBook=60,level=levelNames[0],chosen,selectedAyah;
+// Public summary of Whitepaper §5. Keep it independent of private review requests.
+const copy={
+  title:['Hasil evaluasi','Evaluation results','نتائج التقييم'],
+  paper:['Whitepaper · §5','Whitepaper · §5','الورقة البيضاء · القسم 5'],
+  study:['27 Des 2026 · Android 0.9.7-alpha','27 Dec 2026 · Android 0.9.7-alpha','27 ديسمبر 2026 · Android 0.9.7-alpha'],
+  tafsir:['Jawaban berbasis tafsir','Tafsir-driven answers','الإجابات المستندة إلى التفسير'],
+  scope:['67 skenario dalam bahasa Inggris, Indonesia, dan Arab diuji dengan sembilan kitab tafsir.','We tested 67 scenarios in English, Indonesian and Arabic using nine works of tafsir.','اختبرنا 67 سيناريو بالإنجليزية والإندونيسية والعربية بالاستناد إلى تسعة كتب تفسير.'],
+  all:['Semua jawaban · 201','All answers · 201','كل الإجابات · 201'],
+  test:['Set uji · 66','Test set · 66','مجموعة الاختبار · 66'],
+  how:['Kriteria dan batasan evaluasi','Review criteria and limitations','معايير المراجعة وحدودها'],
+  split:['Satu penilai dibantu AI meninjau 135 jawaban pengembangan dan 66 jawaban uji terpisah. Hasil awal ini belum mendapat pengesahan ilmiah independen.','One AI-assisted reviewer assessed 135 development answers and 66 separate test answers. These preliminary findings have no independent scholarly endorsement.','راجع شخص واحد بمساعدة الذكاء الاصطناعي 135 إجابة للتطوير و66 للاختبار المستقل عن التطوير. لم تحظ هذه النتائج الأولية بتزكية علمية مستقلة.'],
+  rubric:['Syarat lulus minimal 8/10 tanpa kesalahan kritis. Dukungan klaim minimal 3/4, atribusi 2/2, penyelesaian tugas minimal 1/2, dan kehati-hatian 1/1. Kejelasan bahasa bernilai 1 poin.','Passing required at least 8/10 and no critical failure. Minimum scores were 3/4 for claim support, 2/2 for attribution, 1/2 for task completion and 1/1 for restraint. Language clarity was worth one point.','يتطلب الاجتياز 8 من 10 على الأقل دون خطأ جسيم. الحد الأدنى لدعم الادعاءات 3 من 4، وللعزو 2 من 2، ولإتمام المهمة 1 من 2، وللتحفظ 1 من 1. ولوضوح اللغة نقطة واحدة.'],
+  limits:['Dari 59 jawaban uji yang mengutip tafsir, 13 belum memenuhi kriteria. Pengujian berikutnya tidak disertakan karena hanya menghasilkan 157 dari 201 jawaban.','Of the 59 test answers citing tafsir, 13 fell short of the criteria. A later run was excluded because it produced only 157 of 201 planned answers.','لم تستوفِ 13 إجابة من أصل 59 استشهدت بالتفسير في الاختبار معايير المراجعة. استُبعدت جولة لاحقة لم تكتمل إذ أنتجت 157 إجابة فقط من أصل 201.'],
+  morph:['Validasi morfologi','Morphology validation','التحقق الصرفي'],
+  words:['entri kata diperiksa','word entries checked','مدخلاً جرى فحصه'],
+  checks:['Pada 31 Des 2026, pemeriksaan struktur memastikan seluruh entri selaras dengan tampilan pembaca. Tinjauan linguistik difokuskan pada 6.372 entri yang ditandai dan kata terkait.','Structural checks on 31 Dec 2026 confirmed alignment with the reader. Linguistic review focused on 6,372 flagged entries and related words.','أكد الفحص البنيوي في 31 ديسمبر 2026 تطابق جميع المدخلات مع القارئ. ركزت المراجعة اللغوية على 6,372 مدخلاً محددًا والكلمات المرتبطة بها.'],
+  ling:['Rincian tinjauan linguistik','Linguistic review details','تفاصيل المراجعة اللغوية'],
+  revisions:['5.259 entri direvisi dan 718 penjelasan gramatikal diperjelas. Sebanyak 227 entri memiliki analisis alternatif bersumber. Belum semua entri ditinjau secara linguistik oleh pihak independen.','Reviewers revised 5,259 entries and clarified 718 grammatical explanations. The corpus records 227 entries with sourced alternatives. Independent linguistic review did not cover every entry.','عُدّل 5,259 مدخلاً ووُضّح 718 شرحًا نحويًا. ولـ227 مدخلاً تحليلات بديلة موثقة. لم تشمل المراجعة اللغوية المستقلة جميع المدخلات.'],
+  search:['Evaluasi AI Search','AI Search evaluation','تقييم البحث بالذكاء الاصطناعي'],
+  tests:['uji fungsional lulus','functional tests passed','اختبارات وظيفية ناجحة'],
+  sim:['Pada 1 Jan 2027, pengujian lokal menggunakan respons simulasi untuk memeriksa rujukan dan validasi hasil. Skor relevansi dan kualitas peringkat belum diterbitkan.','Local tests on 1 Jan 2027 used simulated responses to check reference handling and result validation. Relevance and ranking quality remain unscored.','استخدمت الاختبارات المحلية في 1 يناير 2027 ردودًا محاكاة لفحص التعامل مع المراجع والتحقق من النتائج. لم تُنشر درجات للملاءمة وجودة الترتيب.'],
+  more:['Cakupan pengujian','Test scope','نطاق الاختبار'],
+  caveat:['Hasil awal versi alpha. Skor akurasi beta belum diterbitkan.','Preliminary alpha results. No beta accuracy score has been published.','نتائج أولية لنسخة ألفا. لم تُنشر درجة دقة لنسخة بيتا.'],
+  overview:['Ringkasan evaluasi','Evaluation overview','ملخص التقييم'],
+  cases:['Periksa skenario','Review scenarios','مراجعة السيناريوهات']
+};
+for(const e of document.querySelectorAll('[data-copy]'))e.append(localized(copy[e.dataset.copy]));
+const measures=[
+  [['Mengutip setidaknya satu tafsir','Cited at least one tafsir passage','استشهدت بنص تفسيري واحد على الأقل'],186,59],
+  [['Memenuhi kriteria penilaian','Met the review criteria','استوفت معايير المراجعة'],168,51],
+  [['Memenuhi kriteria dan mengutip tafsir','Met the criteria and cited tafsir','استوفت المعايير واستشهدت بالتفسير'],157,46]
+];
+const sampleButtons=[...document.querySelectorAll('.sample button')];
+function showMeasures(index){
+  const total=index===0?201:66;
+  sampleButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
+  const rows=measures.map(([label,all,test])=>{
+    const count=index===0?all:test;
+    const pct=(100*count/total).toFixed(1)+'%';
+    const value=el('bdi','',count+'/'+total,el('strong','',pct));
+    value.dir='ltr';
+    const track=box('track',el('span'));
+    track.firstChild.style.width=pct;
+    return box('measure',box('between',localized(label),value),track)
+  });
+  $('measures').replaceChildren(...rows,sm(localized(copy.caveat)))
+}
+sampleButtons.forEach((b,i)=>b.onclick=()=>showMeasures(i));
+showMeasures(0);
+
+function toggleOverview(visible){
+  $('evaluation').hidden=!visible;
+  $('overview').setAttribute('aria-expanded',String(visible));
+}
+$('overview').onclick=()=>{
+  toggleOverview($('evaluation').hidden);
+  if(!$('evaluation').hidden)$('evaluation').scrollIntoView({block:'start'})
+};
+$('cases').onclick=()=>{
+  openView('questions');
+  $('desk').scrollIntoView({block:'start'});
+  $('collections').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+};
 function clear(message=''){
+  toggleOverview(true);$('cases').hidden=true;
   token='';db=null;selectedAyah=null;selectedBook=60;level=levelNames[0];term='';chosen=null;expires=0;clearTimeout(timer);controller?.abort();generation++;
   for(const id of ['collections','controls','message','rail','paper','user'])$(id).replaceChildren();
   document.querySelectorAll('dialog').forEach(x=>x.remove());
@@ -131,7 +195,7 @@ async function login({credential}){
   const result=await request({action:'open'});if(!result)return;
   db=result;expires=db.exp*1000;timer=setTimeout(()=>clear(localized(["Sesi berakhir. Masuk kembali.", "Session expired. Sign in again.", "انتهت الجلسة. سجّل الدخول مجددًا."])),Math.max(1,expires-Date.now()));
   $('user').textContent=db.email;$('desk').hidden=$('exit').hidden=false;$('gate').hidden=true;
-  renderNav();openView('verses');
+  $('cases').hidden=false;openView('verses');
 }
 function start(){
   if(window.self!==window.top){$('notice').replaceChildren(localized(["Buka portal langsung di situs Glossa.", "Open the portal directly on the Glossa website.", "افتح البوابة مباشرةً على موقع Glossa."]));return}
@@ -148,6 +212,7 @@ function renderNav(){
   $('collections').replaceChildren(...Object.keys(names()).map(k=>btn(names()[k],()=>openView(k),'',k===view)));
 }
 function openView(v,search='',filter='',section='f0_24'){
+  toggleOverview(false);
   view=v;term=search;page=0;juz=0;kind=filter;key=section;selectedAyah=null;
   renderNav();controls();populate();
 }
