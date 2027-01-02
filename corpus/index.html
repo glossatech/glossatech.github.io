@@ -11,7 +11,7 @@
 <meta name="theme-color" content="#fcfaf6">
 <link rel="stylesheet" href="/style.css?v=af4bcc5b">
 <style>@media (min-width:961px) and (max-width:1200px){#nav{gap:16px}.bar{font-size:14px}}</style>
-<link rel="stylesheet" href="./review.css?v=workspace3">
+<link rel="stylesheet" href="./review.css?v=studio5">
 <script defer src="/app.js?v=20270101"></script>
 <script src="./config.js" defer></script>
 <script src="./review.js?v=workspace3"></script>
@@ -39,11 +39,12 @@
 </header>
 <main id="content" class="wrap corpus">
 <section id="gate">
-<div class="welcome">
+<div class="welcome entry">
 <div class="over">Reviewer workspace</div>
 <h1>Corpus <em>Glossa</em></h1>
 <p>Browse verses, review each word’s grammar and compare tafsir sources in one place.</p>
-
+<div id="signin"></div><p id="notice" role="status"></p>
+<small><svg width="14" height="16" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="9" width="14" height="11" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3M10 13v3"/></svg>Only registered Google accounts can sign in.</small>
 </div>
 <div class="art" aria-hidden="true">
 <svg viewBox="0 0 510 530" fill="none" stroke="currentColor">
@@ -53,18 +54,16 @@
 <g stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke="var(--red)">
 <path d="M255 243Q238 228 207 232V290Q236 285 255 301Q274 285 303 290V232Q272 228 255 243V301"/>
 <path d="M220 246Q233 246 242 252M220 257Q233 257 242 263M220 268Q233 268 242 274M290 246Q277 246 268 252M290 257Q277 257 268 263M290 268Q277 268 268 274" stroke-width="2"/></g></svg>
-</div>
-<div class="entry"><div id="signin"></div><p id="notice" role="status"></p>
-<small><svg width="14" height="16" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="9" width="14" height="11" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3M10 13v3"/></svg>Only registered Google accounts can sign in.</small></div>
-</section>
+</div></section>
 <template id="report-template">
 <section id="evaluation" aria-labelledby="report-title">
   <div class="report-heading">
     <h2 id="report-title" data-copy="title"></h2>
-    <a href="/whitepaper/#evaluation"><span data-copy="paper"></span> <span aria-hidden="true">↗</span></a>
+    <a target="_blank" rel="noopener noreferrer" href="/whitepaper/#evaluation"><span data-copy="paper"></span> <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
   </div>
   <div class="study">
     <div class="scope">
+      <svg class="seal" viewBox="0 0 510 530" aria-hidden="true"><use href="#quarter" transform="rotate(0 255 264)"/><use href="#quarter" transform="rotate(90 255 264)"/><use href="#quarter" transform="rotate(180 255 264)"/><use href="#quarter" transform="rotate(270 255 264)"/><circle cx="255" cy="264" r="229"/><circle cx="255" cy="264" r="237"/></svg>
       <div class="over" data-copy="study"></div>
       <h3 data-copy="tafsir"></h3>
       <p data-copy="scope"></p>
@@ -84,16 +83,16 @@
   </div>
   <div class="reports">
     <article>
-      <h3 data-copy="morph"></h3>
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9l4 1m-4 3 4 1m6-4 4-1m-4 5 4-1"/></svg><span data-copy="morph"></span></h3>
       <div class="figure"><bdi dir="ltr">77,429</bdi> <span data-copy="words"></span></div>
       <p data-copy="checks"></p>
       <details><summary data-copy="ling"></summary><p data-copy="revisions"></p></details>
     </article>
     <article>
-      <h3 data-copy="search"></h3>
+      <h3><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6M7 10h6M10 7v6"/></svg><span data-copy="search"></span></h3>
       <div class="figure"><bdi dir="ltr">6/6</bdi> <span data-copy="tests"></span></div>
       <p data-copy="sim"></p>
-      <a href="/whitepaper/#ai-search-evaluation"><span data-copy="more"></span> ↗</a>
+      <a target="_blank" rel="noopener noreferrer" href="/whitepaper/#ai-search-evaluation"><span data-copy="more"></span> ↗</a>
     </article>
   </div>
 
