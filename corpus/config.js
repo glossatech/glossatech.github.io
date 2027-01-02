@@ -1,0 +1,1 @@
+window.GLOSSA_WEB=Object.freeze({"client": "398543085509-hvu45an9s228dmo686e538r8cqt9b02i.apps.googleusercontent.com", "service": "https://glossa-corpus-review-398543085509.asia-southeast2.run.app"});

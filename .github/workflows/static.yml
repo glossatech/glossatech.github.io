@@ -32,6 +32,9 @@ jobs:
       - name: Stage public pages and assets
         run: |
           mkdir public
+          mkdir -p public/corpus
+          cp corpus/index.html corpus/config.js corpus/review.css corpus/review.js public/corpus/
+          test -s public/corpus/index.html && test -s public/corpus/config.js && test -s public/corpus/review.js && test -s public/corpus/review.css
           for snapshot in whitepaper/v[0-9]*.html; do
             edition=$(basename "$snapshot" .html)
             dest="public/whitepaper/archive/$edition"

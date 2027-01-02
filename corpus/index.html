@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://accounts.google.com/gsi/client; connect-src 'self' https://accounts.google.com/gsi/ https://glossa-corpus-review-398543085509.asia-southeast2.run.app; img-src 'self' data: https://*.googleusercontent.com https://accounts.google.com; frame-src https://accounts.google.com/gsi/; style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Corpus · Glossa Qur’an</title>
+<link rel="icon" href="/quran.svg">
+<link rel="stylesheet" href="./review.css">
+<script src="./config.js" defer></script>
+<script src="./review.js" defer></script>
+</head>
+<body>
+<header><div class="wrap head">
+<a href="/" class="brand"><img alt="" width="38" height="38" src="/quran.svg">Glossa Qur’an</a>
+<div class="account"><span id="user"></span><button id="mode" aria-label="Ganti tema" title="Ganti tema">◐</button><button id="exit" hidden>Keluar</button></div>
+</div></header>
+<main class="wrap">
+<section id="gate">
+<div class="welcome">
+<div class="over">Ruang pemeriksa</div>
+<h1>Corpus <em>Glossa</em></h1>
+<p>Telusuri ayat, periksa analisis setiap kata, dan bandingkan rujukan tafsir dalam satu tampilan.</p>
+<div id="signin"></div><p id="notice" role="status"></p>
+<small><svg width="14" height="16" viewBox="0 0 20 22" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="9" width="14" height="11" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3M10 13v3"/></svg>Hanya untuk akun Google yang terdaftar.</small>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 510 530" fill="none" stroke="currentColor">
+<defs><g id="leaf"><path d="M255 51 Q184 163 255 264Q326 163 255 51Z"/><path d="M255 51V264M255 80Q210 169 255 234Q300 169 255 80Z"/></g><g id="quarter"><use href="#leaf"/><use href="#leaf" transform="rotate(18 255 264)"/><use href="#leaf" transform="rotate(36 255 264)"/><use href="#leaf" transform="rotate(54 255 264)"/><use href="#leaf" transform="rotate(72 255 264)"/></g></defs>
+<circle cx="255" cy="264" r="233"/><circle cx="255" cy="264" r="221"/><circle cx="255" cy="264" r="246" stroke-dasharray="1 6"/><use href="#quarter"/><use href="#quarter" transform="rotate(90 255 264)"/><use href="#quarter" transform="rotate(180 255 264)"/><use href="#quarter" transform="rotate(270 255 264)"/>
+<circle cx="255" cy="264" r="92" fill="var(--paper)"/><circle cx="255" cy="264" r="83"/>
+<g stroke-width="4" stroke-linejoin="round" stroke-linecap="round" stroke="var(--red)">
+<path d="M255 243Q238 228 207 232V290Q236 285 255 301Q274 285 303 290V232Q272 228 255 243V301"/>
+<path d="M220 246Q233 246 242 252M220 257Q233 257 242 263M220 268Q233 268 242 274M290 246Q277 246 268 252M290 257Q277 257 268 263M290 268Q277 268 268 274" stroke-width="2"/></g></svg>
+</div></section>
+<section hidden id="desk">
+<nav id="nav" aria-label="Koleksi"></nav>
+<div id="controls"></div>
+<div id="message" role="status" aria-live="polite"></div>
+<div id="layout"><aside id="rail"></aside><article id="paper"></article></div>
+</section>
+</main>
+<footer class="wrap">Glossa Qur’an <span>·</span> PT Glossa Teknologi Indonesia</footer>
+</body>
+</html>
